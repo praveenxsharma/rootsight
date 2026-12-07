@@ -1,0 +1,181 @@
+.rs-closing {
+  position: relative;
+  z-index: 20;
+  color: #f3e8da;
+  background: #251f26;
+  padding: clamp(1.25rem, 3vw, 2.8rem) max(5vw, 1.15rem) 1rem;
+}
+.rs-closing-inner { max-width: 75rem; margin-inline: auto; }
+.rs-contact-ticket {
+  --ticket-stock: #f6ce88;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(9rem, 18%, 14rem);
+  color: #302527;
+  perspective: 820px;
+}
+.rs-ticket-face, .rs-ticket-stub {
+  background-color: var(--ticket-stock);
+  background-image: repeating-linear-gradient(111deg, transparent 0 3px, #906c4020 3.5px, transparent 4px);
+}
+.rs-ticket-face {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: clamp(1.25rem, 2.7vw, 2.5rem) clamp(1.1rem, 3.2vw, 3rem);
+  border-radius: 8px 0 0 8px;
+  /* Opposing half-round cuts meet at the perforation. */
+  mask: radial-gradient(circle 8px at right top, transparent 96%, black 100%),
+    radial-gradient(circle 8px at right bottom, transparent 96%, black 100%);
+  mask-composite: intersect;
+}
+.rs-ticket-identity { display: flex; align-items: center; gap: .55rem; font-size: clamp(.74rem, 1.05vw, .94rem); font-weight: 650; }
+.rs-ticket-mail {
+  display: inline-flex; align-items: center; gap: .22em; margin-top: .45rem;
+  color: #282026; font: normal clamp(2rem, 4.45vw, 4.7rem)/1.05 'Exposure', Georgia, serif;
+  letter-spacing: -.05em;
+}
+.rs-ticket-mail svg { width: .53em; height: .53em; }
+.rs-ticket-mail:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.rs-ticket-stub {
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column; gap: .18rem; justify-content: center; align-items: center;
+  border-radius: 0 8px 8px 0;
+  background-color: #eec17d;
+  mask: radial-gradient(circle 8px at left top, transparent 96%, black 100%),
+    radial-gradient(circle 8px at left bottom, transparent 96%, black 100%);
+  mask-composite: intersect;
+  transform-origin: left center;
+}
+.rs-ticket-stub::before {
+  content: ""; position: absolute; top: 10px; bottom: 10px; left: 0; width: 1px;
+  background: repeating-linear-gradient(to bottom,#77522c 0 4px,transparent 4px 8px);
+}
+.rs-ticket-stub::after {
+  content: ""; pointer-events: none; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(108deg, transparent 27%, #fff4cd88 47%, transparent 65%) no-repeat;
+  background-size: 200% 100%; background-position: 150% 0; opacity: 0;
+}
+.rs-ticket-seal { width: clamp(3.8rem, 6.5vw, 6rem); height: auto; color: #705032; }
+.rs-ticket-download { position: absolute; width: 1.2rem; height: 1.2rem; top: calc(50% - 1.3rem); }
+.rs-ticket-stub span { font-weight: 700; font-size: .85rem; }
+.rs-ticket-utilities {
+  display: flex; align-items: flex-start; gap: clamp(1rem, 3vw, 2.6rem);
+  position: relative; margin-top: .6rem;
+}
+.rs-ticket-utilities small { color: #cfbfc8; font-size: .76rem; margin-left: auto; padding-block: .9rem; padding-inline-end: 3.8rem; }
+.rs-ticket-index summary, .rs-ticket-top {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px;
+  font-size: .84rem; font-weight: 600; cursor: pointer;
+}
+.rs-ticket-index summary { list-style: none; }
+.rs-ticket-index summary::-webkit-details-marker { display: none; }
+.rs-ticket-utilities svg { width: .95rem; height: .95rem; color: #f2c782; }
+.rs-ticket-index[open] summary svg { transform: rotate(45deg); }
+.rs-ticket-index[open] { flex: 1; }
+.rs-ticket-index nav { max-width: 42rem; padding-bottom: 1rem; font-size: .85rem; }
+.rs-ticket-links, .rs-ticket-secondary { display: flex; gap: .4rem 1.1rem; flex-wrap: wrap; }
+.rs-ticket-secondary { margin-top: .75rem; color: #dacbd4; font-size: .79rem; }
+.rs-ticket-utilities a:hover, .rs-ticket-index summary:hover { color: #fadcab; }
+.rs-closing :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.rs-closing .rs-ticket-stub:focus-visible { outline-offset: -5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .rs-ticket-stub { transition: transform .45s cubic-bezier(.2,.65,.2,1); }
+  .rs-ticket-stub::after { transition: opacity .3s ease, background-position .65s ease; }
+  .rs-ticket-stub:is(:hover,:focus-visible) { transform: rotateY(-10deg) rotateZ(-.7deg); }
+  .rs-ticket-stub:is(:hover,:focus-visible)::after { opacity: 1; background-position: -35% 0; }
+  .rs-ticket-stub:active { transform: rotateY(-16deg); }
+}
+@media (max-width: 680px) {
+  .rs-contact-ticket { grid-template-columns: minmax(0,1fr); }
+  .rs-ticket-face { border-radius: 8px 8px 0 0; mask: none; padding: 1rem 1.05rem; }
+  .rs-ticket-mail { font-size: clamp(1.75rem, 7.7vw, 3.1rem); }
+  .rs-ticket-stub {
+    flex-direction: row; justify-content: flex-start; gap: .6rem; padding: .2rem .9rem;
+    border-radius: 0 0 8px 8px; mask: none; transform-origin: center top;
+  }
+  .rs-ticket-stub::before {
+    inset: 0 0 auto; width: auto; height: 1px;
+    background: repeating-linear-gradient(to right,#77522c 0 4px,transparent 4px 8px);
+  }
+  .rs-ticket-seal { width: 2.8rem; }
+  .rs-ticket-download { top: 50%; left: 1.84rem; width: .95rem; height: .95rem; transform: translateY(-50%); }
+  .rs-ticket-utilities { flex-wrap: wrap; gap: 0 1rem; }
+  .rs-ticket-utilities small { flex-basis: 100%; margin: 0; padding-block: .2rem .55rem; }
+  .rs-ticket-index[open] { flex: 1 0 100%; }
+  .rs-ticket-index nav { max-width: calc(100% - 3.5rem); }
+  .rs-ticket-index[open] + .rs-ticket-top { margin-top: -.5rem; }
+}
+@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
+  .rs-ticket-stub:is(:hover,:focus-visible) { transform: rotateX(9deg); }
+}
+
+/* Both printed faces share one sheet. The exposed edges are perpendicular to it. */
+.rs-ticket-stage {
+  position: relative;
+  perspective: 1400px;
+  --foil-x: 50%;
+  --foil-y: 40%;
+}
+.rs-ticket-stage::before {
+  content: ""; position: absolute; inset: 8% 1% -3%; border-radius: 12px;
+  background: #100a12; opacity: .42; filter: blur(9px); pointer-events: none;
+}
+.rs-ticket-arrival, .rs-ticket-tilt, .rs-ticket-flipper { transform-style: preserve-3d; }
+.rs-ticket-flipper { display: grid; position: relative; transform: rotateX(0deg); }
+.rs-ticket-stage[data-flipped="true"] .rs-ticket-flipper { transform: rotateX(-180deg); }
+.rs-ticket-side { grid-area: 1 / 1; display: grid; min-width: 0; backface-visibility: hidden; }
+.rs-ticket-obverse { transform: translateZ(2px); }
+.rs-ticket-reverse { transform: rotateX(180deg) translateZ(2px); }
+.rs-ticket-edge {
+  position: absolute; inset-inline: 7px; height: 4px; pointer-events: none;
+  background: linear-gradient(#967047, #ffd795 25%, #a67d50 50%, #d2ae78 77%, #604353);
+  transform-origin: center;
+}
+.rs-ticket-edge-top { top: -2px; transform: rotateX(90deg); }
+.rs-ticket-edge-bottom { bottom: -2px; transform: rotateX(-90deg); }
+.rs-ticket-face { position: relative; isolation: isolate; }
+.rs-ticket-face::before {
+  content: ""; pointer-events: none; position: absolute; z-index: -1; inset: 0;
+  background: radial-gradient(ellipse at var(--foil-x) var(--foil-y), #fff3caaa, transparent 50%);
+  opacity: 0;
+}
+.rs-ticket-contact-back {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  padding: .65rem clamp(.75rem, 3.2vw, 3rem);
+  gap: 1rem; border-radius: 8px; border: 1px solid #a98574; color: #f8e7c9;
+  background:
+    repeating-radial-gradient(ellipse at 116% 140%, transparent 0 9px, #f3bf7f26 9.5px 10px, transparent 10.5px 14px),
+    linear-gradient(112deg, #302534 8%, #493447 55%, #332c38 93%);
+}
+.rs-ticket-rear-copy { display: grid; justify-items: start; }
+.rs-ticket-scan-title { font: normal clamp(1.75rem, 3.5vw, 3.7rem)/1 'Exposure', Georgia, serif; letter-spacing: -.04em; }
+.rs-ticket-rear-mail { margin-top: .45rem; font-size: clamp(.82rem, 1.3vw, 1rem); }
+.rs-ticket-rear-download { display: inline-flex; align-items: center; gap: .45rem; min-height: 36px; color: #f2ce99; font-size: .82rem; font-weight: 650; }
+.rs-ticket-rear-download svg { width: .94rem; height: .94rem; }
+.rs-ticket-rear-copy a:hover { text-decoration: underline; }
+.rs-ticket-code img { width: clamp(112px, 10vw, 144px); height: auto; background: white; image-rendering: pixelated; }
+.rs-ticket-flip {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px;
+  font-size: .84rem; font-weight: 600; color: #fadcab; cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rs-ticket-stage[data-arrived] .rs-ticket-arrival { animation: rs-ticket-land .85s cubic-bezier(.17,.74,.2,1) both; }
+  .rs-ticket-tilt {
+    transform: rotateX(var(--ticket-pitch, 0deg)) rotateY(var(--ticket-yaw, 0deg));
+    transition: transform .18s ease-out;
+  }
+  .rs-ticket-flipper { transition: transform .78s cubic-bezier(.42,.03,.18,1); }
+  .rs-ticket-face::before { transition: opacity .2s; }
+  .rs-ticket-stage[data-lit] .rs-ticket-face::before { opacity: 1; }
+  .rs-ticket-flip svg { transition: transform .65s cubic-bezier(.22,.8,.22,1); }
+  .rs-ticket-flip[aria-pressed="true"] svg { transform: rotate(-180deg); }
+}
+@keyframes rs-ticket-land {
+  0% { transform: translateY(13px) rotateX(24deg); }
+  69% { transform: translateY(-2px) rotateX(-3deg); }
+  100% { transform: none; }
+}
+@media (max-width: 680px) {
+  .rs-ticket-contact-back { gap: .6rem; }
+  .rs-ticket-utilities { gap: 0 .85rem; }
+  .rs-ticket-rear-download { min-height: 44px; }
+  .rs-ticket-utilities small { padding-inline-end: 3.2rem; }
+}

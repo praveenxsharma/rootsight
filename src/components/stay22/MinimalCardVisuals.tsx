@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 
 interface XRayHotspot {
@@ -14,7 +14,7 @@ interface OpticalXRayPhotoProps {
   imageSrc: string;
   imageAlt: string;
   maskVariant: "yellow" | "dark";
-  badgeText: string;
+  focus: number;
   hotspots: XRayHotspot[];
 }
 
@@ -22,35 +22,20 @@ function OpticalXRayPhoto({
   imageSrc,
   imageAlt,
   maskVariant,
-  badgeText,
+  focus,
   hotspots,
 }: OpticalXRayPhotoProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [lensPos, setLensPos] = useState({ x: 56, y: 54 }); // percentage 0..100
-  const [isHovering, setIsHovering] = useState(false);
+  const [offset, setOffset] = useState(0);
+  const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
+  const selected = hotspots[(focus + offset) % hotspots.length];
+  const lensPos = pointer ?? selected;
 
-  // Subtle autonomous figure-8 drift when idle so the X-ray lens feels alive
-  useEffect(() => {
-    if (isHovering) return;
-    let raf = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const t = (now - start) * 0.0007;
-      const x = 52 + Math.sin(t) * 20;
-      const y = 52 + Math.sin(t * 2) * 14;
-      setLensPos({ x, y });
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [isHovering]);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const x = Math.min(92, Math.max(8, ((e.clientX - rect.left) / rect.width) * 100));
-    const y = Math.min(90, Math.max(10, ((e.clientY - rect.top) / rect.height) * 100));
-    setLensPos({ x, y });
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = Math.min(92, Math.max(8, (event.clientX - rect.left) / rect.width * 100));
+    const y = Math.min(90, Math.max(10, (event.clientY - rect.top) / rect.height * 100));
+    setPointer({ x, y });
   };
 
   // Find closest hotspot to the current lens center for live optical readout
@@ -68,11 +53,10 @@ function OpticalXRayPhoto({
 
   return (
     <div
-      ref={containerRef}
-      onPointerEnter={() => setIsHovering(true)}
-      onPointerLeave={() => setIsHovering(false)}
+      data-guided={pointer === null}
+      onPointerLeave={() => setPointer(null)}
       onPointerMove={handlePointerMove}
-      className={`relative w-full h-[320px] sm:h-[360px] rounded-[24px] md:rounded-[30px] overflow-hidden shadow-2xl group cursor-crosshair select-none ${
+      className={`rs-optical-photo relative w-full h-[320px] sm:h-[360px] rounded-[24px] md:rounded-[30px] overflow-hidden shadow-2xl group cursor-crosshair select-none ${
         isYellow
           ? "bg-[#ffb200] border-2 border-black/5"
           : "bg-[#2a2626] border-2 border-white/10"
@@ -98,7 +82,7 @@ function OpticalXRayPhoto({
 
       {/* Layer 2: Hidden Optical X-Ray Blueprint (Revealed ONLY inside circular glass loupe) */}
       <div
-        className="pointer-events-none absolute inset-0"
+        className="rs-lens-window pointer-events-none absolute inset-0"
         style={{
           clipPath: `circle(78px at ${lensPos.x}% ${lensPos.y}%)`,
         }}
@@ -127,6 +111,11 @@ function OpticalXRayPhoto({
           }}
         />
 
+        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+          <polyline points={hotspots.map(({ x, y }) => `${x},${y}`).join(" ")}
+            fill="none" stroke="#ffe4a6" strokeWidth="1.5" strokeDasharray="4 3" vectorEffect="non-scaling-stroke" />
+        </svg>
+
         {/* Hidden signal markers revealed only under the glass */}
         {hotspots.map((spot) => (
           <div
@@ -149,13 +138,14 @@ function OpticalXRayPhoto({
           left: `${lensPos.x}%`,
           top: `${lensPos.y}%`,
         }}
-        className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-[156px] h-[156px] rounded-full border-[1.5px] border-[#ffb200]/90 shadow-[0_0_32px_rgba(255,178,0,0.35),inset_0_0_24px_rgba(255,178,0,0.18)] flex items-center justify-center"
+        className="rs-lens-ring pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-[156px] h-[156px] rounded-full border-[1.5px] border-[#ffb200]/90 shadow-[0_0_32px_rgba(255,178,0,0.35),inset_0_0_24px_rgba(255,178,0,0.18)] flex items-center justify-center"
       >
+        <i key={closest.code} className="rs-focus-dial" />
         {/* Minimal Leica-style optical tick crosshairs */}
         <span className="w-3 h-[1px] bg-[#ffb200]/80" />
         <span className="absolute h-3 w-[1px] bg-[#ffb200]/80" />
         <span className="absolute -top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-[#161313]/90 backdrop-blur-md border border-[#ffb200]/40 text-[9px] font-mono font-bold text-[#ffb200] whitespace-nowrap shadow-md">
-          {closest.code} • {closest.detail}
+          {closest.detail}
         </span>
       </div>
 
@@ -188,11 +178,13 @@ function OpticalXRayPhoto({
         </svg>
       )}
 
-      {/* Minimal Bottom Hint Tag */}
-      <div className="pointer-events-none absolute bottom-3.5 right-3.5 z-20 px-3 py-1 rounded-full bg-[#161313]/85 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#f2e4d8]/90 flex items-center gap-1.5 shadow-lg">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#ffb200] animate-pulse" />
-        <span>{badgeText}</span>
-      </div>
+      <button type="button" aria-label={`Inspect next detail in ${imageAlt.toLowerCase()}`}
+        onPointerMove={event => event.stopPropagation()}
+        onPointerEnter={() => setPointer(null)}
+        onClick={() => { setPointer(null); setOffset(value => (value + 1) % hotspots.length); }}
+        className="absolute bottom-3 left-3 sm:left-auto sm:right-3 z-20 rounded-full border border-white/25 bg-[#161313]/90 px-3 py-2 text-xs font-medium text-white hover:border-[#ffb200] focus-visible:outline-2 focus-visible:outline-[#ffb200] cursor-pointer">
+        Next detail <span aria-hidden="true">↗</span>
+      </button>
     </div>
   );
 }
@@ -201,13 +193,13 @@ function OpticalXRayPhoto({
  * Card 1 Visual: Authentic warm workspace photo (smartphone + MacBook)
  * with interactive optical X-ray loupe revealing app data-flow & OSINT traces.
  */
-export function MalwareOsintLiveVisual() {
+export function MalwareOsintLiveVisual({ focus }: { focus: number }) {
   return (
     <OpticalXRayPhoto
       imageSrc="/images/desk-studio-real.jpg"
       imageAlt="Mobile device and laptop under inspection"
       maskVariant="yellow"
-      badgeText="MOVE LENS • X-RAY INSPECT"
+      focus={focus}
       hotspots={[
         { x: 60, y: 74, code: "DYNAMIC_EXFIL", detail: "SMS → 185.220.xx.41" },
         { x: 43, y: 54, code: "STATIC_DEX", detail: "OBFUSCATED LOADER" },
@@ -221,13 +213,13 @@ export function MalwareOsintLiveVisual() {
  * Card 2 Visual: Authentic real datacenter fiber-optic rack photography
  * with interactive optical X-ray loupe revealing LLM automation & VAPT verification.
  */
-export function LlmVaptLiveVisual() {
+export function LlmVaptLiveVisual({ focus }: { focus: number }) {
   return (
     <OpticalXRayPhoto
       imageSrc="/images/tech-datacenter-radar.jpg"
       imageAlt="Enterprise server infrastructure and fiber cables"
       maskVariant="dark"
-      badgeText="MOVE LENS • INFRA X-RAY"
+      focus={focus}
       hotspots={[
         { x: 32, y: 46, code: "VAPT_MANUAL", detail: "ZERO EXPLOIT PATH" },
         { x: 64, y: 42, code: "LLM_AGENT", detail: "WORKFLOW AUTO • 14S" },

@@ -188,3 +188,447 @@ body {
   animation-play-state: paused;
 }
 
+/* Decorative accents on the existing hero and lab button. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rs-threat-accent {
+      position: relative;
+      view-timeline: --rs-threat block;
+    }
+
+    .rs-threat-accent::after {
+      content: "";
+      position: absolute;
+      left: 0.04em;
+      right: 0.11em;
+      bottom: 0.02em;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ffc556, transparent);
+      pointer-events: none;
+      animation: rs-threat-glint linear both;
+      animation-timeline: --rs-threat;
+      animation-range: entry 40% cover 63%;
+    }
+  }
+
+  .rs-lab-trace { position: relative; isolation: isolate; }
+
+  .rs-lab-trace::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid #36243d55;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    clip-path: inset(0 84% 0 0 round 100px);
+    transition: opacity 160ms ease, clip-path 390ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rs-lab-trace:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    clip-path: inset(0 round 100px);
+  }
+}
+
+@keyframes rs-threat-glint {
+  0% { opacity: 0; transform: translateX(-16%) scaleX(0.35); }
+  36% { opacity: 0.92; transform: translateX(0) scaleX(0.88); }
+  100% { opacity: 0; transform: translateX(14%) scaleX(0.4); }
+}
+
+/* Section accents sit above the backgrounds and below the existing content. */
+.rs-scroll-heading {
+  position: relative;
+}
+
+.rs-scroll-heading::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.04em;
+  bottom: -0.17em;
+  width: 0.76em;
+  height: 2px;
+  background: #c17b1b;
+  transform-origin: left;
+  pointer-events: none;
+}
+
+#live-lab .rs-scroll-heading::after {
+  background: #ffb200;
+}
+
+.rs-lab-scan {
+  position: absolute;
+  inset: 0 clamp(1.25rem, 6vw, 6rem) auto;
+  height: 21px;
+  color: #ffb200;
+  background:
+    linear-gradient(90deg, transparent, #ffb20078, transparent) top / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 32px) top / 100% 8px no-repeat;
+  opacity: 0.45;
+  mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent);
+  pointer-events: none;
+}
+
+.rs-lab-scan::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 12px;
+  background: radial-gradient(ellipse at top left, #ffe0a4a6, transparent 17%) no-repeat;
+  transform: translateX(48%);
+}
+
+.rs-case-contours {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  width: min(37%, 25rem);
+  height: 100%;
+  background: repeating-radial-gradient(ellipse at 97% 29%,
+      transparent 0 11px, currentColor 12px 13px, transparent 14px 20px);
+  opacity: 0.18;
+  mask-image: radial-gradient(ellipse at 97% 26%, #000 8%, transparent 72%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rs-scroll-heading::after {
+      animation: rs-draw-accent linear both;
+      animation-timeline: view();
+      animation-range: cover 5% cover 29%;
+    }
+
+    #live-lab {
+      view-timeline: --rs-live-lab block;
+    }
+
+    #live-lab .rs-scroll-heading::after {
+      animation-timeline: --rs-live-lab;
+    }
+
+    .rs-lab-scan::after {
+      animation: rs-pass-lab linear both;
+      animation-timeline: --rs-live-lab;
+      animation-range: cover 4% cover 59%;
+    }
+
+    .rs-case-viewport {
+      view-timeline: --rs-case-contours block;
+    }
+
+    .rs-case-contours {
+      animation: rs-shift-contours linear both;
+      animation-timeline: --rs-case-contours;
+      animation-range: cover 5% cover 60%;
+    }
+  }
+}
+
+@keyframes rs-draw-accent {
+  from { transform: scaleX(0.18); opacity: 0.45; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes rs-pass-lab {
+  from { transform: translateX(4%); opacity: 0.25; }
+  to { transform: translateX(95%); opacity: 1; }
+}
+
+@keyframes rs-shift-contours {
+  from { transform: translate(6%, 10%); opacity: 0.06; }
+  to { transform: translate(0, 0); opacity: 0.18; }
+}
+
+/* Optical marks around the headline follow the scroll through the portal. */
+.rs-hero-orbit {
+  position: absolute;
+  inset: -11% -6%;
+  pointer-events: none;
+  transform: rotate(-12deg);
+  color: #f6c783;
+}
+.rs-orbit-track,
+.rs-orbit-ticks {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.rs-orbit-track {
+  border: 1px solid #f3ca8b60;
+  mask-image: linear-gradient(90deg, #000 4%, transparent 28% 68%, #000 94%);
+}
+.rs-orbit-track i {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff3ce;
+  box-shadow: 0 0 10px 3px #ffce8266;
+  transform: translate(-50%, -50%);
+}
+.rs-orbit-track i:last-child { left: 100%; }
+.rs-orbit-ticks {
+  inset: -5px;
+  border: 1px dashed #ffe3b24d;
+  mask-image: linear-gradient(90deg, #000, transparent 11% 90%, #000);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rs-orbit-track { animation: rs-orbit-open 1.4s cubic-bezier(.16,1,.3,1) both; }
+  @supports (animation-timeline: view()) {
+    .pb-row-hero { view-timeline: --rs-portal block; }
+    .rs-hero-orbit {
+      animation: rs-orbit-turn linear both;
+      animation-timeline: --rs-portal;
+      animation-range: exit 0% exit 65%;
+    }
+  }
+}
+@keyframes rs-orbit-open {
+  from { transform: scale(.72,.28); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes rs-orbit-turn {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(17deg) scale(1.23,.86); }
+}
+
+.rs-focus-dial {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 15deg, #ffdc89 0 1deg, transparent 1deg 9deg);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rs-optical-photo[data-guided="true"] .rs-lens-ring {
+    transition: left 620ms cubic-bezier(.3,.05,.16,1), top 620ms cubic-bezier(.3,.05,.16,1);
+  }
+  .rs-optical-photo[data-guided="true"] .rs-lens-window {
+    transition: clip-path 620ms cubic-bezier(.3,.05,.16,1);
+  }
+  .rs-focus-dial { animation: rs-focus-lock 720ms cubic-bezier(.18,.65,.2,1) both; }
+}
+@keyframes rs-focus-lock {
+  from { transform: rotate(-38deg) scale(1.25); opacity: .25; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+/* Three foreshortened rings travel through the center of the Rive portal. */
+.rs-portal-echo { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rs-portal-echo {
+      display: block;
+      position: absolute;
+      pointer-events: none;
+      left: 49%;
+      top: 53%;
+      width: 59%;
+      aspect-ratio: 2.8;
+      transform: translate(-50%, -50%) rotate(8deg);
+    }
+    .rs-portal-echo i {
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid #fff1c0;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #ffd89066, inset 0 0 4px #ffc6e04a;
+      mask-image: conic-gradient(from 24deg, transparent, #000 18% 41%, transparent 53%, #000 72% 88%, transparent);
+      animation: rs-portal-depth linear both;
+      animation-timeline: --rs-portal;
+      animation-range: cover 29% cover 67%;
+    }
+    .rs-portal-echo i:nth-child(2) { animation-range: cover 33% cover 71%; }
+    .rs-portal-echo i:nth-child(3) { animation-range: cover 37% cover 75%; }
+  }
+}
+@keyframes rs-portal-depth {
+  0% { transform: scale(.16) translateY(-18%); opacity: 0; }
+  30% { opacity: .87; }
+  100% { transform: scale(1.65) translateY(17%); opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .rs-portal-title { transform: translateY(-7vw); }
+}
+
+/* The eye is mounted to the heading, independently of the animated Rive artboard. */
+.rs-journey-eye {
+  position: absolute;
+  right: 1%;
+  top: -13%;
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 4.6vw, 70px);
+  aspect-ratio: 1.9;
+  border-radius: 75% 20%;
+  transform: rotate(12deg);
+  background: radial-gradient(circle, #d89c49 0 28%, #f7d794 29% 39%, #fff2dc 40%);
+  box-shadow: 0 0 0 1px #ffe6bd88;
+}
+.rs-journey-eye i, .rs-journey-pupil {
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff3d1 0 8%, transparent 10%), #21132c;
+}
+.rs-journey-eye i { width: 35%; aspect-ratio: 1; }
+[data-journey]:not([data-journey="home"]) .rs-journey-eye i { opacity: 0; }
+.rs-journey-lens {
+  position: fixed;
+  z-index: 25;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #ffcd69, 0 0 0 1px #38214755;
+}
+.rs-journey-lens::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  background: repeating-conic-gradient(from 15deg, #ffe1a1 0 1deg, transparent 1deg 9deg);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  opacity: calc(1 - var(--rs-pupil));
+}
+.rs-journey-pupil {
+  position: absolute;
+  inset: 1px;
+  opacity: var(--rs-pupil);
+}
+.rs-journey-glass, .rs-journey-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.rs-journey-glass { opacity: var(--rs-exposure); }
+.rs-journey-frame { background: #252023; }
+.rs-journey-sample {
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(.7) sepia(.45) contrast(1.2);
+}
+.rs-journey-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, #ffd58828 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(90deg, #ffd58828 0 1px, transparent 1px 18px);
+}
+.rs-journey-bottom { clip-path: inset(var(--rs-split) 0 0); }
+.rs-journey-glass::after {
+  content: "";
+  position: absolute;
+  top: var(--rs-split);
+  width: 100%;
+  left: 0;
+  height: 1px;
+  background: #fff0cf;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-journey="flight"] #creators .rs-lens-ring,
+  [data-journey="transfer"] .rs-lens-ring,
+  [data-journey="dark"] #creators :is(.rs-lens-ring,.rs-lens-window),
+  [data-journey]:not([data-journey="dark"]):not([data-journey="transfer"]):not([data-journey="home"]) #platforms :is(.rs-lens-ring,.rs-lens-window) {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-journey-lens { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-journey="transfer"] .rs-lens-window,
+  [data-journey="flight"] #creators .rs-lens-window { opacity: var(--rs-native-glass, 0); }
+}
+.rs-journey-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid #ffe1a1;
+  box-shadow: inset 0 0 14px #f5cd752e, 0 0 8px #38214738;
+}
+.rs-journey-top .rs-journey-sample {
+  filter: grayscale(.62) sepia(.85) saturate(1.45) contrast(1.23);
+}
+.rs-journey-bottom .rs-journey-sample {
+  filter: saturate(.75) contrast(1.2);
+}
+
+/* A photographic plate leading into the capability diagram. */
+.rs-discovery-intro {
+  position: relative;
+  isolation: isolate;
+  margin: 0 max(-2.5rem, -4vw) clamp(2rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: 43% 57%;
+  align-items: center;
+  background: #161715;
+  color: #f4ede3;
+  overflow: hidden;
+}
+#discovery { padding-inline: min(4vw, 2.5rem); scroll-margin-top: 64svh; }
+.rs-discovery-copy {
+  z-index: 1;
+  padding-block: 3rem;
+  padding-left: max(6vw, calc((100vw - 78rem) / 2));
+}
+.rs-discovery-copy h2 {
+  font: normal clamp(2.75rem, 4.8vw, 5.4rem)/.98 'Exposure', Georgia, serif;
+  letter-spacing: -.045em;
+}
+.rs-discovery-copy h2 em { font-style: italic; color: #dfbb8d; }
+.rs-discovery-copy nav {
+  display: flex;
+  gap: 1.15rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1.65rem;
+}
+.rs-discovery-copy a { display: inline-flex; align-items: center; gap: .4rem; }
+.rs-discovery-copy a svg { width: .95em; height: .95em; }
+.rs-discovery-link { font-size: .875rem; font-weight: 600; }
+.rs-discovery-link:hover { text-decoration: underline; text-underline-offset: .3em; }
+.rs-engraving {
+  position: relative;
+  height: clamp(290px, 29vw, 485px);
+  overflow: hidden;
+  isolation: isolate;
+  mask-image: linear-gradient(90deg, transparent, #000 12% 94%, #000b);
+}
+.rs-engraving-photo { object-fit: cover; filter: saturate(.56) contrast(1.12); }
+.rs-engraving[data-ready] .rs-engraving-photo {
+  mask-image: linear-gradient(90deg, transparent calc(var(--rs-print-cut) - 1%), #000 calc(var(--rs-print-cut) + 1%));
+}
+.rs-engraving-brand { position: absolute; inset: 0; display: grid; place-items: center; }
+.rs-engraving-brand svg { width: min(36%, 175px); height: auto; }
+/* Register a thin foil face with the raised strokes as the plate develops. */
+.rs-engraving[data-ready] .rs-engraving-brand {
+  z-index: 1;
+  opacity: .5;
+  mask-image: linear-gradient(90deg, #000 calc(var(--rs-print-cut) - 23%), transparent calc(var(--rs-print-cut) - 6%));
+}
+.rs-engraving[data-ready] .rs-engraving-brand svg {
+  position: absolute;
+  left: calc(53% + var(--rs-raise-x));
+  top: calc(53% + var(--rs-raise-y));
+  width: var(--rs-mark-size);
+  height: var(--rs-mark-size);
+  transform: translate(-50%, -50%);
+}
+.rs-engraving canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 767px) {
+  .rs-discovery-intro { grid-template-columns: 1fr; }
+  .rs-discovery-copy { padding: 2.4rem 6vw .6rem; }
+  .rs-discovery-copy nav { margin-top: 1.15rem; gap: .9rem; }
+  .rs-discovery-copy .stay22-btn-yellow { padding: .75rem 1rem; }
+  .rs-engraving {
+    height: clamp(220px, 53vw, 310px);
+    mask-image: linear-gradient(180deg, transparent, #000 15%);
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
 import { ArrowUpRight, CheckCircle2, Mail, ShieldCheck, Loader2 } from "lucide-react";
@@ -10,6 +10,7 @@ const SERVICE_OPTIONS = [
   "OSINT Pipeline",
   "LLM Automation",
   "VAPT Services",
+  "General Inquiry",
 ] as const;
 
 export function RootsightContactSection() {
@@ -20,20 +21,41 @@ export function RootsightContactSection() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorText, setErrorText] = useState("");
 
+  const nameInput = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
+    let focusFrame = 0;
     const onPrefill = (event: Event) => {
-      const custom = event as CustomEvent<{ service?: string; message?: string }>;
+      const custom = event as CustomEvent<{ service?: string; message?: string; fromFaq?: boolean }>;
       if (custom.detail?.service) {
         setSelectedService(custom.detail.service);
       }
       if (custom.detail?.message) {
-        setMessage(custom.detail.message);
+        const next = custom.detail.message;
+        setMessage(current => {
+          if (!custom.detail.fromFaq || !current.trim()) return next;
+          if (current === next || current.endsWith(`\n\n${next}`)) return current;
+          return `${current.trimEnd()}\n\n${next}`;
+        });
       }
       setStatus("idle");
+      if (custom.detail.fromFaq) {
+        cancelAnimationFrame(focusFrame);
+        focusFrame = requestAnimationFrame(() => {
+          nameInput.current?.focus({ preventScroll: true });
+          nameInput.current?.scrollIntoView({
+            block: "center",
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+          });
+        });
+      }
     };
 
     window.addEventListener("rootsight:prefill-contact", onPrefill);
-    return () => window.removeEventListener("rootsight:prefill-contact", onPrefill);
+    return () => {
+      window.removeEventListener("rootsight:prefill-contact", onPrefill);
+      cancelAnimationFrame(focusFrame);
+    };
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -89,21 +111,21 @@ export function RootsightContactSection() {
             </span>
 
             <h2
-              className="font-heading text-3xl sm:text-5xl font-normal leading-[0.98] tracking-tight text-[#262222]"
+              className="rs-scroll-heading font-heading text-3xl sm:text-5xl font-normal leading-[0.98] tracking-tight text-[#262222]"
               style={{ fontFamily: "'Exposure', Georgia, serif" }}
             >
-              Bring us your{" "}
+              Let’s talk{" "}
               <em
                 className="font-serif italic font-normal"
                 style={{ fontFamily: "'Exposure', Georgia, serif", fontStyle: "italic" }}
               >
-                problem
+                security
               </em>{" "}
-              or book a live demo.
+              or AI.
             </h2>
 
             <p className="text-sm sm:text-base text-[#262222]/80 leading-relaxed font-medium">
-              Whether you want to inspect where an app sends data, deploy an OSINT pipeline, automate a workflow with LLMs, or schedule a VAPT audit—our founders reply directly.
+              Tell us what you need. A founder will reply.
             </p>
 
             <div className="pt-3 space-y-2.5 border-t border-[#262222]/10">
@@ -144,7 +166,7 @@ export function RootsightContactSection() {
                   Brief received.
                 </h3>
                 <p className="text-sm sm:text-base text-[#262222]/75 max-w-md mx-auto">
-                  Our founding team has your inquiry for <strong>{selectedService}</strong> and will respond shortly via email.
+                  We’ll reply by email about <strong>{selectedService}</strong>.
                 </p>
                 <button
                   type="button"
@@ -168,6 +190,7 @@ export function RootsightContactSection() {
                         <button
                           key={service}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => setSelectedService(service)}
                           className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
                             active
@@ -189,6 +212,7 @@ export function RootsightContactSection() {
                       Your Name
                     </label>
                     <input
+                      ref={nameInput}
                       id="rs-name"
                       type="text"
                       required
@@ -218,7 +242,7 @@ export function RootsightContactSection() {
                 {/* Message / Problem Statement */}
                 <div className="space-y-1.5">
                   <label htmlFor="rs-message" className="block text-xs font-bold text-[#262222]/75">
-                    Tell us your scope, app, or problem to automate
+                    Tell us what you need
                   </label>
                   <textarea
                     id="rs-message"
@@ -226,7 +250,7 @@ export function RootsightContactSection() {
                     rows={3}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share the app you want analyzed, investigation requirement, workflow bottleneck to automate with LLMs, or VAPT scope..."
+                    placeholder="A brief description of your project"
                     className="w-full rounded-2xl bg-white border border-[#262222]/15 px-4 py-3 text-sm text-[#262222] placeholder:text-[#262222]/35 focus:outline-none focus:border-[#ffb200] transition-colors resize-none"
                   />
                 </div>
@@ -237,7 +261,7 @@ export function RootsightContactSection() {
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                   <span className="text-xs text-[#262222]/55">
-                    Confidential response directly from our technical founders.
+                    Confidential inquiry.
                   </span>
                   <button
                     type="submit"

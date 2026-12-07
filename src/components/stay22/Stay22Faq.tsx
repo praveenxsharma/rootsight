@@ -1,130 +1,106 @@
 "use client";
 
-import React, { useState } from "react";
-import { Plus, Minus } from "lucide-react";
-import { RiveAnimation } from "./RiveAnimation";
-import { Fit, Alignment } from "@rive-app/react-canvas";
+import { FaqRotor } from "./FaqRotor";
+import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { ArrowRight, CornerDownRight, MoveHorizontal } from "lucide-react";
+import "./faq.css";
 
-const ROOTSIGHT_FAQS = [
+const entries = [
   {
-    q: "What does Rootsight Cyber Technologies do?",
-    a: "Rootsight Cyber Technologies is a Startup India (DPIIT) recognized cybersecurity and applied AI company. We deliver four core offerings: our Static + Dynamic App Malware Analyzer, an automated OSINT Investigation Pipeline, bespoke LLM Workflow Automation tailored to your business problems, and full-spectrum VAPT services.",
+    topic: "App data",
+    question: "Where does my app send data?",
+    answer: "We inspect the code, then run the app in an isolated environment. The report shows which servers it contacted and what it sent during the test.",
+    photo: "/images/desk-studio-real.jpg",
   },
   {
-    q: "How does your Malware Analyzer identify where an app sends data?",
-    a: "Our Malware Analyzer inspects applications across two complementary layers. Static Analysis decompiles the app to audit permissions, hardcoded keys, embedded trackers, and suspicious endpoints. Dynamic Analysis executes the app inside an isolated sandbox, intercepting live network traffic and runtime API calls to reveal exact outbound servers, hidden data exfiltration, and covert behavior.",
+    topic: "Privacy",
+    question: "Can our data stay on-site?",
+    answer: "Yes. We support on-premises and air-gapped deployments. You can also run a private deployment in your own cloud.",
+    photo: "/images/tech-datacenter-radar.jpg",
   },
   {
-    q: "Who is the Malware Analyzer designed for?",
-    a: "It is built for enterprises vetting internal or third-party vendor apps, fintech and SaaS security teams verifying data privacy compliance, and cybercrime or SOC analysts dissecting suspicious APKs and binaries—delivering executive-ready risk verdicts and technical evidence in minutes.",
-  },
-  {
-    q: "What can Rootsight's OSINT Pipeline find for my investigation?",
-    a: "Our OSINT Pipeline takes starting identifiers such as a username, email, phone number, domain, or alias and automates multi-source open-source collection. It correlates social footprints, linked accounts, infrastructure records, and public exposure signals into a unified, investigation-ready target dossier.",
-  },
-  {
-    q: "How does your custom LLM Automation service work?",
-    a: "You bring us the manual, repetitive, or data-heavy problem slowing your team down—whether it is report generation, document/evidence triage, alert summarization, or internal operations. We architect, integrate, and deploy custom LLM pipelines and AI agents tailored to your exact workflow so your team works effortlessly.",
-  },
-  {
-    q: "What is included in Rootsight's VAPT services?",
-    a: "We perform manual and automated Vulnerability Assessment & Penetration Testing (VAPT) across Web Applications, Android & iOS Mobile Apps, APIs, Cloud Infrastructure, and Networks. Every engagement includes verified proof-of-concept findings, CVSS risk prioritization, developer remediation guidance, and re-testing certification.",
-  },
-  {
-    q: "Can our Malware Analyzer, OSINT, or LLM pipelines run privately or on-premises?",
-    a: "Yes. We support private cloud, dedicated on-premises, and air-gapped deployments so sensitive applications, investigative leads, and proprietary company data never leave your controlled environment.",
-  },
-  {
-    q: "Who founded Rootsight and is it Startup India (DPIIT) recognized?",
-    a: "Rootsight was founded by Sumit Vishnoi, Vishwash Tank, Praveen Sharma, and Udit Chhipa—combining cybersecurity leadership, scalable systems design, DevSecOps, and low-level malware research. Rootsight is officially registered and recognized under Startup India (DPIIT), Government of India.",
-  },
-  {
-    q: "How can we book a demo, scope a VAPT audit, or share an automation problem?",
-    a: "Reach out anytime via our contact section or email contact@rootsight.in. Tell us whether you want a Malware Analyzer or OSINT Pipeline demo, a VAPT quote, or a custom LLM workflow built around your team's bottleneck.",
+    topic: "Testing",
+    question: "What happens after a security test?",
+    answer: "You get verified findings, a risk rating for each issue, and recommended fixes. Once your team makes the changes, we retest them.",
+    photo: "/images/tech-investigator-osint.jpg",
   },
 ];
 
 export function Stay22Faq() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [active, setActive] = useState(0);
+  const [ready, setReady] = useState(false);
+  const [question, setQuestion] = useState("");
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
+  function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const destinations: Record<string, number> = {
+      ArrowLeft: (index + entries.length - 1) % entries.length,
+      ArrowRight: (index + 1) % entries.length,
+      Home: 0,
+      End: entries.length - 1,
+    };
+    const next = destinations[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    setActive(next);
+    tabs.current[next]?.focus();
+  }
+
+  function continueQuestion(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const message = question.trim();
+    if (!message) return;
+    window.dispatchEvent(new CustomEvent("rootsight:prefill-contact", {
+      detail: { service: "General Inquiry", message, fromFaq: true },
+    }));
+  }
 
   return (
-    <section id="faq" className="pt-24 pb-14 md:pt-24 md:pb-16 bg-[#eadecc] border-b border-[#262222]/10 relative z-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Sticky Column with Rive FAQ Character */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
-            <div className="space-y-2.5">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#262222]/60">
-                Frequently Asked Questions
-              </span>
-              <h2
-                className="font-heading text-3xl sm:text-5xl font-normal leading-[0.95] tracking-tight text-[#262222]"
-                style={{ fontFamily: "'Exposure', Georgia, serif" }}
-              >
-                Everything you need to know
-              </h2>
-              <p className="text-sm sm:text-base text-[#262222]/80 leading-relaxed font-medium">
-                Clear answers about our Static + Dynamic Malware Analyzer, OSINT Pipeline, custom LLM workflow automation, and VAPT services.
-              </p>
-            </div>
+    <section id="faq" className="rs-questions" aria-labelledby="rs-questions-title">
+      <div className="rs-rotor-floor" aria-hidden="true" />
+      <div className="rs-questions-layout">
+        <header className="rs-questions-intro">
+          <h2 id="rs-questions-title">What’s on <br />your <em>mind?</em></h2>
+        </header>
 
-            {/* Sticky Interactive Rive FAQ Animation (faq.riv) */}
-            <div className="w-full h-60 sm:h-64 max-w-xs rounded-[24px] overflow-hidden bg-[#ffb200]/15 border border-black/5 shadow-lg relative flex items-center justify-center p-3">
-              <RiveAnimation
-                src="/stay22/faq.riv"
-                stateMachines="State Machine 1"
-                fit={Fit.Contain}
-                alignment={Alignment.Center}
-                autoplay={true}
-                className="w-full h-full"
-              />
-            </div>
+        <div className="rs-rotor-unit" data-ready={ready}>
+          <div className="rs-rotor-stage">
+            <FaqRotor entries={entries} active={active} onSelect={setActive} onReady={setReady} />
+            {entries.map((entry, index) => (
+              <div key={entry.topic} id={`rs-answer-${index}`} role="tabpanel"
+                aria-labelledby={`rs-topic-${index}`} tabIndex={0} hidden={index !== active}
+                className="rs-rotor-reading">
+                <h3>{entry.question}</h3>
+                <p>{entry.answer}</p>
+              </div>
+            ))}
           </div>
-
-          {/* Right Accordion Questions */}
-          <div className="lg:col-span-7 space-y-2.5">
-            {ROOTSIGHT_FAQS.map((faq, i) => {
-              const isOpen = openIndex === i;
-              return (
-                <div
-                  key={i}
-                  className="rounded-2xl bg-[#faf4ec] border border-[#262222]/10 overflow-hidden transition-all shadow-xs"
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggle(i)}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-black/[0.02] transition-colors"
-                    aria-expanded={isOpen}
-                  >
-                    <span
-                      className="font-heading text-base sm:text-lg font-normal text-[#262222] tracking-tight leading-snug"
-                      style={{ fontFamily: "'Exposure', Georgia, serif" }}
-                    >
-                      {faq.q}
-                    </span>
-                    <span className="w-7 h-7 rounded-full bg-black/5 flex items-center justify-center shrink-0">
-                      {isOpen ? (
-                        <Minus className="w-3.5 h-3.5 text-[#262222]" />
-                      ) : (
-                        <Plus className="w-3.5 h-3.5 text-[#262222]" />
-                      )}
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div className="px-5 pb-4 pt-1.5 text-[#262222]/85 text-xs sm:text-sm leading-relaxed border-t border-[#262222]/5">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          <div className="rs-rotor-controls">
+            <div role="tablist" aria-label="Question topics" className="rs-rotor-tabs">
+              {entries.map(({ topic }, index) => (
+                <button type="button" key={topic} role="tab" id={`rs-topic-${index}`}
+                  ref={node => { tabs.current[index] = node; }}
+                  aria-selected={active === index} aria-controls={`rs-answer-${index}`}
+                  tabIndex={active === index ? 0 : -1}
+                  onClick={() => setActive(index)} onKeyDown={event => navigate(event, index)}>
+                  {topic}
+                </button>
+              ))}
+            </div>
+            {ready && <span className="rs-rotor-hint"><MoveHorizontal aria-hidden="true" /> Drag to rotate</span>}
           </div>
         </div>
+
+        <form className="rs-ask-form" onSubmit={continueQuestion}>
+          <label htmlFor="rs-own-question"><CornerDownRight aria-hidden="true" /> Ask your own question</label>
+          <div className="rs-ask-line">
+            <input id="rs-own-question" type="text" required value={question}
+              onChange={event => setQuestion(event.target.value)} placeholder="Write your question…" />
+            <button type="submit" aria-label="Continue to contact with your question" disabled={!question.trim()}>
+              Continue <ArrowRight aria-hidden="true" />
+            </button>
+          </div>
+        </form>
       </div>
     </section>
   );

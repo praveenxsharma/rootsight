@@ -5,30 +5,23 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { RiveAnimation } from "./RiveAnimation";
 import { Fit, Alignment } from "@rive-app/react-canvas";
 import { MalwareOsintLiveVisual, LlmVaptLiveVisual } from "./MinimalCardVisuals";
+import { RackEngraving } from "./RackEngraving";
 import { RootsightHubDiagram } from "./RootsightHubDiagram";
 
 const INTEL_TICKER_ITEMS = [
-  "Static Code Decompilation",
-  "Dynamic Sandbox Execution",
-  "App Data-Flow Mapping",
-  "Hidden Endpoint Detection",
-  "Live Traffic Interception",
-  "OSINT Entity Resolution",
-  "Digital Footprint Profiling",
-  "Identity Link Graphs",
-  "Investigation Dossiers",
+  "Decompilation",
+  "Sandbox analysis",
+  "App traffic",
+  "Identity graphs",
+  "Public records",
 ];
 
 const AUTOMATION_VAPT_TICKER_ITEMS = [
-  "Custom LLM Workflows",
-  "Agentic AI Pipelines",
-  "Automated Triage & Reporting",
-  "Private On-Prem AI",
-  "Web App VAPT",
-  "Android & iOS Pentesting",
-  "API Security Audits",
-  "Cloud & Network Hardening",
-  "Compliance Re-Testing",
+  "Private AI",
+  "Triage",
+  "Web & mobile testing",
+  "API audits",
+  "Cloud security",
 ];
 
 export function Stay22ValueProps() {
@@ -44,7 +37,16 @@ export function Stay22ValueProps() {
   const [card1Height, setCard1Height] = useState(680);
   const [card2Height, setCard2Height] = useState(680);
 
+  const [firstFocus, setFirstFocus] = useState(0);
+  const [secondFocus, setSecondFocus] = useState(0);
+
   useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const focusAt = (top: number, height: number) => {
+      if (motionPreference.matches) return 0;
+      const travel = (window.innerHeight * 0.78 - top) / Math.max(height, window.innerHeight * 0.7);
+      return Math.min(2, Math.max(0, Math.floor(travel * 3)));
+    };
     const updateHeights = () => {
       if (card1Ref.current) {
         setCard1Height(card1Ref.current.offsetHeight);
@@ -64,6 +66,7 @@ export function Stay22ValueProps() {
           // Card 1 scroll progress calculation based on placeholder 0
           if (placeholder0Ref.current && card1Ref.current) {
             const p0Rect = placeholder0Ref.current.getBoundingClientRect();
+            setFirstFocus(focusAt(p0Rect.top, p0Rect.height));
             const stickyTop = 96;
             const scrolled = stickyTop - p0Rect.top;
             const totalDistance = Math.max(1, placeholder0Ref.current.offsetHeight);
@@ -73,13 +76,15 @@ export function Stay22ValueProps() {
             const translateY1 = -progress1 * 16;
             const brightness1 = 1 - progress1 * 0.12;
 
-            card1Ref.current.style.transform = `scale(${scale1}) translateY(${translateY1}px)`;
+            const tilt = motionPreference.matches ? 0 : -5 * progress1;
+            card1Ref.current.style.transform = `perspective(1400px) translateY(${translateY1}px) rotateX(${tilt}deg) scale(${scale1})`;
             card1Ref.current.style.filter = `brightness(${brightness1})`;
           }
 
           // Card 2 scroll progress calculation based on placeholder 1
           if (placeholder1Ref.current && card2Ref.current) {
             const p1Rect = placeholder1Ref.current.getBoundingClientRect();
+            setSecondFocus(focusAt(p1Rect.top, p1Rect.height));
             const stickyTop2 = 104;
             const scrolled2 = stickyTop2 - p1Rect.top;
             const totalDistance2 = Math.max(1, placeholder1Ref.current.offsetHeight);
@@ -88,7 +93,10 @@ export function Stay22ValueProps() {
             const scale2 = 1 - progress2 * 0.04;
             const translateY2 = -progress2 * 12;
 
-            card2Ref.current.style.transform = `scale(${scale2}) translateY(${translateY2}px)`;
+            // As the second card crosses the viewport, its leading edge settles onto the stack.
+            const entry = Math.min(1, Math.max(0, (p1Rect.top - stickyTop2) / Math.max(1, window.innerHeight - stickyTop2)));
+            const tilt = motionPreference.matches ? 0 : entry * 12;
+            card2Ref.current.style.transform = `perspective(1400px) translateY(${translateY2}px) rotateX(${tilt}deg) scale(${scale2})`;
           }
 
           ticking = false;
@@ -123,9 +131,9 @@ export function Stay22ValueProps() {
           <nav className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
             <a
               href="#live-lab"
-              className="stay22-btn-yellow flex items-center gap-2 group shadow-lg hover:scale-105 transition-all"
+              className="stay22-btn-yellow rs-lab-trace flex items-center gap-2 group shadow-lg hover:scale-105 transition-all"
             >
-              <span>Try Interactive Live Lab</span>
+              <span>Try the lab</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </a>
 
@@ -158,9 +166,6 @@ export function Stay22ValueProps() {
             </em>{" "}
             partner.
           </h2>
-          <p className="mt-3 text-base sm:text-xl text-[#262222]/80 max-w-2xl mx-auto font-medium">
-            Exposing where app data goes, accelerating OSINT investigations, automating workflows with LLMs, and hardening every system.
-          </p>
         </div>
 
         {/* ====================================================
@@ -176,32 +181,31 @@ export function Stay22ValueProps() {
           <article
             ref={card1Ref}
             id="creators"
-            className="pb-row-stacked-content__content rounded-[28px] md:rounded-[32px] bg-[#ffb200] text-[#2a2626] p-5 sm:p-7 md:p-9 shadow-2xl overflow-hidden grid lg:grid-cols-12 gap-6 items-center z-10 will-change-transform"
+            className="pb-row-stacked-content__content rounded-[28px] md:rounded-[32px] bg-[#ffb200] text-[#2a2626] p-5 sm:p-7 md:p-9 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center z-10 will-change-transform"
             style={{
               gridColumn: "1",
               gridRow: "1 / span 2",
               position: "sticky",
-              top: "86px",
+              top: `min(86px, calc(100svh - ${card1Height + 16}px))`,
               alignSelf: "start",
               transformOrigin: "top center",
               transition: "transform 0.08s ease-out, filter 0.08s ease-out",
             }}
           >
-            <div className="lg:col-span-6 space-y-3.5 flex flex-col justify-between">
+            <div className="min-w-0 lg:col-span-6 space-y-3.5 flex flex-col justify-between">
               <div className="space-y-2.5">
                 <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-black/10 px-3 py-1 rounded-full">
-                  Malware Analysis &amp; OSINT Intelligence
+                  Malware &amp; OSINT
                 </span>
                 <h3
                   className="font-heading text-2xl sm:text-4xl font-normal leading-[1.06]"
                   style={{ fontFamily: "'Exposure', Georgia, serif" }}
                 >
-                  Track where every byte goes &amp;{" "}
-                  <em className="font-serif italic">investigate anyone faster</em>
+                  Follow the{" "}
+                  <em className="font-serif italic">data.</em>
                 </h3>
                 <p className="text-sm sm:text-base text-[#2a2626]/85 leading-relaxed font-medium">
-                  <strong>Stop guessing what suspicious apps transmit or wasting days chasing scattered leads. </strong>
-                  Our Malware Analyzer pairs static and dynamic analysis to reveal hidden data destinations, while our OSINT Pipeline turns a single clue into a verified dossier.
+                  App traffic and public records in one report.
                 </p>
               </div>
 
@@ -229,9 +233,10 @@ export function Stay22ValueProps() {
               {/* Running Horizontal Marquee Ticker 1 */}
               <div className="w-full overflow-hidden py-2 border-y border-black/10">
                 <div className="animate-ticker flex items-center gap-6 whitespace-nowrap">
-                  {[...INTEL_TICKER_ITEMS, ...INTEL_TICKER_ITEMS].map((name, i) => (
+                  {[...INTEL_TICKER_ITEMS, ...INTEL_TICKER_ITEMS, ...INTEL_TICKER_ITEMS, ...INTEL_TICKER_ITEMS].map((name, i) => (
                     <span
                       key={i}
+                      aria-hidden={i >= INTEL_TICKER_ITEMS.length}
                       className="text-xs sm:text-sm font-bold text-[#2a2626]/80 flex items-center gap-3"
                     >
                       <span>{name}</span>
@@ -246,15 +251,15 @@ export function Stay22ValueProps() {
                   href="#live-lab"
                   className="inline-flex items-center gap-2 bg-[#2a2626] text-[#f2e4d8] hover:bg-black px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm tracking-tight transition-all shadow-md hover:scale-105"
                 >
-                  <span>Test Malware &amp; OSINT Live</span>
+                  <span>Open the lab</span>
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </a>
               </div>
             </div>
 
             {/* Right Media: Bespoke live-animated Malware & OSINT telemetry visual */}
-            <div className="lg:col-span-6 relative flex justify-center items-center">
-              <MalwareOsintLiveVisual />
+            <div className="min-w-0 lg:col-span-6 relative flex justify-center items-center">
+              <MalwareOsintLiveVisual focus={firstFocus} />
             </div>
           </article>
 
@@ -276,31 +281,30 @@ export function Stay22ValueProps() {
           <article
             ref={card2Ref}
             id="platforms"
-            className="pb-row-stacked-content__content rounded-[28px] md:rounded-[32px] bg-[#2a2626] text-[#f2e4d8] p-5 sm:p-7 md:p-9 shadow-[0_-25px_60px_rgba(0,0,0,0.55)] overflow-hidden grid lg:grid-cols-12 gap-6 items-center z-20 will-change-transform"
+            className="pb-row-stacked-content__content rounded-[28px] md:rounded-[32px] bg-[#2a2626] text-[#f2e4d8] p-5 sm:p-7 md:p-9 shadow-[0_-25px_60px_rgba(0,0,0,0.55)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center z-20 will-change-transform"
             style={{
               gridColumn: "1",
               gridRow: "2 / span 1",
               position: "sticky",
-              top: "94px",
+              top: `min(94px, calc(100svh - ${card2Height + 16}px))`,
               alignSelf: "start",
               transformOrigin: "top center",
               transition: "transform 0.08s ease-out",
             }}
           >
-            <div className="lg:col-span-6 space-y-3.5 flex flex-col justify-between order-2 lg:order-1">
+            <div className="min-w-0 lg:col-span-6 space-y-3.5 flex flex-col justify-between order-2 lg:order-1">
               <div className="space-y-2.5">
                 <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-white/10 text-[#ffb200] px-3 py-1 rounded-full">
-                  LLM Workflow Automation &amp; VAPT Services
+                  LLM automation &amp; VAPT
                 </span>
                 <h3
                   className="font-heading text-2xl sm:text-4xl font-normal leading-[1.06] text-white"
                   style={{ fontFamily: "'Exposure', Georgia, serif" }}
                 >
-                  Give us your problem to automate—and <em className="font-serif italic text-[#ffb200]">lock down every flaw</em>
+                  Test systems. <em className="font-serif italic text-[#ffb200]">Automate triage.</em>
                 </h3>
                 <p className="text-sm sm:text-base text-white/80 leading-relaxed font-medium">
-                  <strong>Manual workflows drain your team; unpatched flaws expose your business. </strong>
-                  Bring us any repetitive operational challenge and we automate it with private LLMs—backed by manual + automated VAPT across web, mobile, API, and cloud.
+                  Private AI and hands-on security testing.
                 </p>
               </div>
 
@@ -324,9 +328,10 @@ export function Stay22ValueProps() {
               {/* Running Horizontal Marquee Ticker 2 */}
               <div className="w-full overflow-hidden py-2 border-y border-white/10">
                 <div className="animate-ticker flex items-center gap-6 whitespace-nowrap">
-                  {[...AUTOMATION_VAPT_TICKER_ITEMS, ...AUTOMATION_VAPT_TICKER_ITEMS].map((name, i) => (
+                  {[...AUTOMATION_VAPT_TICKER_ITEMS, ...AUTOMATION_VAPT_TICKER_ITEMS, ...AUTOMATION_VAPT_TICKER_ITEMS, ...AUTOMATION_VAPT_TICKER_ITEMS].map((name, i) => (
                     <span
                       key={i}
+                      aria-hidden={i >= AUTOMATION_VAPT_TICKER_ITEMS.length}
                       className="text-xs sm:text-sm font-bold text-white/80 flex items-center gap-3"
                     >
                       <span className="text-[#ffb200]">{name}</span>
@@ -341,15 +346,15 @@ export function Stay22ValueProps() {
                   href="#contact"
                   className="inline-flex items-center gap-2 bg-[#ffb200] text-[#2a2626] hover:bg-[#ffa000] px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm tracking-tight transition-all shadow-md hover:scale-105"
                 >
-                  <span>Automate &amp; Secure Your Stack</span>
+                  <span>Talk to our team</span>
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </a>
               </div>
             </div>
 
             {/* Right Media: Bespoke live-animated LLM Automation & VAPT visual */}
-            <div className="lg:col-span-6 order-1 lg:order-2 relative flex justify-center items-center">
-              <LlmVaptLiveVisual />
+            <div className="min-w-0 lg:col-span-6 order-1 lg:order-2 relative flex justify-center items-center">
+              <LlmVaptLiveVisual focus={secondFocus} />
             </div>
           </article>
 
@@ -370,40 +375,26 @@ export function Stay22ValueProps() {
       </section>
 
       {/* ========================================================
-          SECTION 3: One reason to partner (Interactive onereason.riv)
+          SECTION 3: From discovery to remediation (Interactive onereason.riv)
           ======================================================== */}
       <section
         ref={oneReasonRef}
-        className="pb-row-text-media-shape pt-20 pb-14 md:pt-24 md:pb-16 px-4 sm:px-8 lg:px-10 border-t border-[#262222]/10 bg-[#eadecc] relative z-30 shadow-[0_-25px_60px_rgba(0,0,0,0.2)]"
+        id="discovery"
+        className="pb-row-text-media-shape pb-14 md:pb-16 px-4 sm:px-8 lg:px-10 border-t border-[#262222]/10 bg-[#eadecc] relative z-30 shadow-[0_-25px_60px_rgba(0,0,0,0.2)]"
       >
-        <div className="max-w-4xl mx-auto text-center mb-7 space-y-2.5">
-          <h2
-            className="font-heading text-3xl sm:text-5xl font-normal leading-[0.95] tracking-tight text-[#262222]"
-            style={{ fontFamily: "'Exposure', Georgia, serif" }}
-          >
-            One reason to partner
-          </h2>
-          <p className="text-sm sm:text-base text-[#262222]/80 max-w-2xl mx-auto font-medium leading-relaxed">
-            One partner from threat discovery to AI automation. Inspect where apps send data, run deep OSINT investigations, automate manual work with LLMs, and fortify your systems through VAPT.
-          </p>
-
-          <nav className="pt-1 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#products"
-              className="stay22-btn-yellow flex items-center gap-2 group shadow-md hover:scale-105 transition-all"
-            >
-              <span>Explore Solutions</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </a>
-
-            <a
-              href="#contact"
-              className="stay22-btn-primary flex items-center gap-2 group shadow-md hover:scale-105 transition-all py-2.5 px-5"
-            >
-              <span>Bring Us Your Problem</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </a>
-          </nav>
+        <div className="rs-discovery-intro">
+          <div className="rs-discovery-copy">
+            <h2>From discovery<br />to <em>remediation</em></h2>
+            <nav aria-label="Discovery">
+              <a href="#products" className="stay22-btn-yellow">
+                Explore Solutions <ArrowRight aria-hidden="true" />
+              </a>
+              <a href="#contact" className="rs-discovery-link">
+                Discuss your project <ArrowUpRight aria-hidden="true" />
+              </a>
+            </nav>
+          </div>
+          <RackEngraving />
         </div>
 
         {/* Custom Animated Rootsight Hub-and-Spoke Diagram (replaces travel onereason.riv) */}
@@ -411,7 +402,7 @@ export function Stay22ValueProps() {
       </section>
 
       {/* ========================================================
-          SECTION 4: Three pillars of Rootsight (human.riv, lucrative.riv, effortless.riv)
+          SECTION 4: How we work (human.riv, lucrative.riv, effortless.riv)
           ======================================================== */}
       <section
         ref={columnsRef}
@@ -423,7 +414,7 @@ export function Stay22ValueProps() {
             className="font-heading text-3xl sm:text-5xl font-normal leading-[0.95] tracking-tight text-[#262222]"
             style={{ fontFamily: "'Exposure', Georgia, serif" }}
           >
-            Three pillars of Rootsight
+            How we work
           </h2>
         </div>
 
@@ -450,17 +441,10 @@ export function Stay22ValueProps() {
                 Deep Visibility
               </h3>
               <p className="text-sm text-[#262222]/80 leading-relaxed font-medium">
-                Static + dynamic malware inspection and automated OSINT pipelines that expose hidden data destinations, covert trackers, and connected identities.
+                Trace app traffic and connect public findings.
               </p>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-[#262222]/10 flex items-center justify-between text-xs font-bold text-[#262222]/70">
-              <span>Malware &amp; OSINT Lab</span>
-              <span className="text-[#ffb200] font-extrabold flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#ffb200]" />
-                Static + Dynamic
-              </span>
-            </div>
           </div>
 
           {/* Column 2: Security First (lucrative.riv) */}
@@ -484,17 +468,10 @@ export function Stay22ValueProps() {
                 Security First
               </h3>
               <p className="text-sm text-[#262222]/80 leading-relaxed font-medium">
-                Manual + automated VAPT and private, on-premises deployment options backed by Startup India (DPIIT) recognition and strict data privacy.
+                Manual and automated testing, with private deployment options.
               </p>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-[#262222]/10 flex items-center justify-between text-xs font-bold text-[#262222]/70">
-              <span>VAPT &amp; Privacy</span>
-              <span className="text-[#ffb200] font-extrabold flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#ffb200]" />
-                On-Prem Ready
-              </span>
-            </div>
           </div>
 
           {/* Column 3: Effortless AI (effortless.riv) */}
@@ -518,17 +495,10 @@ export function Stay22ValueProps() {
                 Effortless AI
               </h3>
               <p className="text-sm text-[#262222]/80 leading-relaxed font-medium">
-                Give us your complex, repetitive problem—we engineer custom LLM automation pipelines that turn hours of manual effort into effortless execution.
+                Private LLM workflows for repetitive tasks.
               </p>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-[#262222]/10 flex items-center justify-between text-xs font-bold text-[#262222]/70">
-              <span>Applied LLM AI</span>
-              <span className="text-[#ffb200] font-extrabold flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#ffb200]" />
-                Custom Workflows
-              </span>
-            </div>
           </div>
         </div>
       </section>

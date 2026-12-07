@@ -135,7 +135,7 @@ export function Stay22Navbar() {
               href="#team"
               className="hover:text-black/70 transition-colors py-2"
             >
-              Leadership
+              Team
             </a>
 
             {/* Resources Dropdown */}
@@ -171,7 +171,7 @@ export function Stay22Navbar() {
                       href="#faq"
                       className="px-3 py-2 rounded-lg hover:bg-black/10 transition-colors"
                     >
-                      FAQ &amp; Compliance
+                      FAQ
                     </a>
                     <a
                       href="#contact"

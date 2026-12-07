@@ -30,44 +30,53 @@ export function Stay22Hero() {
         />
       </div>
 
-      {/* Row 1: Header (We’re the portal between threat) */}
-      <header className="col-start-1 row-start-1 self-start justify-self-center relative text-white text-center z-10 px-4 pointer-events-none">
+      <div className="rs-portal-echo" aria-hidden="true">
+        <i /><i /><i />
+      </div>
+
+      {/* The headline sits inside the orbit of the existing portal. */}
+      <header className="rs-portal-title col-start-1 row-start-1 self-start justify-self-center relative text-white text-center z-10 px-4 pointer-events-none">
+        <div className="rs-hero-orbit" aria-hidden="true">
+          <div className="rs-orbit-track"><i /><i /></div>
+          <div className="rs-orbit-ticks" />
+        </div>
+        <div className="rs-journey-eye" aria-hidden="true"><i /></div>
         <h1
-          className="font-heading text-white text-center font-normal leading-[0.92] tracking-[-0.04em] text-5xl sm:text-7xl md:text-8xl lg:text-[7.25rem] xl:text-[8rem] select-none m-0"
+          className="relative font-heading text-white text-center font-normal leading-[0.92] tracking-[-0.04em] text-5xl sm:text-7xl md:text-8xl lg:text-[7.25rem] xl:text-[8rem] select-none m-0"
           style={{
             fontFamily: "'Exposure', Georgia, serif",
             textShadow: "0 4px 30px rgba(0,0,0,0.3)",
           }}
         >
-          We’re the portal<br />
-          between{" "}
+          See beneath<br />
+          the{" "}
           <em
-            className="italic font-normal text-white not-italic"
+            className="rs-threat-accent italic font-normal text-white not-italic"
             style={{ fontFamily: "'Exposure', Georgia, serif", fontStyle: "italic" }}
           >
-            threat
+            surface.
           </em>
         </h1>
       </header>
 
-      {/* Row 2: Content (and resolution.) */}
+      {/* Second beat, revealed below the portal. */}
       <div className="col-start-1 row-start-2 self-start justify-self-center relative text-[#262222] text-center z-10 px-4 flex flex-col items-center pointer-events-none">
         <h2
           className="font-heading text-[#262222] text-center font-normal leading-[0.92] tracking-[-0.04em] text-5xl sm:text-7xl md:text-8xl lg:text-[7.25rem] xl:text-[8rem] select-none m-0"
           style={{ fontFamily: "'Exposure', Georgia, serif" }}
         >
-          and{" "}
+          Trace the{" "}
           <em
             className="italic font-normal text-[#262222]"
             style={{ fontFamily: "'Exposure', Georgia, serif", fontStyle: "italic" }}
           >
-            resolution
+            source
           </em>
           .
         </h2>
 
         <p className="mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl text-[#262222] text-center font-medium max-w-2xl mx-auto tracking-tight">
-          Static &amp; dynamic app malware analysis, automated OSINT pipelines, custom LLM workflow automation, and full-spectrum VAPT.
+          Malware analysis, OSINT, security testing &amp; private AI.
         </p>
       </div>
     </section>

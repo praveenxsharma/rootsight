@@ -6,36 +6,36 @@ import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 const CASE_STUDIES = [
   {
     id: 1,
-    author: "Malware Analyzer • Static + Dynamic Lab",
-    job: "Uncovering covert data exfiltration inside third-party Android & enterprise apps",
-    quote: "Static decompilation flagged an obfuscated third-party SDK, and dynamic sandbox detonation caught live user telemetry beaconing to an undocumented offshore endpoint—stopped before production release.",
+    author: "Malware analysis",
+    job: "Third-party app review",
+    quote: "We found a third-party SDK sending user telemetry to an undocumented endpoint before release.",
     bgColor: "#2a2626",
     textColor: "#f2e4d8",
     metricBadge: "Static + Dynamic Data-Flow",
   },
   {
     id: 2,
-    author: "OSINT Pipeline • Investigative Intelligence",
-    job: "Turning a single identifier into a verified multi-source target dossier",
-    quote: "Starting from just one alias and phone lead, our automated OSINT pipeline mapped linked accounts, domains, and public exposure trails into an investigation-ready dossier in minutes instead of days.",
+    author: "OSINT investigation",
+    job: "Public records and linked accounts",
+    quote: "The pipeline linked public accounts and domains into one investigation report.",
     bgColor: "#ffb200",
     textColor: "#2a2626",
     metricBadge: "Automated Target Profiling",
   },
   {
     id: 3,
-    author: "Custom LLM Automation • Bespoke AI Pipelines",
-    job: "Automating high-volume manual review, triage, and reporting with private LLMs",
-    quote: "Teams bring us their most repetitive document, alert, and investigation bottlenecks. We engineer private LLM agents integrated into their stack—cutting hours of manual effort down to one-click execution.",
+    author: "LLM automation",
+    job: "Private workflow deployment",
+    quote: "A private LLM workflow streamlined document review, alert triage, and reporting.",
     bgColor: "#786ddc",
     textColor: "#f2e4d8",
     metricBadge: "Tailored LLM Workflows",
   },
   {
     id: 4,
-    author: "VAPT Services • Manual + Automated Penetration Testing",
-    job: "Securing web apps, mobile apps, APIs, and cloud infrastructure pre-launch",
-    quote: "Beyond automated scan noise, our manual VAPT uncovered chained IDOR, auth bypass, and mobile API flaws—delivered with clear developer remediation steps and rapid re-test sign-off.",
+    author: "Penetration testing",
+    job: "Pre-launch security review",
+    quote: "Manual testing uncovered linked security flaws. The team received fixes and a retest.",
     bgColor: "#de69a5",
     textColor: "#f2e4d8",
     metricBadge: "Full-Stack VAPT Assurance",
@@ -46,22 +46,22 @@ const STATS = [
   {
     value: "Static + Dyn",
     label: "Dual-layer malware inspection",
-    sub: "Decompiles app binaries and detonates them live to trace every outbound data destination.",
+    sub: "Inspect app code and trace outbound traffic.",
   },
   {
     value: "10x",
     label: "Faster OSINT profiling",
-    sub: "Correlates scattered public signals into structured investigative dossiers in minutes.",
+    sub: "Bring public evidence into one report.",
   },
   {
     value: "Custom",
     label: "LLM workflow automation",
-    sub: "Give us your manual bottleneck—we build private LLM pipelines that automate it end-to-end.",
+    sub: "Automate repetitive work with private LLMs.",
   },
   {
     value: "360°",
     label: "Manual + automated VAPT",
-    sub: "Deep penetration testing across web, mobile, API, and cloud stacks with re-testing included.",
+    sub: "Testing and retesting across your stack.",
   },
 ];
 
@@ -83,10 +83,10 @@ export function Stay22CaseStudies() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl space-y-2">
             <span className="text-[11px] font-bold uppercase tracking-widest text-[#262222]/60">
-              Real-world impact across every vertical
+              Case studies
             </span>
             <h2
-              className="font-heading text-3xl sm:text-5xl font-normal leading-[0.95] tracking-tight text-[#262222]"
+              className="rs-scroll-heading font-heading text-3xl sm:text-5xl font-normal leading-[0.95] tracking-tight text-[#262222]"
               style={{ fontFamily: "'Exposure', Georgia, serif" }}
             >
               Proven in the field
@@ -114,7 +114,7 @@ export function Stay22CaseStudies() {
         </div>
 
         {/* Compact Case Studies Carousel Container */}
-        <div className="relative overflow-hidden rounded-[26px] shadow-xl min-h-[300px] sm:min-h-[320px] mb-10">
+        <div className="rs-case-viewport relative overflow-hidden rounded-[26px] shadow-xl min-h-[300px] sm:min-h-[320px] mb-10">
           {CASE_STUDIES.map((item, index) => {
             const isActive = index === currentSlide;
             return (
@@ -133,6 +133,7 @@ export function Stay22CaseStudies() {
                     backgroundSize: "24px 24px",
                   }}
                 />
+                <div className="rs-case-contours" aria-hidden="true" />
 
                 <div className="relative z-10 flex justify-between items-center">
                   <span className="inline-block px-3.5 py-1 rounded-full bg-white/10 text-[11px] font-bold uppercase tracking-wider backdrop-blur-md">
@@ -161,7 +162,7 @@ export function Stay22CaseStudies() {
                     href="#contact"
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold hover:underline"
                   >
-                    <span>Book a Live Walkthrough</span>
+                    <span>Book a walkthrough</span>
                     <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                   </a>
                 </div>

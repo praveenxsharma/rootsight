@@ -407,26 +407,21 @@ export function InteractiveCyberLab() {
           backgroundSize: "28px 28px",
         }}
       />
+      <div className="rs-lab-scan" aria-hidden="true" />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 relative z-10">
         {/* Compact Single-Row Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <h2
-              className="font-heading text-3xl sm:text-4xl lg:text-[2.65rem] font-normal leading-none tracking-tight text-white"
+              className="rs-scroll-heading font-heading text-3xl sm:text-4xl lg:text-[2.65rem] font-normal leading-none tracking-tight text-white"
               style={{ fontFamily: "'Exposure', Georgia, serif" }}
             >
-              Don&apos;t just read it.{" "}
-              <em
-                className="font-serif italic font-normal text-[#ffb200]"
-                style={{ fontFamily: "'Exposure', Georgia, serif", fontStyle: "italic" }}
-              >
-                Test it live.
-              </em>
+              Interactive lab
             </h2>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono uppercase tracking-wider text-[#ffb200]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#ffb200] animate-pulse" />
-              Interactive Lab
+              Sample data
             </span>
           </div>
 

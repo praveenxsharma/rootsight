@@ -1,17 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { RootsightLogo } from "@/components/RootsightLogo";
 import { X } from "lucide-react";
 
 export function Stay22ChatWidget() {
   const [bubbleOpen, setBubbleOpen] = useState(true);
+  const [footerVisible, setFooterVisible] = useState(false);
+  useEffect(() => {
+    const footer = document.getElementById("footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   const [chatModalOpen, setChatModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [messages, setMessages] = useState<Array<{ sender: "bot" | "user"; text: string }>>([
     {
       sender: "bot",
-      text: "Hi! Welcome to Rootsight Cyber Technologies. Looking for a Malware Analyzer demo, OSINT Pipeline walkthrough, custom LLM automation, or VAPT scoping?",
+      text: "How can we help?",
     },
   ]);
 
@@ -24,7 +33,7 @@ export function Stay22ChatWidget() {
       { sender: "user", text: trimmed },
       {
         sender: "bot",
-        text: "Thanks for reaching out! Email us at contact@rootsight.in with your scope or drop your email in the footer form and our founding team will follow up quickly.",
+        text: "Email contact@rootsight.in or use the contact form.",
       },
     ]);
     setInputValue("");
@@ -36,7 +45,7 @@ export function Stay22ChatWidget() {
       className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-auto select-none"
     >
       {/* Speech Bubble Tooltip matching Stay22 style */}
-      {bubbleOpen && (
+      {bubbleOpen && !footerVisible && (
         <div className="relative bg-white text-[#262222] rounded-2xl px-5 py-3.5 shadow-2xl border border-black/5 max-w-[280px] animate-in fade-in slide-in-from-bottom-2 duration-300">
           {/* Top Protruding Rootsight Emblem Badge */}
           <div className="absolute -top-3.5 right-6 w-8 h-8 rounded-full bg-[#ffb200] shadow-md flex items-center justify-center p-1.5">
@@ -45,7 +54,7 @@ export function Stay22ChatWidget() {
 
           <div className="flex items-start justify-between gap-3 pr-4 pt-1">
             <p className="text-xs sm:text-sm font-semibold leading-tight text-[#262222]">
-              Need a hand? We&apos;re here to help
+              Need a hand?
               <span className="inline-block ml-1">👋</span>
             </p>
             <button
@@ -132,7 +141,7 @@ export function Stay22ChatWidget() {
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Tell us your problem or request a demo..."
+              placeholder="How can we help?"
               className="flex-1 bg-black/5 text-[#262222] rounded-full px-4 py-2 text-xs outline-none focus:ring-1 focus:ring-[#ffb200]"
             />
             <button

@@ -53,18 +53,15 @@ export function Stay22Products() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-6">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-widest text-[#262222]/55">
-              Our Core Projects &amp; Services
+              Services
             </span>
             <h2
-              className="font-heading text-3xl sm:text-5xl font-normal leading-[0.98] tracking-tight text-[#262222] mt-1"
+              className="rs-scroll-heading font-heading text-3xl sm:text-5xl font-normal leading-[0.98] tracking-tight text-[#262222] mt-1"
               style={{ fontFamily: "'Exposure', Georgia, serif" }}
             >
-              Built to expose, automate &amp; protect
+              Cybersecurity &amp; applied AI
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#262222]/70 max-w-sm font-medium md:text-right">
-            Four specialized cyber &amp; AI systems—hover or click any card to inspect live.
-          </p>
         </div>
 
         {/* ================================================================
@@ -92,17 +89,14 @@ export function Stay22Products() {
             <div className="relative z-10 flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1.5 max-w-md">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#ffb200]">
-                  01 / Malware Analyzer
+                  Malware analyzer
                 </span>
                 <h3
                   className="font-heading text-2xl sm:text-3xl font-normal text-white leading-[1.06]"
                   style={{ fontFamily: "'Exposure', Georgia, serif" }}
                 >
-                  Know exactly where every app sends your data.
+                  See where apps send data.
                 </h3>
-                <p className="text-xs sm:text-sm text-[#f2e4d8]/75 leading-relaxed">
-                  Static decompilation + dynamic sandbox execution mapping hidden endpoints, rogue SDKs, and outbound exfiltration.
-                </p>
               </div>
 
               {/* Clean inline mode switch */}
@@ -194,7 +188,7 @@ export function Stay22Products() {
             {/* Footer Action Row */}
             <div className="relative z-10 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
               <span className="text-[11px] font-mono text-white/55">
-                Executive risk verdict &amp; compliance PDF in minutes
+                PDF risk report
               </span>
               <div className="flex items-center gap-3">
                 <button
@@ -202,7 +196,7 @@ export function Stay22Products() {
                   onClick={() => openInLab("malware")}
                   className="text-xs font-bold text-[#ffb200] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <span>Try Live Sandbox</span>
+                  <span>Open sandbox</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
                 <button
@@ -233,17 +227,14 @@ export function Stay22Products() {
           >
             <div className="space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#201c1c]/65">
-                02 / OSINT Pipeline
+                OSINT pipeline
               </span>
               <h3
                 className="font-heading text-2xl sm:text-3xl font-normal leading-[1.06]"
                 style={{ fontFamily: "'Exposure', Georgia, serif" }}
               >
-                Find verified intel on anyone.
+                Connect public evidence.
               </h3>
-              <p className="text-xs sm:text-sm text-[#201c1c]/80 font-medium leading-snug">
-                Turn a single handle, email, or phone into a connected investigative dossier.
-              </p>
             </div>
 
             {/* Minimal Editorial Swiss-Ink Constellation Drawn Directly on Amber */}
@@ -292,10 +283,7 @@ export function Stay22Products() {
               ))}
             </div>
 
-            <div className="pt-3 border-t border-[#201c1c]/15 flex items-center justify-between gap-2">
-              <span className="text-[11px] font-mono font-bold text-[#201c1c]/75">
-                Days of OSINT → minutes
-              </span>
+            <div className="pt-3 border-t border-[#201c1c]/15 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => openInLab("osint")}
@@ -320,17 +308,14 @@ export function Stay22Products() {
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#786ddc]">
-                  03 / Custom LLM Automation
+                  Private AI
                 </span>
                 <h3
                   className="font-heading text-2xl sm:text-3xl font-normal leading-[1.06]"
                   style={{ fontFamily: "'Exposure', Georgia, serif" }}
                 >
-                  Give us your problem. We automate it.
+                  Automate triage.
                 </h3>
-                <p className="text-xs sm:text-sm text-[#201c1c]/75 font-medium leading-snug">
-                  Private LLM agents built around your exact repetitive workflow.
-                </p>
               </div>
             </div>
 
@@ -386,7 +371,7 @@ export function Stay22Products() {
                 onClick={() => openInLab("llm")}
                 className="text-xs font-bold text-[#201c1c]/80 hover:text-[#201c1c] hover:underline cursor-pointer"
               >
-                Simulate Your Problem
+                Try workflow
               </button>
               <button
                 type="button"
@@ -417,17 +402,14 @@ export function Stay22Products() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1 max-w-lg">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#ffb200]">
-                  04 / VAPT Services
+                  Security testing
                 </span>
                 <h3
                   className="font-heading text-2xl sm:text-3xl font-normal text-white leading-[1.06]"
                   style={{ fontFamily: "'Exposure', Georgia, serif" }}
                 >
-                  Manual + automated pentesting built for real attacks.
+                  Find and retest flaws.
                 </h3>
-                <p className="text-xs sm:text-sm text-[#f2e4d8]/75 leading-snug">
-                  Chained business-logic &amp; exploit validation beyond checkbox scanners—complete with remediation &amp; re-testing.
-                </p>
               </div>
             </div>
 
