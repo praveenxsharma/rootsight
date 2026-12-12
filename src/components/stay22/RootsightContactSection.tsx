@@ -1,27 +1,45 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import confetti from "canvas-confetti";
-import { ArrowUpRight, CheckCircle2, Mail, ShieldCheck, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Mail, MapPin, Phone } from "lucide-react";
+import { SITE_CONFIG } from "@/data/content";
 
-const SERVICE_OPTIONS = [
-  "Malware Analyzer",
-  "OSINT Pipeline",
-  "LLM Automation",
-  "VAPT Services",
-  "General Inquiry",
-] as const;
+import { products } from "@/data/marketing";
 
-export function RootsightContactSection() {
-  const [selectedService, setSelectedService] = useState<string>("Malware Analyzer");
+const SERVICE_OPTIONS = [...products.map(product => product.name), "General Inquiry"];
+const briefs = {
+  malware: ["App platform", ["Android", "iOS", "Multiple platforms"], "What behaviour would you like us to check?", "For example, where does the app send location data?"],
+  osint: ["Public sources", ["Domains", "Public accounts", "Company records", "Several sources"], "What connection are you trying to verify?", "Describe the types of records you need to compare."],
+  llm: ["Deployment preference", ["Private cloud", "On premises", "Air-gapped"], "Which task would you like to automate?", "Describe the documents you receive and the output you need."],
+  vapt: ["Review scope", ["Web application", "Mobile application", "API", "Infrastructure"], "What should the review cover?", "Describe the release timeline and whether you need a retest."],
+  gandiv: ["Area of interest", ["Sample walkthrough", "Team training", "Offline deployment"], "How would your team use GANDIV?", "Describe your workflow without including personal or case details."],
+  general: ["Topic", ["Product demo", "Partnership", "Other"], "Tell us what you need", "A brief description of your project"],
+} as const;
+
+export function RootsightContactSection({initialService = "Malware Analyzer", initialMessage = ""}: {initialService?: string; initialMessage?: string} = {}) {
+  const [selectedService, setSelectedService] = useState<string>(initialService);
+  const [detail, setDetail] = useState("");
+  const mode = products.find(product => product.name === selectedService)?.mode ?? "general";
+  const [detailLabel, choices, question, hint] = briefs[mode];
+  const prefix = detail ? detailLabel + ": " + detail + "\n\n" : "";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(initialMessage);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorText, setErrorText] = useState("");
 
   const nameInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (window.location.pathname !== "/contact" || !new URLSearchParams(window.location.search).has("faq")) return;
+    try {
+      const question = sessionStorage.getItem("rootsight:question");
+      sessionStorage.removeItem("rootsight:question");
+      if (question) setMessage(question);
+    } catch {
+      // The contact form still works when storage is unavailable.
+    }
+  }, []);
 
   useEffect(() => {
     let focusFrame = 0;
@@ -29,6 +47,7 @@ export function RootsightContactSection() {
       const custom = event as CustomEvent<{ service?: string; message?: string; fromFaq?: boolean }>;
       if (custom.detail?.service) {
         setSelectedService(custom.detail.service);
+        setDetail("");
       }
       if (custom.detail?.message) {
         const next = custom.detail.message;
@@ -71,7 +90,7 @@ export function RootsightContactSection() {
           name,
           email,
           service: selectedService,
-          message,
+          message: prefix + message,
         }),
       });
 
@@ -84,12 +103,7 @@ export function RootsightContactSection() {
       setName("");
       setEmail("");
       setMessage("");
-      confetti({
-        particleCount: 45,
-        spread: 55,
-        origin: { y: 0.75 },
-        colors: ["#ffb200", "#262222", "#10b981", "#f2e4d8"],
-      });
+      setDetail("");
     } catch (err) {
       setStatus("error");
       setErrorText(err instanceof Error ? err.message : "Something went wrong.");
@@ -97,194 +111,71 @@ export function RootsightContactSection() {
   };
 
   return (
-    <section
-      id="contact"
-      className="pt-24 pb-14 md:pt-24 md:pb-16 bg-[#f2e4d8] text-[#262222] border-b border-[#262222]/10 relative z-20"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid lg:grid-cols-12 gap-10 items-center">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-5 space-y-4">
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#262222]/60">
-              <span className="w-2 h-2 rounded-full bg-[#ffb200]" />
-              Start a Conversation
-            </span>
-
-            <h2
-              className="rs-scroll-heading font-heading text-3xl sm:text-5xl font-normal leading-[0.98] tracking-tight text-[#262222]"
-              style={{ fontFamily: "'Exposure', Georgia, serif" }}
-            >
-              Let’s talk{" "}
-              <em
-                className="font-serif italic font-normal"
-                style={{ fontFamily: "'Exposure', Georgia, serif", fontStyle: "italic" }}
-              >
-                security
-              </em>{" "}
-              or AI.
-            </h2>
-
-            <p className="text-sm sm:text-base text-[#262222]/80 leading-relaxed font-medium">
-              Tell us what you need. A founder will reply.
-            </p>
-
-            <div className="pt-3 space-y-2.5 border-t border-[#262222]/10">
-              <div className="flex items-center gap-3 text-sm font-semibold text-[#262222]">
-                <span className="w-8 h-8 rounded-full bg-[#262222] text-[#ffb200] flex items-center justify-center shrink-0">
-                  <Mail className="w-4 h-4" />
-                </span>
-                <a href="mailto:contact@rootsight.in" className="hover:underline font-mono">
-                  contact@rootsight.in
-                </a>
-              </div>
-              <div className="flex items-center gap-3 text-xs sm:text-sm font-medium text-[#262222]/75">
-                <span className="w-8 h-8 rounded-full bg-[#ffb200]/25 text-[#262222] flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-4 h-4" />
-                </span>
-                <span>NDA-protected • Startup India (DPIIT) Registered</span>
-              </div>
-            </div>
+    <section className="rs-section rs-contact" id="contact">
+      <div className="rs-section-head">
+        <h2>Let’s talk security or AI.</h2>
+        <p>Tell us what you need. A founder will reply by email.</p>
+        <address className="rs-contact-details">
+          <a href={`mailto:${SITE_CONFIG.email}`}><Mail size={17} aria-hidden="true" />{SITE_CONFIG.email}</a>
+          <a href={`tel:${SITE_CONFIG.phone}`}><Phone size={17} aria-hidden="true" />{SITE_CONFIG.phoneDisplay}</a>
+          <div><MapPin size={17} aria-hidden="true" /><span>{SITE_CONFIG.streetAddress}<br />{SITE_CONFIG.location}</span></div>
+        </address>
+      </div>
+      <div className="rs-contact-panel" data-reveal>
+        {status === "success" ? (
+          <div className="rs-contact-success" role="status">
+            <CheckCircle2 size={26} aria-hidden="true" />
+            <h3>Brief received.</h3>
+            <p>We’ll reply by email about <strong>{selectedService}</strong>.</p>
+            <button type="button" className="rs-pill" onClick={() => setStatus("idle")}>Send another inquiry</button>
           </div>
-
-          {/* Right Minimalist Form Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.35 }}
-            className="lg:col-span-7 rounded-[26px] bg-[#faf4ec] border border-[#262222]/10 p-6 sm:p-8 shadow-xl"
-          >
-            {status === "success" ? (
-              <div className="py-12 text-center space-y-5">
-                <div className="w-14 h-14 rounded-full bg-[#10b981]/15 text-[#10b981] flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-7 h-7" />
-                </div>
-                <h3
-                  className="font-heading text-3xl sm:text-4xl text-[#262222]"
-                  style={{ fontFamily: "'Exposure', Georgia, serif" }}
-                >
-                  Brief received.
-                </h3>
-                <p className="text-sm sm:text-base text-[#262222]/75 max-w-md mx-auto">
-                  We’ll reply by email about <strong>{selectedService}</strong>.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setStatus("idle")}
-                  className="stay22-btn-primary text-xs cursor-pointer"
-                >
-                  Send Another Inquiry
-                </button>
+        ) : (
+          <form onSubmit={handleSubmit} aria-label="Contact Rootsight">
+            <fieldset>
+              <legend>What can we help you with?</legend>
+              <div className="rs-contact-options">
+                {SERVICE_OPTIONS.map(service => (
+                  <button type="button" key={service} aria-pressed={selectedService === service}
+                    onClick={() => {
+                      if (service !== selectedService) setDetail("");
+                      setSelectedService(service);
+                    }}>{service}</button>
+                ))}
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Service Selector Pills */}
-                <div className="space-y-2.5">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#262222]/65">
-                    What can we help you with?
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {SERVICE_OPTIONS.map((service) => {
-                      const active = selectedService === service;
-                      return (
-                        <button
-                          key={service}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => setSelectedService(service)}
-                          className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
-                            active
-                              ? "bg-[#262222] text-[#ffb200] border-[#262222] shadow-sm"
-                              : "bg-white text-[#262222]/80 border-[#262222]/15 hover:border-[#262222]"
-                          }`}
-                        >
-                          {service}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Name & Email */}
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="rs-name" className="block text-xs font-bold text-[#262222]/75">
-                      Your Name
-                    </label>
-                    <input
-                      ref={nameInput}
-                      id="rs-name"
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Aarav Mehta"
-                      className="w-full rounded-xl bg-white border border-[#262222]/15 px-4 py-3 text-sm text-[#262222] placeholder:text-[#262222]/35 focus:outline-none focus:border-[#ffb200] transition-colors"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="rs-email" className="block text-xs font-bold text-[#262222]/75">
-                      Work or Agency Email
-                    </label>
-                    <input
-                      id="rs-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="name@company.com"
-                      className="w-full rounded-xl bg-white border border-[#262222]/15 px-4 py-3 text-sm text-[#262222] placeholder:text-[#262222]/35 focus:outline-none focus:border-[#ffb200] transition-colors"
-                    />
-                  </div>
-                </div>
-
-                {/* Message / Problem Statement */}
-                <div className="space-y-1.5">
-                  <label htmlFor="rs-message" className="block text-xs font-bold text-[#262222]/75">
-                    Tell us what you need
-                  </label>
-                  <textarea
-                    id="rs-message"
-                    required
-                    rows={3}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="A brief description of your project"
-                    className="w-full rounded-2xl bg-white border border-[#262222]/15 px-4 py-3 text-sm text-[#262222] placeholder:text-[#262222]/35 focus:outline-none focus:border-[#ffb200] transition-colors resize-none"
-                  />
-                </div>
-
-                {status === "error" && (
-                  <p className="text-xs font-semibold text-[#c53030]">{errorText}</p>
-                )}
-
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <span className="text-xs text-[#262222]/55">
-                    Confidential inquiry.
-                  </span>
-                  <button
-                    type="submit"
-                    disabled={status === "submitting"}
-                    className="stay22-btn-yellow inline-flex items-center gap-2 shadow-md hover:scale-[1.02] transition-all cursor-pointer disabled:opacity-60"
-                  >
-                    {status === "submitting" ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Sending...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Submit Request</span>
-                        <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-                      </>
-                    )}
-                  </button>
-                </div>
-              </form>
-            )}
-          </motion.div>
-        </div>
+            </fieldset>
+            <label className="rs-service-detail" key={mode}>
+              {detailLabel} <span>(optional)</span>
+              <select value={detail} onChange={event => setDetail(event.target.value)}>
+                <option value="">Choose an option</option>
+                {choices.map(choice => <option key={choice}>{choice}</option>)}
+              </select>
+            </label>
+            <div className="rs-contact-fields">
+              <label>
+                Your name
+                <input ref={nameInput} id="rs-name" autoComplete="name" maxLength={100} required
+                  value={name} onChange={event => setName(event.target.value)} />
+              </label>
+              <label>
+                Work or agency email
+                <input type="email" id="rs-email" autoComplete="email" maxLength={254} required
+                  value={email} onChange={event => setEmail(event.target.value)} />
+              </label>
+            </div>
+            <label>
+              {question}
+              <textarea id="rs-message" maxLength={4000 - prefix.length} required rows={4}
+                value={message} onChange={event => setMessage(event.target.value)}
+                placeholder={hint} />
+            </label>
+            {message.length + prefix.length > 4000 && <p role="alert" className="rs-contact-error">Please shorten your message by {message.length + prefix.length - 4000} characters.</p>}
+            {status === "error" && <p role="alert" className="rs-contact-error">{errorText}</p>}
+            <button type="submit" disabled={status === "submitting" || message.length + prefix.length > 4000} className="rs-pill">
+              {status === "submitting" ? <>Sending… <Loader2 size={16} className="animate-spin" aria-hidden="true" /></> :
+                <>Submit request <ArrowRight size={16} aria-hidden="true" /></>}
+            </button>
+          </form>
+        )}
       </div>
     </section>
   );

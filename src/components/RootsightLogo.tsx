@@ -46,7 +46,7 @@ export const RootsightLogo = forwardRef<SVGSVGElement, RootsightLogoProps>(
       >
         {/* Top-left overlapping square */}
         <rect
-          id="rs-corner-square"
+          className="rs-corner-square"
           x="28"
           y="28"
           width="56"
@@ -57,7 +57,7 @@ export const RootsightLogo = forwardRef<SVGSVGElement, RootsightLogoProps>(
 
         {/* Main outer square frame */}
         <rect
-          id="rs-main-square"
+          className="rs-main-square"
           x="56"
           y="56"
           width="144"
@@ -68,7 +68,7 @@ export const RootsightLogo = forwardRef<SVGSVGElement, RootsightLogoProps>(
 
         {/* Solid intersection block */}
         <rect
-          id="rs-overlap-block"
+          className="rs-overlap-block"
           x="56"
           y="56"
           width="28"
@@ -78,21 +78,21 @@ export const RootsightLogo = forwardRef<SVGSVGElement, RootsightLogoProps>(
 
         {/* Square-root symbol (√) */}
         <path
-          id="rs-sqrt-path"
+          className="rs-sqrt-path"
           d="M72 133 H85 L99 166 L120 93 H185 L179 102 H126 L103 176 H94 L79 141 H72 Z"
           fill={color}
         />
 
         {/* Stylized Eye: Upper slanted eyelid */}
         <path
-          id="rs-eye-lid"
+          className="rs-eye-lid"
           d="M126 116 C126 112.5 128.5 110 132 110 H144 L177 122 L173 132 L141 121 H132 C128.5 121 126 118.5 126 116 Z"
           fill={color}
         />
 
         {/* Stylized Eye: Lower iris/cup */}
         <path
-          id="rs-eye-iris"
+          className="rs-eye-iris"
           d="M134 136 A 20 20 0 1 0 170 144"
           stroke={accentEye ? accentColor : color}
           strokeWidth="12"
@@ -102,7 +102,7 @@ export const RootsightLogo = forwardRef<SVGSVGElement, RootsightLogoProps>(
 
         {showWordmark && (
           <text
-            id="rs-wordmark"
+            className="rs-wordmark"
             x="120"
             y="246"
             textAnchor="middle"

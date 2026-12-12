@@ -1,0 +1,25 @@
+.rs-plate { position:relative; isolation:isolate; overflow:hidden; margin:0; min-height:235px; }
+.rs-plate::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(#fff1 .55px,transparent .85px) center/5px 5px;
+}
+.rs-plate svg {
+  position:absolute; width:100%; height:100%; inset:0;
+  transition:transform .9s cubic-bezier(.19,.75,.23,1);
+}
+.rs-page-intro .rs-plate { height:clamp(290px,29vw,540px); border-radius:12px; }
+.rs-plate .rs-scan { animation:rs-scan-pass 4s ease-in-out infinite alternate; }
+.rs-orbits,.rs-weave { transform-origin:160px 160px; animation:rs-rotate 38s linear infinite; }
+.rs-weave { animation-duration:48s; animation-direction:reverse; }
+.rs-facet { animation:rs-light 4.8s ease-in-out infinite; }
+@keyframes rs-light { 0%,70%,100% { stroke-opacity:.7; } 85% { stroke-opacity:1; stroke-width:2.8; } }
+@keyframes rs-scan-pass { from { transform:translateY(-108px); } to { transform:translateY(108px); } }
+@keyframes rs-rotate { to { transform:rotate(360deg); } }
+.rs-page-intro .rs-plate:hover svg { transform:scale(1.09); }
+@media(prefers-reduced-motion:reduce) { .rs-plate * { animation:none !important; transition:none !important; } }
+
+.rs-plate[data-paused] *, .rs-graph[data-paused] .rs-current { animation-play-state:paused; }
+@media(prefers-reduced-motion:no-preference) {
+  .rs-ledger-ring { transform-origin:0 0; animation:rs-ledger 4.5s infinite ease-out; }
+}
+@keyframes rs-ledger { 0%,50%,100% { opacity:0; transform:scale(1.55); } 1% { opacity:.8; transform:scale(.75); } }

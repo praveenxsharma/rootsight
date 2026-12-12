@@ -1,0 +1,177 @@
+.rs-map {
+  --mint:#b6ebd5;
+  --wire:#497364;
+  background:#0d1110;
+  color:#f2f6f5;
+  border-radius:14px;
+  padding:0 clamp(18px,3.4vw,64px);
+  font-size:var(--rs-ui);
+  color-scheme:dark;
+}
+.rs-map header, .rs-map header span, .rs-graph button span {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.rs-map header { justify-content:space-between; padding:20px 0; border-bottom:1px solid #ffffff1f; }
+.rs-map header i { width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 12px #72e3b5; }
+.rs-map header small { color:#9cb5aa; font-size:13px; text-align:right; }
+.rs-graph {
+  --stack:0;
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  grid-template-areas:"scope first review report" "scope second review report";
+  align-items:center;
+  gap:32px 8%;
+  padding:clamp(36px,5vw,88px) 0;
+  background:radial-gradient(ellipse at 50% 50%,#20473740,transparent 70%),radial-gradient(#bddbd312 .8px,transparent .9px) center / 17px 17px;
+}
+.rs-graph>svg { position:absolute; inset:0; overflow:visible; fill:none; }
+.rs-edge { stroke:var(--wire); stroke-width:1.3; }
+.rs-current { stroke:#89d6b8; stroke-linecap:round; stroke-width:2.2; stroke-dasharray:9 91; animation:rs-trace 2.4s linear infinite; }
+.rs-graph g:nth-child(2) .rs-current,.rs-graph g:nth-child(4) .rs-current { animation-delay:-1.2s; }
+.rs-graph g[data-active=true] .rs-edge { stroke:#a3dfc7; }
+.rs-hit { stroke:transparent; stroke-width:24; pointer-events:stroke; cursor:pointer; }
+.rs-graph button {
+  position:relative;
+  text-align:left;
+  border:1px solid #425a51;
+  background:#151f1c;
+  padding:clamp(15px,1.45vw,32px);
+  min-height:114px;
+  border-radius:10px;
+  font-size:clamp(16px,1.34vw,24px);
+  line-height:1.17;
+  letter-spacing:-.028em;
+  transition:box-shadow .25s,border-color .25s;
+}
+.rs-graph button span { color:var(--mint); margin-bottom:24px; }
+.rs-graph button svg:last-child { margin-left:auto; transition:transform .25s; }
+.rs-graph button small { font-size:11px; letter-spacing:.06em; }
+.rs-graph [data-stage=scope] { grid-area:scope; }
+.rs-graph [data-stage=first] { grid-area:first; }
+.rs-graph [data-stage=second] { grid-area:second; }
+.rs-graph [data-stage=review] { grid-area:review; background:#21352e; }
+.rs-graph [data-stage=report] { grid-area:report; background:var(--mint); color:#102119; }
+.rs-graph [data-stage=report] span { color:#285a47; }
+.rs-graph button:is(:hover,:focus-visible) { border-color:var(--mint); box-shadow:0 0 0 5px #91e6bd13,0 0 35px #83ddbb12; }
+.rs-graph button:is(:hover,:focus-visible) svg:last-child { transform:translate(2px,-2px); }
+.rs-map>p { color:#a8bab2; padding:17px 0; border-top:1px solid #ffffff1f; font-size:13px; }
+.rs-stage-panel {
+  position:fixed;
+  margin:auto;
+  background:#16201d;
+  color:#f6f9f7;
+  border:1px solid #455e54;
+  border-radius:16px;
+  padding:0;
+  width:min(510px,92vw);
+  max-height:86dvh;
+  overscroll-behavior:contain;
+  --folded:translate(var(--dx,0px),var(--dy,0px)) scale(.25);
+  transform:var(--folded);
+  opacity:0;
+  transition:transform .3s ease-in,opacity .3s,display .3s allow-discrete,overlay .3s allow-discrete;
+}
+.rs-stage-panel[open] {
+  opacity:1;
+  transform:none;
+  transition:transform .44s cubic-bezier(.18,.77,.21,1),opacity .3s;
+}
+.rs-stage-panel::backdrop {
+  background:#040b09a6;
+  backdrop-filter:blur(5px);
+  opacity:0;
+  transition:opacity .3s,display .3s allow-discrete,overlay .3s allow-discrete;
+}
+.rs-stage-panel[open]::backdrop { opacity:1; }
+@starting-style {
+  .rs-stage-panel[open] { opacity:0; transform:var(--folded); }
+  .rs-stage-panel[open]::backdrop { opacity:0; }
+}
+html:has(.rs-stage-panel[open]) { overflow:hidden; }
+.rs-stage-panel>div { padding:clamp(20px,3vw,36px); }
+.rs-stage-panel header { color:var(--mint); padding:0 0 16px; }
+.rs-stage-panel header button { display:grid; place-items:center; border:1px solid #ffffff36; border-radius:50%; width:40px; height:40px; }
+.rs-stage-panel h3 { margin:28px 0 12px; font-size:var(--rs-h3); letter-spacing:-.035em; line-height:1.15; }
+.rs-stage-panel p { line-height:1.55; font-size:var(--rs-body); color:#c0ccc7; }
+.rs-stage-panel footer { margin-top:28px; border-top:1px solid #ffffff24; padding-top:20px; font-size:16px; }
+.rs-stage-panel small { display:block; color:var(--mint); text-transform:uppercase; font-size:11px; letter-spacing:.12em; margin-bottom:5px; }
+@keyframes rs-trace { to { stroke-dashoffset:-100; } }
+
+.rs-graph [data-stage=timeline] { grid-area:timeline; }
+.rs-graph [data-stage=retest] { grid-area:retest; }
+.rs-map[data-mode=osint] .rs-graph {
+  grid-template-columns: 1fr 1.1fr 1fr;
+  grid-template-areas:"scope review timeline" "first review timeline" "first review report" "second review report";
+  gap:18px 13%;
+  padding-block:36px;
+  grid-template-rows:1fr .45fr .45fr 1fr;
+}
+.rs-map[data-mode=osint] .rs-graph button { min-height:96px; }
+.rs-map[data-mode=osint] .rs-graph button span { margin-bottom:13px; }
+.rs-map[data-mode=osint] [data-stage=review] {
+  justify-self:center; width:min(100%,220px); aspect-ratio:1; border-radius:50%; text-align:center;
+  box-shadow:0 0 0 12px #84d3b710,0 0 0 28px #84d3b709;
+}
+.rs-map[data-mode=osint] [data-stage=review] span { justify-content:center; }
+.rs-map[data-mode=osint] [data-stage=review] svg:last-child { margin-left:0; }
+.rs-map[data-mode=llm] .rs-graph {
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-areas:"scope first second review report";
+  gap:0 5%;
+  padding:80px 0 110px;
+}
+.rs-map[data-mode=llm] .rs-graph button { min-height:144px; padding:clamp(12px,1.4vw,26px); }
+.rs-map[data-mode=llm] [data-stage=second] { background:#283e36; border:1px solid var(--mint); }
+.rs-map[data-mode=vapt] .rs-graph {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-areas:"scope first second" "report retest review";
+  gap:58px 12%;
+  align-items:stretch;
+  padding:54px 0 92px;
+}
+.rs-map[data-mode=vapt] [data-stage=retest] { border-style:dashed; border-color:var(--mint); }
+@media(max-width:850px) {
+  .rs-map .rs-graph, .rs-map[data-mode] .rs-graph {
+    --stack:1;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto;
+    grid-template-areas:"scope scope" "first second" "review review" "report report";
+    gap:48px 30px;
+    padding:36px 0;
+  }
+  .rs-map[data-mode=osint] .rs-graph { grid-template-areas:"scope scope" "first second" "review review" "timeline report"; }
+  .rs-map[data-mode=osint] .rs-graph [data-stage=review] { width:144px; }
+  .rs-map[data-mode=llm] .rs-graph { grid-template-columns:minmax(0,1fr); grid-template-areas:"scope" "first" "second" "review" "report"; gap:34px; }
+  .rs-map[data-mode=vapt] .rs-graph { grid-template-areas:"scope first" "review second" "retest report"; padding-inline:24px 0; }
+  .rs-graph button,.rs-map[data-mode] .rs-graph button { min-height:0; padding:14px; height:100%; }
+  .rs-graph button span { margin-bottom:12px; }
+  .rs-graph [data-stage=scope],.rs-graph [data-stage=review],.rs-graph [data-stage=report],
+  .rs-map[data-mode=llm] .rs-graph button { justify-self:center; width:min(74%,300px); }
+  .rs-map[data-mode=vapt] .rs-graph button,.rs-map[data-mode=osint] [data-stage=report] { width:100%; }
+  .rs-map header,.rs-map header small { font-size:12px; gap:5px; }
+  .rs-map header small { max-width:44%; }
+  .rs-map header i { display:none; }
+}
+@media(max-width:450px) {
+  .rs-map { margin-inline:-8px; padding-inline:12px; }
+  .rs-map[data-mode] .rs-graph button { font-size:14px; padding:10px 8px; overflow-wrap:anywhere; }
+}
+
+.rs-map[data-mode=gandiv] .rs-graph {
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-areas:"scope first second review report" "scope first timeline review report";
+  gap:24px 5%;
+}
+.rs-map[data-mode=gandiv] :is([data-stage=second],[data-stage=timeline]) { border-color:#a28b67; background:#28231c; }
+@media(max-width:850px) {
+  .rs-map[data-mode=gandiv] .rs-graph {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"scope scope" "first first" "second timeline" "review review" "report report";
+    gap:34px 22px;
+  }
+  .rs-map[data-mode=gandiv] [data-stage=first] { width:min(74%,300px); justify-self:center; }
+}

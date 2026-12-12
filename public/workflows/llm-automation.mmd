@@ -1,0 +1,49 @@
+---
+title: LLM Automation
+config:
+  theme: base
+  themeVariables:
+    darkMode: true
+    background: '#0c1110'
+    primaryColor: '#17211e'
+    primaryTextColor: '#f3f6f5'
+    primaryBorderColor: '#487064'
+    lineColor: '#83c9ae'
+    fontFamily: 'Inter, Helvetica Neue, Arial, sans-serif'
+    fontSize: '15px'
+---
+flowchart LR
+  scope["Define the task"]
+  %% Choose the documents the private model may use, the question it should answer and the reviewer responsible for the result.
+  %% Output: Approved workflow brief
+  first["Approved sources"]
+  %% Bring approved documents and alert records into the private workspace. Keep source references attached to each passage.
+  %% Output: Indexed documents and alerts
+  second["Private model"]
+  %% The model groups related alerts and drafts a summary with citations. The reviewer can send a draft back for corrections.
+  %% Output: Cited draft
+  review["Human review"]
+  %% A reviewer checks the draft against source passages and alert records. They approve the draft or return it to the model with specific corrections.
+  %% Output: Approved findings
+  report["Reviewed summary"]
+  %% Combine the approved findings and citations in a report the team can share under its own access rules.
+  %% Output: Reviewed report with citations
+
+  scope --> first
+  first --> second
+  second --> review
+  review --> second
+  review --> report
+
+  classDef endpoint fill:#b6ebd5,stroke:#b6ebd5,color:#0c2119
+  classDef branch fill:#15201d,stroke:#46695f,color:#effaf7
+  classDef gate fill:#22372f,stroke:#83c9ae,color:#d6ffef
+  class scope,report endpoint
+  class first,second branch
+  class review gate
+  linkStyle default stroke:#79bfa4,stroke-width:1.5px
+  click scope href "https://rootsight.in/products/llm-automation#flow-scope" "Approved workflow brief"
+  click first href "https://rootsight.in/products/llm-automation#flow-first" "Indexed documents and alerts"
+  click second href "https://rootsight.in/products/llm-automation#flow-second" "Cited draft"
+  click review href "https://rootsight.in/products/llm-automation#flow-review" "Approved findings"
+  click report href "https://rootsight.in/products/llm-automation#flow-report" "Reviewed report with citations"

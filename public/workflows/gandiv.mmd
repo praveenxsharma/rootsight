@@ -1,0 +1,52 @@
+---
+title: GANDIV
+config:
+  theme: base
+  themeVariables:
+    darkMode: true
+    background: '#0c1110'
+    primaryColor: '#17211e'
+    primaryTextColor: '#f3f6f5'
+    primaryBorderColor: '#487064'
+    lineColor: '#83c9ae'
+    fontFamily: 'Inter, Helvetica Neue, Arial, sans-serif'
+    fontSize: '15px'
+---
+flowchart LR
+  scope["Collect records"]
+  %% Bring authorised NCRP files, complaint registers and statements into a case. Keep the original files available for review.
+  %% Output: Case file register
+  first["Match transfers"]
+  %% Remove duplicate entries and flag unreadable rows or conflicting amounts. Link each transfer to its complaint.
+  %% Output: Reconciled transactions
+  second["Link accounts"]
+  %% Find accounts shared by complaints from different districts. Separate victims and payment intermediaries from accounts that need review.
+  %% Output: Cross-case account map
+  timeline["Trace funds"]
+  %% Follow each transfer in time order and mark where funds split, move on or leave through a withdrawal.
+  %% Output: Transfer timeline
+  review["Review priorities"]
+  %% Check the reasons behind each risk score and review the available balance. An officer decides whether to request a bank hold.
+  %% Output: Prioritised review list
+  report["Prepare report"]
+  %% Export the case timeline and supporting records as a PDF. Track which requests officers have already sent to banks.
+  %% Output: Case report and request log
+
+  scope --> first
+  first --> second
+  first --> timeline
+  second --> review
+  timeline --> review
+  review --> report
+
+  classDef endpoint fill:#b6ebd5,stroke:#b6ebd5,color:#0c2119
+  classDef branch fill:#28231c,stroke:#a28b67,color:#ffdb9d
+  class scope,report endpoint
+  class second,timeline branch
+  linkStyle default stroke:#79bfa4,stroke-width:1.5px
+  click scope href "https://rootsight.in/products/gandiv#flow-scope" "Collect records"
+  click first href "https://rootsight.in/products/gandiv#flow-first" "Match transfers"
+  click second href "https://rootsight.in/products/gandiv#flow-second" "Link accounts"
+  click timeline href "https://rootsight.in/products/gandiv#flow-timeline" "Trace funds"
+  click review href "https://rootsight.in/products/gandiv#flow-review" "Review priorities"
+  click report href "https://rootsight.in/products/gandiv#flow-report" "Prepare report"
