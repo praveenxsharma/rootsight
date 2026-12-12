@@ -11,21 +11,21 @@ import { CapabilityStrip } from "./CapabilityStrip";
 
 const showcases = {
   malware: {
-    description: "Compare an app’s code with its network traffic. See which library sent the data and where it went.",
+    description: "Trace data leaving an app back to its source.",
     files: ["package.apk", "manifest.xml", "libraries.json", "network.pcap", "destinations.csv", "report.pdf"],
     marks: [Blocks, CodeXml, Library, Radio, Globe, FileCheck2],
   },
   osint: {
-    description: "Connect public posts, domains and accounts. Trace each link in the dossier back to its source.",
+    description: "Link public posts, domains and accounts in one dossier.",
   },
   llm: {
-    description: "Review documents on your own infrastructure. Check the source passage behind every draft finding.",
+    description: "Draft summaries with citations on your own servers.",
   },
   vapt: {
-    description: "Follow a security review from scope to retest. See the evidence behind each fix before release.",
+    description: "Find security gaps and verify fixes before release.",
   },
   "financial-intelligence": {
-    description: "A concept for matching complaints to bank entries and tracing transfers to a shared account.",
+    description: "Trace separate complaints to a shared account.",
   },
 } as const;
 
@@ -200,10 +200,7 @@ export function ProductIndex() {
     <section id="products" aria-labelledby="pi-heading">
       <header className="pi-intro">
         <span>01 / Products</span>
-        <div>
-          <h2 id="pi-heading">Five ways to follow the evidence.</h2>
-          <p>From application behaviour to financial trails.</p>
-        </div>
+        <h2 id="pi-heading">Five workflows.</h2>
       </header>
       <div className="pi-tabs" role="group" aria-label="Choose a project">
         {products.map((item, i) => <button type="button" key={item.slug} aria-pressed={active===i}

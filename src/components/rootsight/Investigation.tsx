@@ -6,10 +6,10 @@ import { sampleTrail } from "@/data/evidence";
 import "./investigation.css";
 
 const stages = [
-  ["Evidence collected", "Two districts record separate complaints. One person reports losing ₹18,000. The other reports ₹12,000."],
-  ["Analysis", "Both transfers went to account M-07, just 14 minutes apart. Together they account for ₹30,000 in incoming funds."],
-  ["Findings", "At 09:34, ₹21,000 moved on. The three transfers add up to a net increase of ₹9,000 in M-07."],
-  ["Final report", "The shared account connects the complaints. The bank records still need to establish who controlled it and where the next transfer went."],
+  ["Evidence collected", "Two districts report losses of ₹18,000 and ₹12,000."],
+  ["Analysis", "M-07 received ₹30,000 in two transfers, 14 minutes apart."],
+  ["Findings", "At 09:34, ₹21,000 left M-07. Net change was ₹9,000."],
+  ["Final report", "Who controlled M-07, and where did the money go next?"],
 ];
 const selectedRecord = [0, 2, 3, 2];
 const scrollMode = "(min-width: 901px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)";
@@ -37,7 +37,7 @@ function SampleReport({ onClose }: { onClose: () => void }) {
         </header>
         <small>Sample report · Fictional records</small>
         <h2 id="report-title">Two complaints, one recipient.</h2>
-        <p>Two transfers from different districts reached account M-07 within 14 minutes. A third transfer left that account eight minutes later.</p>
+        <p>M-07 received two payments 14 minutes apart. Eight minutes later, ₹21,000 left.</p>
         <table>
           <caption>Transfer history</caption>
           <thead><tr><th>Time</th><th>Record</th><th>Amount</th></tr></thead>
@@ -50,10 +50,10 @@ function SampleReport({ onClose }: { onClose: () => void }) {
           <tfoot><tr><th colSpan={2}>Net change in sample</th><td>₹9,000</td></tr></tfoot>
         </table>
         <h3>What the records establish</h3>
-        <p>M-07 received both payments. The ₹9,000 difference covers only these three transfers. The account’s opening balance and other activity are unknown.</p>
+        <p>The ₹9,000 change covers three transfers. The opening balance and other activity are unknown.</p>
         <h3>Open questions</h3>
-        <p>Who controlled M-07? Which account received the outgoing payment? Compare the original statements and transfer references before attributing either transaction.</p>
-        <a className="rs-inline" href="/live-lab?mode=financial-intelligence">Inspect the records in Financial Intelligence <ArrowUpRight size={16}/></a>
+        <p>Check bank statements and transfer references for account control and the next recipient.</p>
+        <a className="rs-inline" href="/live-lab?mode=financial-intelligence">Inspect in lab <ArrowUpRight size={16}/></a>
       </article>
     </dialog>
   );
@@ -112,7 +112,7 @@ export function Investigation() {
       <div className="rs-investigation-heading">
         <small>Financial Intelligence &nbsp; / &nbsp; Sample investigation</small>
         <h2 id="investigation-heading">Follow the money.</h2>
-        <a href="/live-lab" className="rs-inline">Explore all five labs <ArrowUpRight size={16}/></a>
+        <a href="/live-lab" className="rs-inline">All labs <ArrowUpRight size={16}/></a>
       </div>
       <div className="rs-investigation-body">
         <ol ref={steps} className="rs-narrative">

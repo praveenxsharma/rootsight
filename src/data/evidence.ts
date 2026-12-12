@@ -2,16 +2,16 @@ import type { Product } from "./marketing";
 
 // One fictional case is shared by the homepage, report and full Financial Intelligence lab.
 export const sampleTrail = [
-  ["Complaint A", "₹18,000", "09:12", "The first complaint records a transfer to account M-07."],
-  ["Complaint B", "₹12,000", "09:26", "A second district reports a transfer to the same account, fourteen minutes later."],
-  ["Account M-07", "₹30,000", "09:26", "The two complaints share a recipient. Investigators can compare the original bank records before drawing conclusions."],
-  ["Transfer out", "₹21,000", "09:34", "A transfer to another account leaves ₹9,000 from these complaints for an officer to review with the bank."],
+  ["Complaint A", "₹18,000", "09:12", "The first transfer reached M-07."],
+  ["Complaint B", "₹12,000", "09:26", "A second payment reached M-07 14 minutes later."],
+  ["Account M-07", "₹30,000", "09:26", "Both complaints name M-07. Check the bank records."],
+  ["Transfer out", "₹21,000", "09:34", "Net change across three transfers was ₹9,000. The opening balance is unknown."],
 ] as const;
 
 export const evidence: Record<Product["mode"], [string, string, string, string]> = {
-  malware: ["Location requested", "Analytics library", "Location sent on launch", "Unlisted destination"],
-  osint: ["Northwind Studio", "northwind.example", "Shared contact address", "Two sources linked"],
-  llm: ["Vendor agreement", "Renewal due in 30 days", "Section 4, page 6", "Renewal flagged"],
-  vapt: ["Team workspace", "Access rules reviewed", "Sharing restricted", "Fix confirmed"],
-  "financial-intelligence": ["Two districts", "₹18,000 + ₹12,000", "Recipient M-07", "₹21,000 transferred out"],
+  malware: ["QuickLoan 3.4", "Loan estimate", "SMS and contacts", "Hold release"],
+  osint: ["Shared mailbox", "Northwind Editions", "NW-041", "One company"],
+  llm: ["Vendor agreement", "30 days", "Section 4, page 6", "Renewal date"],
+  vapt: ["2.8 → 2.8.1", "Team only", "Expire in 7 days", "Still unrestricted"],
+  "financial-intelligence": ["₹18,000 · 09:12", "₹12,000 · 09:26", "M-07", "₹21,000 · 09:34"],
 };

@@ -2,9 +2,9 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/data/content";
 
 const principles = [
-  ["Trace the source", "We run an app in isolation and compare the traffic we see with the permissions it requests.", "/solutions/unified-malware-analysis"],
-  ["Show the limits", "A shared account can connect two complaints. Our sample shows which questions the records leave open.", "/solutions/financial-trail"],
-  ["Keep control", "Review documents on your own infrastructure. A person checks the cited passages before a draft goes out.", "/solutions/document-review"],
+  ["Trace the source", "We compare app permissions with sandbox traffic.", "/solutions/unified-malware-analysis"],
+  ["Show the limits", "Two complaints share an account. Its owner remains unknown.", "/solutions/financial-trail"],
+  ["Keep control", "Your team checks citations on your own servers.", "/solutions/document-review"],
 ];
 
 export function AboutPage() {
@@ -14,14 +14,14 @@ export function AboutPage() {
       <div className="about-statement edition-enter">
         <p className="edition-label">Why Rootsight</p>
         <h1>Follow the<br/><em>evidence.</em></h1>
-        <p>We help security teams trace where data goes and investigators check what the records prove.</p>
+        <p>Trace data transfers and verify the records behind them.</p>
       </div>
       <a href="#approach"><ArrowDown size={17} aria-hidden="true"/> Our approach</a>
     </section>
     <section className="about-method" id="approach">
       <div data-reveal>
         <h2>How we work.</h2>
-        <p>Rootsight Cyber Technologies is a Startup India (DPIIT) registered company based in {SITE_CONFIG.streetAddress}, {SITE_CONFIG.location}.</p>
+        <p>Registered with Startup India (DPIIT). Based in {SITE_CONFIG.streetAddress}, {SITE_CONFIG.location}.</p>
         <a className="rs-inline" href="/company/team">Meet our team <ArrowRight size={16}/></a>
       </div>
       <ol>

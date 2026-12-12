@@ -5,11 +5,11 @@ import { products, type Product } from "@/data/marketing";
 import { evidence } from "@/data/evidence";
 
 const examples: Record<Product["mode"], [string, string]> = {
-  malware: ["Which library sent the location?", "A test app shares its location on launch. Compare the code with network traffic to find the library responsible."],
-  osint: ["One business or two?", "Two businesses list the same mailbox. Check public records and domain history before you link them."],
-  llm: ["What does the contract say?", "A private model flags a renewal. A reviewer can jump to the cited clause and check the terms."],
-  vapt: ["Did the fix work?", "A workspace shared files too widely. The team restricted access and a retest confirmed the change."],
-  "financial-intelligence": ["Who received both transfers?", "In this concept, two complaints from different districts lead to the same bank account."],
+  malware: ["Should QuickLoan ship?", "The loan estimate triggered an unexpected transfer."],
+  osint: ["One business or two?", "Two names share a mailbox. Check the registration number."],
+  llm: ["When is notice due?", "Check the renewal clause on page six."],
+  vapt: ["Did the fix work?", "Sharing passed the retest. Exports still need review."],
+  "financial-intelligence": ["Who received both transfers?", "In this concept, two complaints lead to M-07."],
 };
 
 const last = products.length - 1;
@@ -172,7 +172,7 @@ export function Workflow({product,scan=false}: {product:Product; scan?:boolean})
   },[product,scan]);
   return <div className={"rs-workflow flow-"+product.mode} ref={ref}>
     <header><span>Lab <b>›</b> {product.name}</span><button type="button" aria-label={"Replay "+product.name+" sample"} onClick={()=>setRun(n=>n+1)}><RotateCcw size={12}/> Replay</button></header>
-    <div className="rs-record rs-record-head"><span>Sample evidence</span><span>Observation</span></div>
+    <div className="rs-record rs-record-head"><span>Illustrative case</span><span>Observation</span></div>
     {scan ? <div className="rs-scan">
       {products.map(item=><div key={item.mode} className="rs-scan-sheet" aria-hidden={item!==product}>
         <Records product={item} step={item===product?step:4}/>

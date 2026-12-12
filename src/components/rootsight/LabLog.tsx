@@ -11,7 +11,7 @@ const questions: Record<string, [string, string]> = {
   VaultPay: ["Which service received the signed ledger update?", "Bengaluru"],
   "Northwind Studio": ["Which record confirms the registered entity, beyond a shared mailbox?", "Registry"],
   "Meridian Press": ["Which record links the two editions despite their different titles?", "Catalogue"],
-  "Vendor agreement": ["Which clause sets the deadline for cancellation?", "Notice"],
+  "Vendor agreement": ["Which clause sets the cancellation notice period?", "Notice"],
   "Alert triage": ["Which entry places the event inside a scheduled service window?", "Context"],
   "Case summary": ["Which note identifies the document still missing from the case?", "Request"],
   "Team workspace": ["Which check still needs follow-up after the retest?", "Exports"],

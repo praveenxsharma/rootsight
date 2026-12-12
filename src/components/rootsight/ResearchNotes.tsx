@@ -6,7 +6,7 @@ const author = team.find(person => person.id === "vishwash-tank");
 const guide = author?.highlights?.find(item => item.title === "API security guide");
 
 export function GuideLink() {
-  return author && guide && <a href={guide.source}><span>Guide by {author.name}</span>A beginner’s guide to APIs and security testing with Postman<ArrowUpRight aria-hidden="true" size={20}/></a>;
+  return author && guide && <a href={guide.source}><span>Guide by {author.name}</span>API security testing with Postman<ArrowUpRight aria-hidden="true" size={20}/></a>;
 }
 
 export function ResearchNotes() {

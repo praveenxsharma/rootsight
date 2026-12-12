@@ -9,11 +9,11 @@ import { ContactPostcard, type ContactPurpose } from "@/components/rootsight/Con
 
 const SERVICE_OPTIONS = [...products.map(product => product.name), "General Inquiry"];
 const briefs = {
-  malware: ["App platform", ["Android", "iOS", "Multiple platforms"], "What behaviour would you like us to check?", "For example, where does the app send location data?"],
-  osint: ["Public sources", ["Domains", "Public accounts", "Company records", "Several sources"], "What connection are you trying to verify?", "Describe the types of records you need to compare."],
-  llm: ["Deployment preference", ["Private cloud", "On premises", "Air-gapped"], "Which task would you like to automate?", "Describe the documents you receive and the output you need."],
-  vapt: ["Review scope", ["Web application", "Mobile application", "API", "Infrastructure"], "What should the review cover?", "Describe the release timeline and whether you need a retest."],
-  "financial-intelligence": ["Area of interest", ["Sample walkthrough", "Team training", "Offline deployment"], "How would your team use Financial Intelligence?", "Describe your workflow without including personal or case details."],
+  malware: ["App platform", ["Android", "iOS", "Multiple platforms"], "What should we check?", "Where does the app send location data?"],
+  osint: ["Public sources", ["Domains", "Public accounts", "Company records", "Several sources"], "Which link needs checking?", "Which records should we compare?"],
+  llm: ["Deployment preference", ["Private cloud", "On premises", "Air-gapped"], "What should we automate?", "Describe the documents and desired output."],
+  vapt: ["Review scope", ["Web application", "Mobile application", "API", "Infrastructure"], "What should the review cover?", "Include dates and retest needs."],
+  "financial-intelligence": ["Area of interest", ["Sample walkthrough", "Team training", "Offline deployment"], "How would you use it?", "Omit personal and case details."],
   general: ["Topic", ["Product demo", "Partnership", "Other"], "Tell us what you need", "A brief description of your project"],
 } as const;
 
@@ -116,7 +116,7 @@ export function RootsightContactSection({initialService = "Malware Analyzer", in
     <section className={purpose ? "rs-contact contact-page edition" : "rs-section rs-contact"} id="contact">
       {purpose ? <ContactPostcard purpose={purpose}/> : <div className="rs-section-head">
         <h2>Let’s talk security or AI.</h2>
-        <p>Tell us what you need. A founder will reply by email.</p>
+        <p>A founder will reply by email.</p>
         <address className="rs-contact-details">
           <a href={`mailto:${SITE_CONFIG.email}`}><Mail size={17} aria-hidden="true" />{SITE_CONFIG.email}</a>
           <a href={`tel:${SITE_CONFIG.phone}`}><Phone size={17} aria-hidden="true" />{SITE_CONFIG.phoneDisplay}</a>
@@ -133,9 +133,9 @@ export function RootsightContactSection({initialService = "Malware Analyzer", in
           </div>
         ) : (
           <form onSubmit={handleSubmit} aria-label="Contact Rootsight">
-            {purpose && <h2>{purpose === "demo" ? "Request a walkthrough" : purpose === "disclosure" ? "Responsible disclosure" : "Send a message"}</h2>}
+            {purpose && <h2>{purpose === "demo" ? "Demo request" : purpose === "disclosure" ? "Responsible disclosure" : "Send a message"}</h2>}
             <fieldset>
-              <legend>What can we help you with?</legend>
+              <legend>Service</legend>
               <div className="rs-contact-options">
                 {SERVICE_OPTIONS.map(service => (
                   <button type="button" key={service} aria-pressed={selectedService === service}
@@ -160,7 +160,7 @@ export function RootsightContactSection({initialService = "Malware Analyzer", in
                   value={name} onChange={event => setName(event.target.value)} />
               </label>
               <label>
-                Work or agency email
+                Work email
                 <input type="email" id="rs-email" autoComplete="email" maxLength={254} required
                   value={email} onChange={event => setEmail(event.target.value)} />
               </label>

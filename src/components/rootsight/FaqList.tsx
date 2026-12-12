@@ -36,7 +36,7 @@ export function FaqList() {
         </details>
       ))}
       <form onSubmit={continueQuestion}>
-        <label htmlFor="own-question">Ask your own question</label>
+        <label htmlFor="own-question">Ask a question</label>
         <div>
           <input id="own-question" required maxLength={4000} value={question}
             onChange={event => setQuestion(event.target.value)} placeholder="What would you like to know?" />

@@ -12,48 +12,48 @@ type Note = {
 
 export const notes: Note[] = [
   {
-    slug: "shared-account", type: "Investigation note", title: "What a shared bank account can tell us",
-    image: "rootsight-rings.webp", mode: "financial-intelligence", action: "Inspect the sample records",
+    slug: "shared-account", type: "Investigation note", title: "One account, two complaints",
+    image: "rootsight-rings.webp", mode: "financial-intelligence", action: "Inspect records",
     paragraphs: [
-      "In the fictional Financial Intelligence case, two complaints name the same recipient 14 minutes apart.",
-      "The account received ₹30,000 and sent ₹21,000. Some of that payment could have come from an earlier balance.",
-      "Record the shared account. Leave ownership and the source of the outgoing funds open.",
+      "In this fictional case, two payments reached one account 14 minutes apart.",
+      "₹30,000 came in. ₹21,000 went out.",
+      "An earlier balance could explain the outflow. Ownership remains unknown.",
     ],
   },
   {
-    slug: "app-permissions", type: "Lab note", title: "When an app permission becomes evidence",
+    slug: "app-permissions", type: "Lab note", title: "Did the app send messages?",
     image: "tech-investigator-osint.jpg", mode: "malware", action: "Open the sample app",
     paragraphs: [
-      "The sample loan app requests access to text messages. Did any leave the device?",
-      "In the sample run, the sandbox records messages and contacts going to an external server.",
-      "After a fix, repeat the test and check for the same transfer.",
+      "A sample loan app requests SMS access.",
+      "The sandbox shows messages and contacts leaving the phone.",
+      "Repeat the test after the fix.",
     ],
   },
   {
     slug: "trading-names", type: "Public records", title: "Two trading names, one mailbox",
     image: "tech-hero-desk.jpg", mode: "osint", action: "Compare the records",
     paragraphs: [
-      "In our sample catalogue, Northwind Studio and Northwind Editions list the same email address. A shared office could explain that.",
-      "A company filing supplies a stronger link. Its registration number matches the one printed in the catalogue.",
-      "The names belong to one registered entity. Who reads the email remains an open question.",
+      "Two Northwind names share a mailbox. A shared office could explain it.",
+      "The catalogue and company filing also share a registration number.",
+      "That confirms one company. Who reads the mail remains unclear.",
     ],
   },
   {
-    slug: "notice-period", type: "Document review", title: "A deadline the draft can’t give you",
+    slug: "notice-period", type: "Document review", title: "The missing renewal date",
     image: "desk-studio-real.jpg", mode: "llm", action: "Check the cited passages",
     paragraphs: [
-      "A sample contract asks for written notice 30 days before renewal. A reviewer wants the last day to cancel.",
-      "Section 4 gives the notice period but leaves out the renewal date. Any calendar deadline in the draft would be a guess.",
-      "Keep the citation and ask the contract owner for the missing date.",
+      "The sample contract requires 30 days’ written notice.",
+      "Section 4 omits the renewal date, so the deadline is unknown.",
+      "Ask the contract owner for that date.",
     ],
   },
   {
-    slug: "retest", type: "Security review", title: "What stays open after a retest?",
+    slug: "retest", type: "Security review", title: "Which fix is still open?",
     image: "tech-datacenter-radar.jpg", mode: "vapt", action: "Review the retest",
     paragraphs: [
-      "The sample workspace now limits shared files to one team. Old invitations expire after seven days.",
-      "One issue remains. Everyone in the workspace can still export files, even though only owners should have that permission.",
-      "Close the first two findings and give the export issue an owner and a follow-up date.",
+      "Files are now team-only. Invitations expire after seven days.",
+      "Every member can still export files despite an owner-only policy.",
+      "Assign the export issue and schedule another test.",
     ],
   },
 ];

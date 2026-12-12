@@ -119,7 +119,7 @@ export function InteractiveCyberLab({ initialMode = "malware" }: { initialMode?:
 
   return <section className="live-studio" id="live-lab" aria-labelledby="lab-heading">
     <header className="lab-heading">
-      <div><h1 id="lab-heading">Live lab.</h1><p>Explore fictional cases and build your own evidence report.</p></div>
+      <div><h1 id="lab-heading">Live lab.</h1><p>Build a report from fictional cases.</p></div>
       <button className="rs-pill rs-outline" onClick={() => { setPlaying(false); setReport(true); }} aria-haspopup="dialog">
         <FileText size={16}/> My report <span>{saved.length}</span>
       </button>
@@ -177,7 +177,7 @@ export function InteractiveCyberLab({ initialMode = "malware" }: { initialMode?:
           <button className="rs-pill" onClick={toggleSave} aria-pressed={isSaved}>
             {isSaved ? <Check size={16}/> : <Bookmark size={15}/>} {isSaved ? "Saved to report" : "Save finding"}
           </button>
-          <button className="rs-inline" onClick={discuss}>Discuss this case <ArrowUpRight size={15}/></button>
+          <button className="rs-inline" onClick={discuss}>Discuss case <ArrowUpRight size={15}/></button>
         </div>
       </section>
     </div>

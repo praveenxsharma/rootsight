@@ -6,28 +6,28 @@ import { SolutionCase } from "./SolutionCase";
 const briefs = {
   malware: {
     team: "Release teams", question: "Can we release this app?",
-    deliverable: "App data report", outcome: "Each transfer is paired with its destination and the evidence from the test run.",
-    decision: "Hold the sample release until the team can explain or remove the transfer of messages and contacts.",
+    deliverable: "App data report", outcome: "Each transfer shows its destination and supporting evidence.",
+    decision: "Hold QuickLoan 3.4 until a retest clears the transfer.",
   },
   osint: {
-    team: "Investigators", question: "Do two trading names point to one company?",
-    deliverable: "Information dossier", outcome: "A dated relationship map separates verified links from those that need another source.",
-    decision: "Link the two names using the matching company registration. Leave control of the shared mailbox unresolved.",
+    team: "Investigators", question: "One company or two?",
+    deliverable: "Information dossier", outcome: "A dated map marks confirmed and uncertain links.",
+    decision: "The registration matches. Mailbox ownership remains unclear.",
   },
   llm: {
-    team: "Operations teams", question: "Who needs to approve the renewal?",
-    deliverable: "Cited review brief", outcome: "A short draft pairs each obligation with a page reference and names the person who needs to review it.",
-    decision: "Send the renewal to the contract owner. Confirm the renewal date before calculating the notice deadline.",
+    team: "Operations teams", question: "Who approves renewal?",
+    deliverable: "Cited review brief", outcome: "Each obligation includes a page reference and reviewer.",
+    decision: "Ask the contract owner for the missing renewal date.",
   },
   vapt: {
     team: "Security teams", question: "Which fixes passed the retest?",
-    deliverable: "Retest report", outcome: "A before-and-after record shows what changed, what passed and which issues still need an owner.",
-    decision: "Close the file sharing and invitation findings. Keep the export issue open for the next review.",
+    deliverable: "Retest report", outcome: "Compare access before and after each fix.",
+    decision: "Build 2.8.1 passed two checks. Keep exports open for review.",
   },
   "financial-intelligence": {
-    team: "Financial investigators", question: "Where did the two payments meet?",
-    deliverable: "Proposed case summary", outcome: "A timeline would connect each transfer to its complaint and flag missing records for an officer.",
-    decision: "Review both complaints together. Ask the bank for the opening balance before attributing the outgoing payment.",
+    team: "Financial investigators", question: "Who received both payments?",
+    deliverable: "Proposed case summary", outcome: "A timeline would link complaints and flag missing records.",
+    decision: "Request the opening balance before tracing the outgoing funds.",
   },
 };
 
@@ -41,17 +41,17 @@ export function Solution({solution}: {solution: (typeof solutions)[number]}) {
         <h1>{solution.name}</h1>
         <p>{solution.intro}</p>
         <div className="rs-actions">
-          <a href={"/live-lab?mode="+solution.mode} className="rs-pill">Explore in lab <ArrowUpRight size={16}/></a>
-          <a href={"/products/"+product.slug} className="sc-guide">See the workflow <ArrowRight size={16}/></a>
+          <a href={"/live-lab?mode="+solution.mode} className="rs-pill">Open lab <ArrowUpRight size={16}/></a>
+          <a href={"/products/"+product.slug} className="sc-guide">View workflow <ArrowRight size={16}/></a>
         </div>
       </div>
       <SolutionCase mode={solution.mode} sample={labSamples[solution.mode][0]}/>
     </section>
     <section className="sc-result">
-      <div><small>Case question</small><h2>{brief.question}</h2></div>
-      <div><small>What the team receives</small><h3>{brief.deliverable}</h3><p>{brief.outcome}</p></div>
+      <div><small>Question</small><h2>{brief.question}</h2></div>
+      <div><small>Report</small><h3>{brief.deliverable}</h3><p>{brief.outcome}</p></div>
       <div><small>Sample decision</small><p>{brief.decision}</p>
-        <a className="rs-inline" href={"/contact?service="+product.slug}>Discuss your case <ArrowUpRight size={16}/></a>
+        <a className="rs-inline" href={"/contact?service="+product.slug}>Discuss this case <ArrowUpRight size={16}/></a>
       </div>
     </section>
   </div>;

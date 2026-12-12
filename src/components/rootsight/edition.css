@@ -60,12 +60,12 @@
 .people-frame { display:block; aspect-ratio:.785; position:relative; overflow:hidden; background:#292a29; border-radius:4px; }
 .people-frame img,.person img { width:100%; height:100%; object-fit:cover; filter:grayscale(1); }
 .people-frame img { transition:scale .72s cubic-bezier(.18,.68,.23,1),filter .65s; }
-.people-strip #kshitiz-sharma img { transform:scale(1.33); transform-origin:56% 54%; }
-.people-strip #vishwash-tank img { transform:scale(1.45); transform-origin:47% 14%; }
 .people-monogram {
-  display:grid; place-items:center; height:100%; font:italic 400 clamp(46px,6.5vw,150px)/1 "Exposure",Georgia,serif;
+  display:grid; place-items:center; height:100%; color:#f7f7f1; font:400 clamp(36px,5.4vw,116px)/1 Georgia,serif;
   letter-spacing:-.06em; background:linear-gradient(#15161530,#09090999),url(/images/rootsight-aperture.webp) 44% 50% / cover;
 }
+.people-strip article:nth-child(even) .people-monogram { background-position:78% 50%; }
+.people-strip article:nth-child(3n) .people-monogram { background-position:left center; }
 .people-more,.people-modal header button {
   display:grid; place-items:center; width:36px; height:36px; border-radius:50%;
   border:1px solid #ffffff75; transition:color .28s,background .28s;
@@ -92,7 +92,7 @@ html:has(.people-modal[open]) { overflow:hidden; }
 .people-modal header button:first-child { margin-right:auto; }
 .people-modal header span { margin-right:12px; }
 .person { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(20px,3vw,48px); align-items:start; }
-.person img { aspect-ratio:1; border-radius:4px; }
+.person :is(img,.people-monogram) { aspect-ratio:1; border-radius:4px; }
 .person h2 { font-size:clamp(36px,3.4vw,56px); }
 .person strong { font-size:15px; font-weight:500; display:block; margin:9px 0 20px; }
 .person p { font-size:15px; line-height:1.48; color:var(--secondary); }
@@ -159,14 +159,13 @@ html:has(.people-modal[open]) { overflow:hidden; }
   .people-strip { margin:26px 0; display:block; border-top:1px solid #ffffff30; }
   .people-strip button { display:flex; align-items:center; gap:19px; padding:17px 0; border-bottom:1px solid #ffffff30; }
   .people-frame { width:clamp(90px,27vw,130px); flex:none; aspect-ratio:.94; }
-  .people-strip #vishwash-tank img { transform:scale(1.56); }
   .people-more { width:26px; height:26px; right:5px; bottom:5px; }
   .people-more svg { width:14px; }
   .people-caption { margin:0; }
   .people-caption>span { font-size:14px; }
   .people-line { border:0; padding-top:0; }
   .person { grid-template-columns:1fr; }
-  .person img { width:124px; }
+  .person :is(img,.people-monogram) { width:124px; }
   .postcard { padding:25px 19px; min-height:405px; gap:80px; }
   .postcard h1 { font-size:clamp(40px,10vw,62px); }
   .postcard address span { font-size:13px; }

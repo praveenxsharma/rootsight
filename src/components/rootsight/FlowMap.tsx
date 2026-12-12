@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, ArrowUpRight, Check, ChevronRight, Database, Download, FileCheck2,
+  ArrowRight, ArrowUpRight, Check, ChevronRight, CodeXml, Smartphone, Radio, Download, FileCheck2,
   FolderOpen, GitBranch, ListTree, LoaderCircle, Minus, Pause, Play, RotateCcw, X,
 } from "lucide-react";
 import type { WorkflowMap } from "@/data/readWorkflow";
-import { workflowSamples } from "@/data/workflowSamples";
+import { appInspection } from "@/data/workflowSamples";
 import "./flow-map.css";
+import { ProductCase } from "./ProductCase";
 
 const exchanges = [
   { typing: 0, sent: 0, answered: 4350 },
@@ -20,19 +21,83 @@ const fraction = (time: number, start: number, finish: number) =>
   Math.min(1, Math.max(0, (time - start) / (finish - start)));
 
 export function FlowMap({ map, field }: { map: WorkflowMap; field: string }) {
-  const sample = workflowSamples[map.mode];
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [selected, setSelected] = useState<string>();
+  const active = map.nodes.find(node => node.id === selected);
+
+  const syncPanel = useCallback(() => {
+    const panel = dialog.current!;
+    const node = map.nodes.find(n => location.hash === "#flow-" + n.id);
+    setSelected(node?.id);
+    if (!node) panel.close();
+    else if (!panel.open) panel.showModal();
+  }, [map]);
+
+  useEffect(() => {
+    syncPanel();
+    window.addEventListener("hashchange", syncPanel);
+    return () => window.removeEventListener("hashchange", syncPanel);
+  }, [syncPanel]);
+
+  function open(id: string) {
+    const hash = "#flow-" + id;
+    if (selected) history.replaceState(history.state, "", hash);
+    else history.pushState({ ...history.state, rsStage: true }, "", hash);
+    syncPanel();
+  }
+
+  function close() {
+    if (history.state?.rsStage) history.back();
+    else {
+      history.replaceState(history.state, "", location.pathname + location.search);
+      syncPanel();
+    }
+  }
+
+  return <section className="rs-map" id="workflow" aria-labelledby="flow-title">
+    <header className="fm-heading" id="guide">
+      <div><span>{field} · Fictional case</span><h1 id="flow-title">{map.name}</h1></div>
+      <a href={"/live-lab?mode="+map.mode}>Open lab <ArrowUpRight size={16}/></a>
+    </header>
+    {map.mode === "malware"
+      ? <AppInspection map={map} open={open} inspecting={!!selected}/>
+      : <ProductCase mode={map.mode} open={open} inspecting={!!selected} steps={map.nodes.length}/>}
+    <div className="fm-base">
+      <a href="#sample-report">Sample report <ArrowRight size={15}/></a>
+      <a href={"/workflows/"+map.file} download><Download size={14}/>Mermaid (.mmd)</a>
+    </div>
+    <dialog ref={dialog} className="rs-stage-panel" aria-labelledby="stage-title"
+      onCancel={event => { event.preventDefault(); close(); }}
+      onClick={event => { if (event.target === dialog.current) close(); }}>
+      <div>
+        <header><span>{map.name}</span><button type="button" aria-label="Close stage" onClick={close}><X size={19}/></button></header>
+        {active && <>
+          <nav aria-label="Workflow steps">{map.nodes.map((node,i) => <button key={node.id} type="button"
+            aria-label={node.title} aria-current={node===active?"step":undefined} onClick={() => open(node.id)}>0{i+1}</button>)}</nav>
+          <h2 id="stage-title">{active.title}</h2>
+          <p>{active.description}</p>
+          <footer><small>Output</small>{active.output}</footer>
+          {map.edges.filter(e=>e.from===active.id).map(edge=><button className="fm-next" type="button" key={edge.to} onClick={()=>open(edge.to)}>
+            {edge.loop && "Return to "}{map.nodes.find(n=>n.id===edge.to)?.title}<ArrowRight size={15}/>
+          </button>)}
+        </>}
+      </div>
+    </dialog>
+  </section>;
+}
+
+
+function AppInspection({map,open,inspecting}: {map: WorkflowMap; open:(id:string)=>void; inspecting:boolean}) {
+  const sample = appInspection;
   const graph = useRef<HTMLDivElement>(null);
   const log = useRef<HTMLOListElement>(null);
   const prompt = useRef<HTMLSpanElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [selected, setSelected] = useState<string>();
   const [cue, setCue] = useState(0);
   const clock = useRef(0);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
-  const active = map.nodes.find(node => node.id === selected);
   const finished = cue === end;
-  const playing = visible && !selected && !paused && !finished;
+  const playing = visible && !inspecting && !paused && !finished;
   const control = finished ? "Replay workflow" : paused ? "Play workflow" : "Pause workflow";
 
   // Keep the strokes and the sample conversation on one clock. Only discrete
@@ -105,42 +170,9 @@ export function FlowMap({ map, field }: { map: WorkflowMap; field: string }) {
     paint(time);
   }
 
-  const syncPanel = useCallback(() => {
-    const panel = dialog.current!;
-    const node = map.nodes.find(n => location.hash === "#flow-" + n.id);
-    setSelected(node?.id);
-    if (!node) panel.close();
-    else if (!panel.open) panel.showModal();
-  }, [map]);
-
-  useEffect(() => {
-    syncPanel();
-    window.addEventListener("hashchange", syncPanel);
-    return () => window.removeEventListener("hashchange", syncPanel);
-  }, [syncPanel]);
-
-  function open(id: string) {
-    const hash = "#flow-" + id;
-    if (selected) history.replaceState(history.state, "", hash);
-    else history.pushState({ ...history.state, rsStage: true }, "", hash);
-    syncPanel();
-  }
-
-  function close() {
-    if (history.state?.rsStage) history.back();
-    else {
-      history.replaceState(history.state, "", location.pathname + location.search);
-      syncPanel();
-    }
-  }
-
   const resolved = cue >= 9900;
-  return <section className="rs-map" id="workflow" aria-labelledby="flow-title" data-playing={playing}>
-    <header className="fm-heading" id="guide">
-      <div><span>{field}</span><h1 id="flow-title">{map.name}</h1></div>
-      <a href={"/live-lab?mode="+map.mode}>Open sample in lab <ArrowUpRight size={16}/></a>
-    </header>
-    <div className="fm-demo">
+  return (
+    <div className="fm-demo" data-playing={playing}>
       <div className="fm-intro">
         {sample.phases.map(({ title, summary }, i) => <button type="button" key={title}
           aria-label={"Show "+title} onClick={() => {
@@ -171,13 +203,13 @@ export function FlowMap({ map, field }: { map: WorkflowMap; field: string }) {
         <i className="fm-junction" data-show={cue>=630}/>
         <i className="fm-junction fm-end" data-show={cue>=end}/>
         <button type="button" className="fm-tag fm-root" onClick={() => open("scope")}>
-          <Database/>{sample.subject}
+          <Smartphone/>{sample.subject}
         </button>
         {sample.branches.map(({stage, name, records, checks}, i) => {
           const ready = cue >= (i === 0 ? 7350 : 8120);
           return <div className="fm-branch" key={stage} data-muted={resolved && i===1} style={{left:i===0?"22%":"68%"}}>
             <button type="button" className="fm-tag" data-show={cue>=2060} onClick={() => open(stage)}>
-              <Database/>{name}
+              {i===0 ? <Radio/> : <CodeXml/>}{name}
             </button>
             <ul data-show={cue>=2590}>{records.map(label => <li key={label}>{label}</li>)}</ul>
             <span className="fm-check" data-show={cue>=3430}><Check/>{checks[0]}</span>
@@ -192,7 +224,7 @@ export function FlowMap({ map, field }: { map: WorkflowMap; field: string }) {
         </button>
       </div>
       <div className="fm-log">
-        <header><FolderOpen size={15}/>{sample.subject}<span>Sample run</span></header>
+        <header><FolderOpen size={15}/>{sample.subject}<span>Test log</span></header>
         <ol ref={log} aria-live="polite">
           {sample.phases.map(({ question, answer, title, stage }, i) => {
             const { sent, answered } = exchanges[i];
@@ -221,26 +253,5 @@ export function FlowMap({ map, field }: { map: WorkflowMap; field: string }) {
         </div>
       </div>
     </div>
-    <div className="fm-base">
-      <a href="#sample-report">See the sample report <ArrowRight size={15}/></a>
-      <a href={"/workflows/"+map.file} download><Download size={14}/>Mermaid (.mmd)</a>
-    </div>
-    <dialog ref={dialog} className="rs-stage-panel" aria-labelledby="stage-title"
-      onCancel={event => { event.preventDefault(); close(); }}
-      onClick={event => { if (event.target === dialog.current) close(); }}>
-      <div>
-        <header><span>{map.name}</span><button type="button" aria-label="Close stage" onClick={close}><X size={19}/></button></header>
-        {active && <>
-          <nav aria-label="Workflow steps">{map.nodes.map((node,i) => <button key={node.id} type="button"
-            aria-label={node.title} aria-current={node===active?"step":undefined} onClick={() => open(node.id)}>0{i+1}</button>)}</nav>
-          <h2 id="stage-title">{active.title}</h2>
-          <p>{active.description}</p>
-          <footer><small>Output</small>{active.output}</footer>
-          {map.edges.filter(e=>e.from===active.id).map(edge=><button className="fm-next" type="button" key={edge.to} onClick={()=>open(edge.to)}>
-            {edge.loop && "Return to "}{map.nodes.find(n=>n.id===edge.to)?.title}<ArrowRight size={15}/>
-          </button>)}
-        </>}
-      </div>
-    </dialog>
-  </section>;
+  );
 }

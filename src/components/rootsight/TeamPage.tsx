@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, X } from "lucide-react";
 import { team, type Member } from "@/data/founders";
 
 function Portrait({person}: {person: Member}) {
-  return person.photo ? <img src={person.photo} width="400" height="400" alt=""/> : <span>{person.initials}</span>;
+  return person.photo ? <img src={person.photo} width="400" height="400" alt=""/> : <span className="people-monogram" aria-hidden="true">{person.initials}</span>;
 }
 
 export function TeamPage() {
@@ -21,7 +21,7 @@ export function TeamPage() {
   return <section className="edition people">
     <header className="edition-mast edition-enter">
       <h1>Our <em>team.</em></h1>
-      <p>Meet the people building Rootsight in Jaipur.</p>
+      <p>Based in Jaipur.</p>
     </header>
     <div className="people-strip">
       {team.map((member, i) => <article id={member.id} key={member.id}>
@@ -31,9 +31,7 @@ export function TeamPage() {
           modal.current?.scrollTo(0, 0);
         }}>
           <span className="people-frame">
-            {member.id === "praveen-sharma"
-              ? <span className="people-monogram" aria-hidden="true">{member.initials}</span>
-              : <Portrait person={member}/>}
+            <Portrait person={member}/>
             <span className="people-more"><Plus size={18} aria-hidden="true"/></span>
           </span>
           <span className="people-caption"><strong>{member.name}</strong><span>{member.role}</span></span>

@@ -15,12 +15,12 @@ export interface Member {
 
 export const team: Member[] = [
   {
-    id: "sumit-vishnoi", photo: "/images/team/sumit-vishnoi.webp", name: "Sumit Vishnoi", initials: "SV", role: "Founder",
+    id: "sumit-vishnoi", name: "Sumit Vishnoi", initials: "SV", role: "Founder",
     description: "Leads RootSight’s security strategy and investigative partnerships. He studies cybersecurity at JECRC University.",
     linkedin: "https://www.linkedin.com/in/sumit-vishnoi-0b1a9132b/", shape: "orbit", color: "#ffd599",
   },
   {
-    id: "kshitiz-sharma", photo: "/images/team/kshitiz-sharma.webp", name: "Kshitiz Sharma", initials: "KS", role: "Fin Ops, Automation and Backend",
+    id: "kshitiz-sharma", name: "Kshitiz Sharma", initials: "KS", role: "Fin Ops, Automation and Backend",
     description: "Leads engineering and workflow automation at RootSight. Previously worked on backend systems at DevSora.",
     linkedin: "https://www.linkedin.com/in/kshitiz-sharma-6335b1357/", shape: "gears", color: "#ffb991",
     highlights: [
@@ -39,7 +39,7 @@ export const team: Member[] = [
     ],
   },
   {
-    id: "vishwash-tank", photo: "/images/team/vishwash-tank.webp", name: "Vishwash Tank", initials: "VT", role: "System Design and Implementation",
+    id: "vishwash-tank", name: "Vishwash Tank", initials: "VT", role: "System Design and Implementation",
     description: "Designs OSINT systems and private AI workflows, with a background in API and IoT security.",
     linkedin: "https://www.linkedin.com/in/vishwash-tank-89308b28b/", shape: "lattice", color: "#d8c1ff",
     highlights: [
@@ -58,7 +58,7 @@ export const team: Member[] = [
     ],
   },
   {
-    id: "praveen-sharma", photo: "/images/team/praveen-sharma.webp", name: "Praveen Sharma", initials: "PS", role: "Security Assessment and Red Team Operations",
+    id: "praveen-sharma", name: "Praveen Sharma", initials: "PS", role: "Security Assessment and Red Team Operations",
     description: "Works on cloud security and on-premises infrastructure at RootSight.",
     linkedin: "https://www.linkedin.com/in/praveen-sharma-762b86314/", shape: "plates", color: "#a9def8",
     highlights: [
@@ -77,7 +77,7 @@ export const team: Member[] = [
     ],
   },
   {
-    id: "udit-chhipa", photo: "/images/team/udit-chhipa.webp", name: "Udit Chhipa", initials: "UC", role: "Malware Researcher & Developer",
+    id: "udit-chhipa", name: "Udit Chhipa", initials: "UC", role: "Malware Researcher & Developer",
     description: "Builds analysis sandboxes at RootSight and studies computer science with a focus on cybersecurity at Jaipur National University.",
     highlights: [
       {

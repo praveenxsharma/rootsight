@@ -5,9 +5,9 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
 import { ParticleField } from "./ParticleField";
 
 const steps = [
-  ["An unexpected permission", "A sample loan app asks to read text messages. Why does it need access?"],
-  ["A connection overseas", "In a sandbox, the app sends messages and contacts to an external server."],
-  ["A release decision", "The report links the data transfer to the app. The team can block release until a retest confirms the fix."],
+  ["An unexpected permission", "Why does a loan app need SMS access?"],
+  ["A connection overseas", "The app sent test messages and contacts to a server."],
+  ["A release decision", "Hold release until a retest confirms the fix."],
 ];
 
 export function HeroTrace() {
