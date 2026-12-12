@@ -2,6 +2,7 @@ import { ArrowDownToLine, ArrowUp, ArrowUpRight, Plus } from "lucide-react";
 import Image from "next/image";
 import { FooterTicket } from "./FooterTicket";
 import { RootsightLogo } from "@/components/RootsightLogo";
+import { SITE_CONFIG } from "@/data/content";
 import "./footer.css";
 
 const siteLinks = [
@@ -90,7 +91,7 @@ export function Stay22Footer() {
             </nav>
           </details>
           <a className="rs-ticket-top" href="#hero">Back to top <ArrowUp aria-hidden="true" /></a>
-          <small>© {new Date().getFullYear()} Rootsight · New Delhi, India</small>
+          <small>© {new Date().getFullYear()} Rootsight · {SITE_CONFIG.streetAddress}, {SITE_CONFIG.location}</small>
         </FooterTicket>
       </div>
     </footer>

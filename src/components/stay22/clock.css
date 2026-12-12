@@ -1,0 +1,41 @@
+.rs-threshold { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(2rem,6vw,6rem); max-width:66rem; margin:auto; }
+.rs-clock { width:100%; max-width:28rem; min-width:0; margin:0 auto; scroll-margin-top:6rem; }
+.rs-clock-stage { position:relative; display:grid; place-items:center; height:clamp(240px,23vw,310px); perspective:900px; }
+.rs-clock-assembly { position:relative; width:clamp(175px,17vw,230px); aspect-ratio:1; transform-style:preserve-3d; transform:rotateX(23deg) rotateY(-19deg) rotateZ(-5deg); transition:transform .9s cubic-bezier(.22,.76,.15,1); }
+.rs-clock[data-open="true"] .rs-clock-assembly { transform:translate(-7%,9%) rotateX(47deg) rotateY(-27deg) rotateZ(-9deg); }
+.rs-clock-shadow { position:absolute; width:54%; height:12%; top:79%; border-radius:50%; background:#49301b52; filter:blur(13px); transform:rotate(-8deg); }
+.rs-clock-dial,.rs-clock-layer { position:absolute; inset:0; border-radius:50%; }
+.rs-clock-dial { background:radial-gradient(ellipse at 38% 26%,#514140,#2b242a 45%,#231c23 75%); border:3px solid #b18d51; box-shadow:inset 0 0 0 3px #322729, inset 0 0 0 4px #9d8056, 1px 2px #6f5536,2px 4px #61482e,3px 6px #8d704a,4px 8px #4d3930; }
+.rs-clock-dial svg { width:100%; height:100%; }
+.rs-clock-layer { border:1px solid transparent; transform:translateZ(var(--rest)); transition:transform .9s cubic-bezier(.22,.76,.15,1),border-color .6s,background-color .6s,box-shadow .6s; }
+.rs-clock[data-open="true"] .rs-clock-layer { transform:translateZ(var(--lift)); border-color:#aa834bb0; background-color:#ffeaca12; box-shadow:inset 0 0 0 2px #ffedc01c,0 2px 2px #3e282a26; }
+.rs-clock-hour { --rest:2px; --lift:32px; --length:24%; --weight:6px; --color:#ead9b8; }
+.rs-clock-minute { --rest:4px; --lift:65px; --length:34%; --weight:4px; --color:#f5cc77; }
+.rs-clock-second { --rest:6px; --lift:100px; --length:38%; --weight:2px; --color:#fc8247; }
+.rs-clock-axle { position:absolute; inset:0; }
+.rs-clock-axle i { position:absolute; bottom:50%; left:50%; width:var(--weight); height:var(--length); background:var(--color); border-radius:50% 50% 2px 2px; transform:translateX(-50%); box-shadow:1px 2px 2px #160f1a70; }
+.rs-clock-second i::after { content:""; position:absolute; background:inherit; height:25%; top:100%; width:100%; }
+.rs-clock-axle::after { content:""; position:absolute; left:50%; top:50%; width:9px; height:9px; border-radius:50%; background:var(--color); border:1px solid #624b34; transform:translate(-50%,-50%); }
+.rs-clock-caption { display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid #453b322d; padding:14px 2px 0; text-align:left; }
+.rs-clock-caption span { display:block; font:600 10px/1.4 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.1em; color:#655449; }
+.rs-clock-caption time { font:500 20px/1.4 ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+.rs-clock-caption button { display:inline-flex; align-items:center; gap:7px; border:1px solid #89735e; border-radius:99px; padding:8px 13px; min-height:42px; font-size:13px; font-weight:600; cursor:pointer; }
+.rs-clock-caption button:hover,.rs-clock-caption button[aria-pressed="true"] { background:#30272a; color:#faebcf; }
+.rs-clock-caption button:focus-visible { outline:3px solid #9e5426; outline-offset:3px; }
+@media(max-width:720px) { .rs-threshold { grid-template-columns:1fr; gap:1rem; } .rs-clock { max-width:24rem; } }
+@media(prefers-reduced-motion:reduce) { .rs-clock * { transition:none !important; } }
+@keyframes rs-surface-arrive { from { rotate:x 7deg; } to { rotate:x 0deg; } }
+@supports (animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference) {
+    .rs-depth-grid { perspective:1500px; }
+    .rs-depth-surface { transform-origin:50% 80%; animation:rs-surface-arrive linear both; animation-timeline:view(); animation-range:entry 0% entry 85%; }
+    .rs-depth-surface:focus-within { animation:none; }
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .rs-case-viewport { perspective:1250px; background:#292326; --turn:12deg; }
+  .rs-case-viewport[data-direction="-1"] { --turn:-12deg; }
+  .rs-case-leaf { transform-origin:center 85%; transform:translateZ(-60px) rotateY(var(--turn)); transition:transform .78s cubic-bezier(.2,.8,.2,1),opacity .65s; }
+  .rs-case-leaf[data-active="true"] { transform:translateZ(0) rotateY(0); }
+}

@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { RootsightLogo } from "@/components/RootsightLogo";
-import { groups, demoHref } from "@/data/marketing";
-import { MenuPreview } from "./MenuPreview";
+import { groups, demoHref, teamLinks } from "@/data/marketing";
+import { MenuPreview, SolutionPreview } from "./MenuPreview";
 
-export function SiteNav({ home }: { home: boolean }) {
+export function SiteNav({ darkHeader }: { darkHeader: boolean }) {
   const [active, setActive] = useState<number | null>(null);
   const [mobile, setMobile] = useState(false);
+  const [overOpening, setOverOpening] = useState(false);
   const [floating, setFloating] = useState(false);
   const header = useRef<HTMLElement>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
@@ -23,6 +24,11 @@ export function SiteNav({ home }: { home: boolean }) {
   }
 
   useEffect(() => {
+    const opening = document.querySelector(".rs-opening");
+    const observer = opening && new IntersectionObserver(([entry]) => {
+      setOverOpening(entry.isIntersecting);
+    }, { rootMargin: "-64px 0px 0px" });
+    if (opening) observer?.observe(opening);
     const narrow = matchMedia("(max-width: 960px)");
 
     function syncScroll() {
@@ -44,6 +50,7 @@ export function SiteNav({ home }: { home: boolean }) {
     narrow.addEventListener("change", close);
     document.addEventListener("pointerdown", handleOutside);
     return () => {
+      observer?.disconnect();
       window.removeEventListener("pageshow", onRestore);
       window.removeEventListener("scroll", syncScroll);
       window.removeEventListener("resize", syncScroll);
@@ -77,7 +84,7 @@ export function SiteNav({ home }: { home: boolean }) {
   return (
     <>
       <a className="rs-skip" href="#main">Skip to content</a>
-      <header ref={header} className="rs-top" data-floating={floating} data-light={(!home || floating) && !open}
+      <header ref={header} className="rs-top" data-floating={floating} data-light={(!darkHeader || (floating && !overOpening)) && !open}
         data-open={open}
         onMouseLeave={() => {
           if (!mobile && !menu.current?.contains(document.activeElement)) setActive(null);
@@ -130,7 +137,7 @@ export function SiteNav({ home }: { home: boolean }) {
                   {group.name}<ChevronDown size={18} aria-hidden="true" />
                 </button>
                 {active === index && <div className="rs-mobile-sub">
-                  {group.links.map(link => (
+                  {(group.name === "Solutions" ? [...group.links, ...teamLinks] : group.links).map(link => (
                     <a key={link.href} href={link.href}>{link.title}<ArrowUpRight size={15} aria-hidden="true" /></a>
                   ))}
                 </div>}
@@ -140,21 +147,24 @@ export function SiteNav({ home }: { home: boolean }) {
           </nav>
         )}
         {menuGroup && !mobile && (
-          <div key={menuGroup.name} ref={menu} className="rs-mega" id="rs-mega" data-product={menuGroup.name === "Product"}>
+          <div key={menuGroup.name} ref={menu} className="rs-mega" id="rs-mega" data-product={menuGroup.name === "Product"} data-solutions={menuGroup.name === "Solutions"}>
             <div className="rs-mega-grid" style={{ gridTemplateColumns: `repeat(${menuGroup.links.length}, minmax(0, 1fr))` }}>
               {menuGroup.links.map(link => (
                 <a key={link.href} href={link.href} className="rs-mega-item">
-                  <span className="rs-mega-caption">{link.caption}</span>
+                  {link.illustration ? <SolutionPreview mode={link.illustration}/> : <span className="rs-mega-caption">{link.caption}</span>}
                   {link.preview && <MenuPreview mode={link.preview} />}
                   <strong>{link.title}<span className="rs-mega-arrow"><ArrowUpRight size={16} aria-hidden="true" /></span></strong>
                   <p>{link.detail}</p>
                 </a>
               ))}
             </div>
-            <div className="rs-menu-foot">
+            {menuGroup.name === "Solutions" ? <div className="rs-menu-foot">
+              By team
+              {teamLinks.map(link => <a key={link.href} href={link.href}>{link.title} <ArrowRight size={14} aria-hidden="true"/></a>)}
+            </div> : <div className="rs-menu-foot">
               Startup India (DPIIT) Registered
               <a href="/company/about">Why Rootsight <ArrowRight size={14} aria-hidden="true" /></a>
-            </div>
+            </div>}
           </div>
         )}
       </header>

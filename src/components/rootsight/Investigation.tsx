@@ -32,7 +32,7 @@ function SampleReport({ onClose }: { onClose: () => void }) {
       onCancel={onClose} onClick={event => { if (event.target === dialog.current) onClose(); }}>
       <article>
         <header>
-          <span>Rootsight &nbsp; / &nbsp; GANDIV</span>
+          <span>Rootsight &nbsp; / &nbsp; Financial Intelligence</span>
           <button aria-label="Close report" onClick={onClose}><X size={20}/></button>
         </header>
         <small>Sample report · Fictional records</small>
@@ -53,7 +53,7 @@ function SampleReport({ onClose }: { onClose: () => void }) {
         <p>M-07 received both payments. The ₹9,000 difference covers only these three transfers. The account’s opening balance and other activity are unknown.</p>
         <h3>Open questions</h3>
         <p>Who controlled M-07? Which account received the outgoing payment? Compare the original statements and transfer references before attributing either transaction.</p>
-        <a className="rs-inline" href="/live-lab?mode=gandiv">Inspect the records in GANDIV <ArrowUpRight size={16}/></a>
+        <a className="rs-inline" href="/live-lab?mode=financial-intelligence">Inspect the records in Financial Intelligence <ArrowUpRight size={16}/></a>
       </article>
     </dialog>
   );
@@ -110,7 +110,7 @@ export function Investigation() {
   return (
     <section className="rs-investigation" id="live-lab" aria-labelledby="investigation-heading">
       <div className="rs-investigation-heading">
-        <small>GANDIV &nbsp; / &nbsp; Sample investigation</small>
+        <small>Financial Intelligence &nbsp; / &nbsp; Sample investigation</small>
         <h2 id="investigation-heading">Follow the money.</h2>
         <a href="/live-lab" className="rs-inline">Explore all five labs <ArrowUpRight size={16}/></a>
       </div>

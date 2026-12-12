@@ -1,83 +1,116 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, BrainCircuit, CheckCheck, Clock3, FileCheck2, Files, Globe2, ListChecks, Network, RefreshCcw, ScanLine, ShieldCheck, X } from "lucide-react";
+import {
+  ArrowRight, ArrowUpRight, Check, ChevronRight, Database, Download, FileCheck2,
+  FolderOpen, GitBranch, ListTree, LoaderCircle, Minus, Pause, Play, RotateCcw, X,
+} from "lucide-react";
 import type { WorkflowMap } from "@/data/readWorkflow";
+import { workflowSamples } from "@/data/workflowSamples";
 import "./flow-map.css";
 
-const icons = { scope: Files, first: ScanLine, second: ListChecks, review: CheckCheck, report: FileCheck2, retest: RefreshCcw, timeline: Clock3 };
-const layouts = {
-  gandiv: { label: "Cross-case money trail", icons: { ...icons, second: Network, review: ListChecks } },
-  malware: { label: "Static and runtime comparison", icons },
-  osint: { label: "Relationship map", icons: { ...icons, second: Globe2, review: Network } },
-  llm: { label: "Model and reviewer feedback", icons: { ...icons, second: BrainCircuit } },
-  vapt: { label: "Remediation cycle", icons: { ...icons, report: ShieldCheck } },
-};
+const exchanges = [
+  { typing: 0, sent: 0, answered: 4350 },
+  { typing: 4750, sent: 5700, answered: 8120 },
+  { typing: 8800, sent: 9900, answered: 12400 },
+];
+const end = exchanges[2].answered;
+const checkpoints = [0, 630, 2060, 2590, 3430, 4350, 5700, 6570, 7350, 8120, 9900, end];
+const fraction = (time: number, start: number, finish: number) =>
+  Math.min(1, Math.max(0, (time - start) / (finish - start)));
 
-function connector(a: DOMRect, b: DOMRect, root: DOMRect, vertical: boolean, loop: boolean) {
-  const ax = a.left - root.left + a.width / 2, ay = a.top - root.top + a.height / 2;
-  const bx = b.left - root.left + b.width / 2, by = b.top - root.top + b.height / 2;
-  // Feedback travels on its own track, independent of the path leading into review.
-  if (loop) {
-    if (vertical) {
-      const left = Math.min(a.left, b.left) - root.left;
-      return `M${left} ${ay} C${left-34} ${ay} ${left-34} ${by} ${left} ${by}`;
-    }
-    const bottom = Math.max(a.bottom, b.bottom) - root.top;
-    return `M${ax} ${bottom} C${ax} ${bottom+66} ${bx} ${bottom+66} ${bx} ${bottom}`;
-  }
-  if (vertical) {
-    const sign = Math.sign(by - ay);
-    const y = ay + sign * a.height / 2, v = by - sign * b.height / 2;
-    const mid = (y + v) / 2;
-    return `M${ax} ${y} C${ax} ${mid} ${bx} ${mid} ${bx} ${v}`;
-  }
-  const sign = Math.sign(bx - ax);
-  const x = ax + sign * a.width / 2, u = bx - sign * b.width / 2;
-  const mid = (x + u) / 2;
-  return `M${x} ${ay} C${mid} ${ay} ${mid} ${by} ${u} ${by}`;
-}
-
-export function FlowMap({ map }: { map: WorkflowMap }) {
-  const layout = layouts[map.mode];
+export function FlowMap({ map, field }: { map: WorkflowMap; field: string }) {
+  const sample = workflowSamples[map.mode];
   const graph = useRef<HTMLDivElement>(null);
+  const log = useRef<HTMLOListElement>(null);
+  const prompt = useRef<HTMLSpanElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [paths, setPaths] = useState<string[]>([]);
   const [selected, setSelected] = useState<string>();
-  const [hover, setHover] = useState<string>();
+  const [cue, setCue] = useState(0);
+  const clock = useRef(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
   const active = map.nodes.find(node => node.id === selected);
+  const finished = cue === end;
+  const playing = visible && !selected && !paused && !finished;
+  const control = finished ? "Replay workflow" : paused ? "Play workflow" : "Pause workflow";
+
+  // Keep the strokes and the sample conversation on one clock. Only discrete
+  // events change React state, including when seeking directly to a result.
+  const paint = useCallback((time: number) => {
+    graph.current!.querySelectorAll<SVGPathElement>("[data-draw]").forEach(path => {
+      const start = Number(path.dataset.draw);
+      const finish = start + Number(path.dataset.duration);
+      if ((time < start && clock.current < start) || (time > finish && clock.current > finish)) return;
+      const progress = fraction(time, start, finish);
+      const offset = String(100 * (1 - progress));
+      if (path.style.strokeDashoffset !== offset) path.style.strokeDashoffset = offset;
+    });
+    const index = exchanges.findIndex(event => time >= event.typing && time < event.sent);
+    const typing = exchanges[index];
+    const question = sample.phases[index]?.question;
+    const text = typing ? question.slice(0, Math.ceil(question.length * fraction(time, typing.typing, typing.sent))) : "";
+    if (prompt.current!.textContent !== text) prompt.current!.textContent = text;
+    const next = checkpoints.findLast(value => value <= time)!;
+    if (time < clock.current || next > clock.current) setCue(next);
+    clock.current = time;
+  }, [sample]);
 
   useEffect(() => {
-    const root = graph.current!;
-    const observer = new ResizeObserver(() => {
-      const bounds = root.getBoundingClientRect();
-      const vertical = getComputedStyle(root).getPropertyValue("--stack").trim() === "1";
-      const box = (id: string) => root.querySelector<HTMLElement>('[data-stage="'+id+'"]')!.getBoundingClientRect();
-      setPaths(map.edges.map(({ from, to }) => {
-        const a = box(from), b = box(to);
-        const loop = (map.mode === "llm" && to === "second" && from === "review") || from === "retest" && to === "review";
-        const stacked = map.mode === "vapt" ? Math.abs(a.left - b.left) < 1 : vertical;
-        return connector(a, b, bounds, stacked, loop);
-      }));
-    });
-    observer.observe(root);
-    root.querySelectorAll("button").forEach(node => observer.observe(node));
-    return () => observer.disconnect();
-  }, [map]);
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    function preference() { if (motion.matches) paint(end); }
+    preference();
+    const visibleParts = new Set<Element>();
+    function update() { setVisible(visibleParts.size > 0 && !document.hidden); }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= .28) visibleParts.add(entry.target);
+        else visibleParts.delete(entry.target);
+      }
+      update();
+    }, { threshold: .28 });
+    observer.observe(graph.current!);
+    observer.observe(log.current!);
+    document.addEventListener("visibilitychange", update);
+    motion.addEventListener("change", preference);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      motion.removeEventListener("change", preference);
+    };
+  }, [paint]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const start = performance.now() - clock.current;
+    let frame: number;
+    function draw(now: number) {
+      const time = Math.min(end, Math.max(clock.current, now - start));
+      paint(time);
+      if (time < end) frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, paint]);
+
+  useEffect(() => {
+    if (exchanges.some(event => event.sent === cue || event.answered === cue)) {
+      const panel = log.current!;
+      panel.scrollTop = panel.scrollHeight;
+    }
+  }, [cue]);
+
+  function seek(time: number) {
+    setPaused(time !== 0);
+    paint(time);
+  }
 
   const syncPanel = useCallback(() => {
     const panel = dialog.current!;
     const node = map.nodes.find(n => location.hash === "#flow-" + n.id);
-    if (!node) {
-      panel.close();
-      return;
-    }
-    setSelected(node.id);
-    const button = graph.current!.querySelector<HTMLElement>('[data-stage="'+node.id+'"]')!;
-    const rect = button.getBoundingClientRect();
-    panel.style.setProperty("--dx", rect.left + rect.width / 2 - innerWidth / 2 + "px");
-    panel.style.setProperty("--dy", rect.top + rect.height / 2 - innerHeight / 2 + "px");
-    if (!panel.open) panel.showModal();
+    setSelected(node?.id);
+    if (!node) panel.close();
+    else if (!panel.open) panel.showModal();
   }, [map]);
 
   useEffect(() => {
@@ -87,61 +120,125 @@ export function FlowMap({ map }: { map: WorkflowMap }) {
   }, [syncPanel]);
 
   function open(id: string) {
-    // A fragment makes every stage linkable, including from the Mermaid source.
     const hash = "#flow-" + id;
-    history.pushState({ ...history.state, rsStage: hash }, "", hash);
+    if (selected) history.replaceState(history.state, "", hash);
+    else history.pushState({ ...history.state, rsStage: true }, "", hash);
     syncPanel();
   }
 
   function close() {
-    if (history.state?.rsStage === location.hash) history.back();
+    if (history.state?.rsStage) history.back();
     else {
       history.replaceState(history.state, "", location.pathname + location.search);
       syncPanel();
     }
   }
 
-  return <section className="rs-map" data-mode={map.mode} aria-label={map.name+" workflow"}>
-    <header>
-      <span><i />{map.name}</span>
-      <small>{layout.label}</small>
+  const resolved = cue >= 9900;
+  return <section className="rs-map" id="workflow" aria-labelledby="flow-title" data-playing={playing}>
+    <header className="fm-heading" id="guide">
+      <div><span>{field}</span><h1 id="flow-title">{map.name}</h1></div>
+      <a href={"/live-lab?mode="+map.mode}>Open sample in lab <ArrowUpRight size={16}/></a>
     </header>
-    <div className="rs-graph" ref={graph}>
-      <svg aria-hidden="true" width="100%" height="100%">
-        {paths.map((path, index) => {
-          const { from, to } = map.edges[index];
-          return <g key={from+to} data-active={hover === from || hover === to}>
-            <path d={path} className="rs-edge" />
-            <path d="M-4 -4 0 0 -4 4" fill="none" stroke="var(--mint)" strokeWidth="1.75">
-              <animateMotion path={path} rotate="auto" key={path} dur=".01s" keyPoints="0.55;0.55" keyTimes="0;1" calcMode="linear" fill="freeze"/>
-            </path>
-            <path d={path} pathLength="100" className="rs-current" />
-            <path d={path} className="rs-hit" onClick={() => open(to)}
-              onMouseEnter={() => setHover(to)} onMouseLeave={() => setHover(undefined)} />
-          </g>;
+    <div className="fm-demo">
+      <div className="fm-intro">
+        {sample.phases.map(({ title, summary }, i) => <button type="button" key={title}
+          aria-label={"Show "+title} onClick={() => {
+            seek(exchanges[i].answered);
+            if (matchMedia("(max-width:740px)").matches) log.current?.scrollIntoView({block:"center"});
+          }}>
+          <strong>{title}</strong><span>{summary}</span>
+        </button>)}
+        <button type="button" className="fm-link" onClick={() => open("scope")}>
+          <ListTree size={16}/>All {map.nodes.length} steps <ArrowRight size={14}/>
+        </button>
+      </div>
+      <div className="fm-tree" ref={graph} role="group" aria-label={map.name+" sample decision"}>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path data-draw="150" data-duration="480" d="M45 7 V14"/>
+          <path data-draw="630" data-duration="10700" d="M45 14 V89"/>
+          {sample.branches.map(({name}, i) => {
+            const x = i === 0 ? 22 : 68;
+            return <g key={name} data-muted={resolved && i===1}>
+              <path data-draw="630" data-duration="1430" d={`M45 14 C45 25 ${x} 22 ${x} 34 V40`}/>
+              <path data-draw="2120" data-duration="1120" d={`M${x} 40 V57`}/>
+              <path data-draw="5650" data-duration="840" d={`M${x} 57 V65`}/>
+            </g>;
+          })}
+          <path data-draw="9900" data-duration="1570" d="M22 65 C22 78 45 73 45 89"/>
+          <path data-draw="11470" data-duration="805" d="M45 89 V97"/>
+        </svg>
+        <i className="fm-junction" data-show={cue>=630}/>
+        <i className="fm-junction fm-end" data-show={cue>=end}/>
+        <button type="button" className="fm-tag fm-root" onClick={() => open("scope")}>
+          <Database/>{sample.subject}
+        </button>
+        {sample.branches.map(({stage, name, records, checks}, i) => {
+          const ready = cue >= (i === 0 ? 7350 : 8120);
+          return <div className="fm-branch" key={stage} data-muted={resolved && i===1} style={{left:i===0?"22%":"68%"}}>
+            <button type="button" className="fm-tag" data-show={cue>=2060} onClick={() => open(stage)}>
+              <Database/>{name}
+            </button>
+            <ul data-show={cue>=2590}>{records.map(label => <li key={label}>{label}</li>)}</ul>
+            <span className="fm-check" data-show={cue>=3430}><Check/>{checks[0]}</span>
+            <span className="fm-check fm-last" data-show={cue>=6570}>
+              {!ready ? <><LoaderCircle className="fm-running"/>Checking</> :
+                <>{i===0 ? <Check/> : <Minus/>}{checks[1]}</>}
+            </span>
+          </div>;
         })}
-      </svg>
-      {map.nodes.map(({id, title}, index) => {
-        const Icon = layout.icons[id as keyof typeof icons];
-        return <button type="button" key={id} data-stage={id} aria-haspopup="dialog"
-          onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover(undefined)}
-          onFocus={() => setHover(id)} onBlur={() => setHover(undefined)}
-          onClick={() => open(id)}>
-          <span><Icon size={18} strokeWidth={1.6}/><small>0{index+1}</small><ArrowUpRight size={15}/></span>
-          {title}
-        </button>;
-      })}
+        <button type="button" className="fm-tag fm-result" data-show={finished} onClick={() => open("report")}>
+          <FileCheck2/>{sample.outcome}
+        </button>
+      </div>
+      <div className="fm-log">
+        <header><FolderOpen size={15}/>{sample.subject}<span>Sample run</span></header>
+        <ol ref={log} aria-live="polite">
+          {sample.phases.map(({ question, answer, title, stage }, i) => {
+            const { sent, answered } = exchanges[i];
+            return cue >= sent && <li key={title}>
+              <p>{question}</p>
+              {cue < answered ? <small className="fm-thinking">Reviewing…</small> :
+                <div><button type="button" onClick={()=>open(stage)}>
+                  {title} <ChevronRight size={13}/>
+                </button>{answer}</div>}
+            </li>;
+          })}
+        </ol>
+        <div className="fm-controls">
+          <span ref={prompt} aria-hidden="true"/>
+          <div className="fm-toolbar">
+            <GitBranch size={15}/>
+            <div role="group" aria-label="Sample position">
+              {exchanges.map(({answered}, i) => <button type="button" key={answered} data-lit={cue>=answered}
+                aria-label={"Jump to answer "+(i+1)} onClick={() => seek(answered)}/>)}
+            </div>
+            <button type="button" title={control} aria-label={control} onClick={() => {
+              if (finished) seek(0);
+              else setPaused(!paused);
+            }}>{finished ? <RotateCcw/> : paused ? <Play/> : <Pause/>}</button>
+          </div>
+        </div>
+      </div>
     </div>
-    <p>Choose a stage or connection to explore the evidence and output.</p>
+    <div className="fm-base">
+      <a href="#sample-report">See the sample report <ArrowRight size={15}/></a>
+      <a href={"/workflows/"+map.file} download><Download size={14}/>Mermaid (.mmd)</a>
+    </div>
     <dialog ref={dialog} className="rs-stage-panel" aria-labelledby="stage-title"
       onCancel={event => { event.preventDefault(); close(); }}
       onClick={event => { if (event.target === dialog.current) close(); }}>
       <div>
         <header><span>{map.name}</span><button type="button" aria-label="Close stage" onClick={close}><X size={19}/></button></header>
         {active && <>
-          <h3 id="stage-title">{active.title}</h3>
+          <nav aria-label="Workflow steps">{map.nodes.map((node,i) => <button key={node.id} type="button"
+            aria-label={node.title} aria-current={node===active?"step":undefined} onClick={() => open(node.id)}>0{i+1}</button>)}</nav>
+          <h2 id="stage-title">{active.title}</h2>
           <p>{active.description}</p>
           <footer><small>Output</small>{active.output}</footer>
+          {map.edges.filter(e=>e.from===active.id).map(edge=><button className="fm-next" type="button" key={edge.to} onClick={()=>open(edge.to)}>
+            {edge.loop && "Return to "}{map.nodes.find(n=>n.id===edge.to)?.title}<ArrowRight size={15}/>
+          </button>)}
         </>}
       </div>
     </dialog>

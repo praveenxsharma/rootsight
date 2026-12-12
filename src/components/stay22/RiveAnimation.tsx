@@ -3,6 +3,13 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useRive, Layout, Fit, Alignment } from "@rive-app/react-canvas";
 
+import { RuntimeLoader } from "@rive-app/canvas";
+
+if (typeof window !== "undefined") {
+  RuntimeLoader.setWasmUrl(new URL("@rive-app/canvas/rive.wasm", import.meta.url).href);
+  RuntimeLoader.setWasmFallbackUrl(new URL("@rive-app/canvas/rive_fallback.wasm", import.meta.url).href);
+}
+
 interface RiveAnimationProps {
   src: string;
   stateMachines?: string;

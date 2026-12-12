@@ -37,6 +37,10 @@ export function InteractiveCyberLab({ initialMode = "malware" }: { initialMode?:
   const isSaved = saved.some(item => item.id === itemId);
 
   useEffect(() => {
+    window.dispatchEvent(new CustomEvent("rootsight:prefill-contact", { detail: {service: product.name} }));
+  }, [product.name]);
+
+  useEffect(() => {
     try {
       const data = JSON.parse(sessionStorage.getItem(storageKey) || "{}");
       if (Array.isArray(data.ids)) setSaved(data.ids.map((id: string) => records.find(entry => entry.id === id)).filter(Boolean));
@@ -165,7 +169,7 @@ export function InteractiveCyberLab({ initialMode = "malware" }: { initialMode?:
               <div><dt>{mode === "malware" ? "Destination" : "Record"}</dt><dd>{current.label}</dd></div>
               <div><dt>{source}</dt><dd>{current.source}</dd></div>
               <div><dt>{result}</dt><dd>{current.result}</dd></div>
-              <div><dt>{mode === "llm" ? "Citation" : mode === "gandiv" ? "Entry" : "Review"}</dt><dd>{current.note}</dd></div>
+              <div><dt>{mode === "llm" ? "Citation" : mode === "financial-intelligence" ? "Entry" : "Review"}</dt><dd>{current.note}</dd></div>
             </dl>
           </div>
         </div>

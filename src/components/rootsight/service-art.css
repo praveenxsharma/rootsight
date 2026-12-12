@@ -18,7 +18,7 @@
 .rs-page-intro .rs-plate:hover svg { transform:scale(1.09); }
 @media(prefers-reduced-motion:reduce) { .rs-plate * { animation:none !important; transition:none !important; } }
 
-.rs-plate[data-paused] *, .rs-graph[data-paused] .rs-current { animation-play-state:paused; }
+.rs-plate[data-paused] * { animation-play-state:paused; }
 @media(prefers-reduced-motion:no-preference) {
   .rs-ledger-ring { transform-origin:0 0; animation:rs-ledger 4.5s infinite ease-out; }
 }

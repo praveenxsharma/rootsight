@@ -2,47 +2,10 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Scan } from "lucide-react";
-import { TeamSculpture, type Sculpture } from "./TeamSculpture";
+import { TeamSculpture } from "./TeamSculpture";
 import "./team.css";
 
-interface Member {
-  id: string;
-  name: string;
-  initials: string;
-  role: string;
-  description: string;
-  linkedin: string;
-  shape: Sculpture;
-  color: string;
-}
-
-const team: Member[] = [
-  {
-    id: "sumit-vishnoi", name: "Sumit Vishnoi", initials: "SV", role: "Founder",
-    description: "Security strategy and investigative partnerships.",
-    linkedin: "https://www.linkedin.com/in/sumit-vishnoi-0b1a9132b/", shape: "orbit", color: "#ffd599",
-  },
-  {
-    id: "vishwash-tank", name: "Vishwash Tank", initials: "VT", role: "System Designer & Security Guard",
-    description: "OSINT systems and private AI workflows.",
-    linkedin: "https://www.linkedin.com/in/vishwash-tank-89308b28b", shape: "lattice", color: "#d8c1ff",
-  },
-  {
-    id: "praveen-sharma", name: "Praveen Sharma", initials: "PS", role: "Security Guard & DevOps",
-    description: "Cloud security and on-premises infrastructure.",
-    linkedin: "https://www.linkedin.com/in/praveen-sharma-762b86314/", shape: "plates", color: "#a9def8",
-  },
-  {
-    id: "udit-chhipa", name: "Udit Chhipa", initials: "UC", role: "Malware Researcher & Developer",
-    description: "Malware analysis and sandbox engineering.",
-    linkedin: "https://www.linkedin.com/in/udit-chhipa-50a09430b/", shape: "wave", color: "#b6f2c9",
-  },
-  {
-    id: "kshitiz-sharma", name: "Kshitiz Sharma", initials: "KS", role: "Developer · Automation",
-    description: "Builds software that automates repetitive tasks.",
-    linkedin: "https://www.linkedin.com/in/kshitiz-sharma-6335b1357", shape: "gears", color: "#ffb991",
-  },
-];
+import { team, type Member } from "@/data/founders";
 
 function MemberCard({ member }: { member: Member }) {
   const [signed, setSigned] = useState(false);

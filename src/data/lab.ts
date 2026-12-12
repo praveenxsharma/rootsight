@@ -25,7 +25,7 @@ export const labTypes = {
   osint: ["Record set", "Source links", "Source", "Connection"],
   llm: ["Document", "Document review", "Source text", "Extracted value"],
   vapt: ["Workspace", "Retest", "Before", "After"],
-  gandiv: ["Case file", "Money trail", "Source", "Movement"],
+  "financial-intelligence": ["Case file", "Money trail", "Source", "Movement"],
 } as const;
 
 export const labSamples: Record<LabMode, LabSample[]> = {
@@ -96,7 +96,7 @@ export const labSamples: Record<LabMode, LabSample[]> = {
       finding("History","Changes are now recorded.","The retest captured who changed the sample billing address and when.","No change record","Change recorded","Fix confirmed"),
     ]},
   ],
-  gandiv: [{
+  "financial-intelligence": [{
     name:"Account M-07",caption:"Two districts",findings:sampleTrail.map(([label, amount, time, detail], i) =>
       finding(label, ["The first payment arrives.", "A second district reports a loss.", "One account links both payments.", "A payment leaves M-07."][i],
         i === 3 ? "The three entries show a net change of ₹9,000. Other account activity and the opening balance are unknown." : detail,

@@ -11,10 +11,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   metadataBase: new URL("https://rootsight.in"),
-  title: "ROOTSIGHT | Malware Analysis, OSINT Intelligence, LLM Automation, VAPT & GANDIV",
+  title: "ROOTSIGHT | Malware Analysis, OSINT Intelligence, LLM Automation, VAPT & Financial Intelligence",
   description:
-    "Rootsight builds static & dynamic app malware analysis to track where data goes, automated OSINT investigation pipelines, custom LLM workflow automation, VAPT services and GANDIV for financial investigations. Startup India (DPIIT) Registered.",
+    "Rootsight builds static & dynamic app malware analysis to track where data goes, automated OSINT investigation pipelines, custom LLM workflow automation, VAPT services and Financial Intelligence, our concept for financial investigations. Startup India (DPIIT) Registered.",
   keywords: [
     "Rootsight",
     "Rootsight Cyber Technologies",
@@ -26,14 +27,14 @@ export const metadata: Metadata = {
     "LLM Workflow Automation",
     "Custom AI Automation",
     "VAPT Services",
-    "GANDIV financial investigations",
+    "Financial Intelligence",
     "Penetration Testing",
     "Startup India",
   ],
   openGraph: {
-    title: "ROOTSIGHT | Malware Analysis, OSINT Intelligence, LLM Automation, VAPT & GANDIV",
+    title: "ROOTSIGHT | Malware Analysis, OSINT Intelligence, LLM Automation, VAPT & Financial Intelligence",
     description:
-      "Uncover where app data goes with static & dynamic malware analysis, investigate any target with our OSINT pipeline, automate workflows with custom LLMs, secure systems with VAPT and trace stolen funds with GANDIV.",
+      "Uncover where app data goes with static & dynamic malware analysis, investigate any target with our OSINT pipeline, automate workflows with custom LLMs, secure systems with VAPT and explore Financial Intelligence, our idea for tracing stolen funds.",
     siteName: "ROOTSIGHT",
     locale: "en_US",
     type: "website",

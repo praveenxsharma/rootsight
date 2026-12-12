@@ -28,12 +28,12 @@ export const products = [
     caseTitle: "Pre-launch security review", finding: "Manual testing uncovered linked security flaws. The team received fixes and a retest.",
   },
   {
-    slug: "gandiv", name: "GANDIV", mode: "gandiv" as const,
-    field: "Financial investigations", title: "Trace stolen funds across complaints.",
-    intro: "GANDIV links fraud complaints and bank records to show where money moved, which accounts recur and what investigators should review first.",
+    slug: "financial-intelligence", name: "Financial Intelligence", mode: "financial-intelligence" as const,
+    field: "Concept in development", title: "What connects two complaints?",
+    intro: "Financial Intelligence is designed to link fraud complaints and bank records to show where money moved, which accounts recur and what investigators should review first.",
     records: ["Complaint register", "Transfer history", "Shared accounts", "Investigator report"],
     caseTitle: "Cross-district money trail",
-    finding: "GANDIV shows investigators when transfers from separate complaints reached the same account.",
+    finding: "Financial Intelligence is designed to show investigators when transfers from separate complaints reached the same account.",
   },
 ];
 export type Product = (typeof products)[number];
@@ -42,11 +42,39 @@ export const audiences = [
   {slug: "investigators", name: "Investigators", intro: "Correlate public records and review the evidence behind each connection.", products: [1, 0, 4]},
   {slug: "operations-teams", name: "Operations teams", intro: "Bring private AI into document-heavy workflows and security reporting.", products: [2, 3]},
 ];
+
+export const solutions = [
+  {
+    slug: "threat-mapping", mode: "osint", name: "Threat Mapping and Information Dossier",
+    summary: "Public posts from Telegram, Instagram, X and other sources.",
+    intro: "Compare public posts from Telegram, Instagram and X with domain records. A dated dossier pairs each connection with its source and flags uncertain links.",
+  },
+  {
+    slug: "unified-malware-analysis", mode: "malware", name: "Unified Malware Analysis Platform",
+    summary: "App permissions and observed traffic in one report.",
+    intro: "Which permissions did the app actually use? Compare code findings with sandbox traffic to see what left the device and where it went.",
+  },
+  {
+    slug: "financial-trail", mode: "financial-intelligence", name: "Financial Trail",
+    summary: "A concept for linking complaints through shared accounts.",
+    intro: "Financial Intelligence is a concept in development. It would match transfers across complaints and show where the same account appears twice.",
+  },
+  {
+    slug: "document-review", mode: "llm", name: "Private Document Review",
+    summary: "Draft summaries with citations for human review.",
+    intro: "Turn long documents into a short review queue. Check each draft against the cited passage before approval.",
+  },
+  {
+    slug: "security-assessment", mode: "vapt", name: "Security Assessment",
+    summary: "Verified issues, prioritised fixes and retest results.",
+    intro: "Agree on the scope of a release review. See which issues need attention, who owns each fix and what passed the retest.",
+  },
+] as const;
 export const questions = [
-  ["Where does my app send data?", "We inspect the code, then run the app in an isolated environment. The report shows which servers it contacted and what it sent during the test."],
-  ["Can our data stay on-site?", "Yes. We support on-premises and air-gapped deployments. You can also run a private deployment in your own cloud."],
-  ["Can we try GANDIV without sharing case files?", "Yes. The public lab uses fictional complaints and transfers. For official work, GANDIV can run offline on your own servers, with training data kept separate."],
-  ["What happens after a security test?", "You get verified findings, a risk rating for each issue, and recommended fixes. Once your team makes the changes, we retest them."],
+  ["Where does my app send data?", "We check the code and run the app in a sandbox. The report lists each server and the data sent."],
+  ["Can our data stay on-site?", "Yes. Choose on-site, air-gapped or private cloud deployment."],
+  ["Can we explore Financial Intelligence without sharing case files?", "Yes. The public lab uses fictional complaints and transfers. For official work, Financial Intelligence is designed to run offline on your own servers, with training data kept separate."],
+  ["What happens after a security test?", "We rank verified issues by risk, recommend fixes and retest your changes."],
 ];
 export type MenuLink = {
   title: string;
@@ -54,11 +82,13 @@ export type MenuLink = {
   href: string;
   caption: string;
   preview?: Product["mode"];
+  illustration?: Product["mode"];
 };
 
+export const teamLinks = audiences.map(a => ({title: a.name, detail: a.intro, href: "/solutions/" + a.slug}));
 export const groups: { name: string; links: MenuLink[] }[] = [
   {name: "Product", links: products.map(p => ({title: p.name, detail: p.intro, href: "/products/" + p.slug, caption: p.field, preview: p.mode}))},
-  {name: "Solutions", links: audiences.map(a => ({title: a.name, detail: a.intro, href: "/solutions/" + a.slug, caption: "Solutions"}))},
+  {name: "Solutions", links: solutions.map(s => ({title: s.name, detail: s.summary, href: "/solutions/" + s.slug, caption: "", illustration: s.mode}))},
   {name: "Resources", links: [
     {title: "Live lab", detail: "Explore five workflows with sample data.", href: "/live-lab", caption: "Interactive"},
     {title: "Case studies", detail: "Read findings from the field.", href: "/case-studies", caption: "Research"},

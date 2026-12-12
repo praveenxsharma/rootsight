@@ -65,7 +65,8 @@ export async function POST(request: Request) {
   const fields = body as Record<string, unknown>;
   const name = singleLine(fields.name, 100);
   const email = singleLine(fields.email, 254);
-  const service = fields.service == null || fields.service === "" ? "General Inquiry" : singleLine(fields.service, 100);
+  const key = fields.service == null || fields.service === "" ? "General Inquiry" : singleLine(fields.service, 100);
+  const service = products.find(product => product.slug === key)?.name ?? key;
   if (!name || !serviceNames.has(service) || !/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/u.test(email)) {
     return error(400, "Check your name, email address, and service.");
   }

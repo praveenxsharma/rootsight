@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { RiveAnimation } from "./RiveAnimation";
 import { Fit, Alignment } from "@rive-app/react-canvas";
 import { MalwareOsintLiveVisual, LlmVaptLiveVisual } from "./MinimalCardVisuals";
+import { KineticClock } from "./KineticClock";
 import { RackEngraving } from "./RackEngraving";
 import { RootsightHubDiagram } from "./RootsightHubDiagram";
 
@@ -120,7 +121,8 @@ export function Stay22ValueProps() {
           SECTION 1: Step through.
           ======================================================== */}
       <section id="step-through" className="py-14 md:py-20 text-center px-6 relative z-10">
-        <div className="max-w-4xl mx-auto flex flex-col items-center">
+        <div className="rs-threshold">
+          <div className="flex flex-col items-center md:items-start">
           <h2
             className="font-heading text-4xl sm:text-5xl md:text-6xl font-normal leading-[0.95] tracking-tight text-[#262222]"
             style={{ fontFamily: "'Exposure', Georgia, serif" }}
@@ -145,6 +147,8 @@ export function Stay22ValueProps() {
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </a>
           </nav>
+          </div>
+          <KineticClock />
         </div>
       </section>
 
@@ -419,9 +423,9 @@ export function Stay22ValueProps() {
         </div>
 
         {/* 3 Compact Feature Cards fitting cleanly on one screen */}
-        <div className="max-w-7xl mx-auto grid gap-6 md:grid-cols-3">
+        <div className="rs-depth-grid max-w-7xl mx-auto grid gap-6 md:grid-cols-3">
           {/* Column 1: Deep Visibility (human.riv) */}
-          <div className="group rounded-[26px] bg-[#faf4ec] border border-[#262222]/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
+          <div className="rs-depth-surface group rounded-[26px] bg-[#faf4ec] border border-[#262222]/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
             <div>
               <div className="w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-4 bg-[#f2e4d8]/40 border border-[#262222]/5 flex items-center justify-center p-2 relative">
                 <RiveAnimation
@@ -448,7 +452,7 @@ export function Stay22ValueProps() {
           </div>
 
           {/* Column 2: Security First (lucrative.riv) */}
-          <div className="group rounded-[26px] bg-[#faf4ec] border border-[#262222]/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
+          <div className="rs-depth-surface group rounded-[26px] bg-[#faf4ec] border border-[#262222]/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
             <div>
               <div className="w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-4 bg-[#f2e4d8]/40 border border-[#262222]/5 flex items-center justify-center p-2 relative">
                 <RiveAnimation
@@ -475,7 +479,7 @@ export function Stay22ValueProps() {
           </div>
 
           {/* Column 3: Effortless AI (effortless.riv) */}
-          <div className="group rounded-[26px] bg-[#faf4ec] border border-[#262222]/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
+          <div className="rs-depth-surface group rounded-[26px] bg-[#faf4ec] border border-[#262222]/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
             <div>
               <div className="w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-4 bg-[#f2e4d8]/40 border border-[#262222]/5 flex items-center justify-center p-2 relative">
                 <RiveAnimation

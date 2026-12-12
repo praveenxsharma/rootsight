@@ -35,7 +35,7 @@ export const SITE_CONFIG = {
   startupIndiaId: "Startup India Registered",
   phone: "+918529223736",
   phoneDisplay: "+91 85292 23736",
-  streetAddress: "Vishnoi Bhavan, Subhash Nagar",
+  streetAddress: "Jagatpura",
   location: "Jaipur, Rajasthan, India",
   socials: {
     linkedin: "https://linkedin.com/company/rootsight",
@@ -116,8 +116,8 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Vishwas",
-    role: "Co-Founder",
-    title: "Co-Founder & Head of Operations",
+    role: "System Design and Implementation",
+    title: "System Design and Implementation",
     focus: "Business Development, Client Strategy & Operational Growth",
     bio: "Directs company growth, institutional alignments, and operational scaling. Works closely with public and private sector clients to translate complex organizational security challenges into deployed technical solutions.",
     skills: ["Business Operations", "Client Engagements", "Strategic Planning", "Project Management"],
@@ -126,8 +126,8 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Praveen",
-    role: "Security Guard & DevOps",
-    title: "Security and DevOps",
+    role: "Security Assessment and Red Team Operations",
+    title: "Security Assessment and Red Team Operations",
     focus: "Offensive Security, Adversary Emulation & Technical Infrastructure",
     bio: "Works on cloud and infrastructure security at Rootsight. An active penetration tester and vulnerability researcher skilled in finding deep structural flaws across complex enterprise networks and cloud platforms.",
     skills: ["Red Teaming", "Penetration Testing", "Cloud Architecture", "Exploit Assessment"],

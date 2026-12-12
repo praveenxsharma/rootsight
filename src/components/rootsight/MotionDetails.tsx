@@ -8,7 +8,6 @@ export function MotionDetails() {
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const progress = document.querySelector<HTMLElement>(".rs-track");
-    const photo = document.querySelector<HTMLElement>(".rs-editorial-media");
     const animations = new Set<Animation>();
     let frame = 0;
 
@@ -17,13 +16,7 @@ export function MotionDetails() {
       frame = 0;
       const height = window.innerHeight;
       const range = document.documentElement.scrollHeight - height;
-      const rect = photo?.getBoundingClientRect();
       progress?.style.setProperty("--rs-progress", String(clamp(scrollY / Math.max(1, range))));
-      if (reduced.matches) return;
-      if (rect && rect.top < height && rect.bottom > 0) {
-        const phase = clamp((height - rect.top) / (height + rect.height));
-        photo!.style.setProperty("--rs-drift", (phase * 12 - 6).toFixed(2) + "%");
-      }
     }
 
     function schedule() {
@@ -66,8 +59,8 @@ export function MotionDetails() {
     const artwork = new IntersectionObserver(entries => {
       for (const entry of entries) entry.target.toggleAttribute("data-paused", !entry.isIntersecting);
     });
-    document.querySelectorAll(".rs-plate, .rs-graph").forEach(el => artwork.observe(el));
-    document.querySelectorAll("[data-reveal],.rs-card,.rs-team-list article,.rs-editorial-copy,.rs-foot-head")
+    document.querySelectorAll(".rs-plate, .pi-trail, .pi-track").forEach(el => artwork.observe(el));
+    document.querySelectorAll("[data-reveal],.rs-card,.rs-team-list article,.rs-foot-head")
       .forEach(el => reveal.observe(el));
     const size = new ResizeObserver(schedule);
     size.observe(document.body);

@@ -1,0 +1,60 @@
+---
+title: Financial Intelligence
+config:
+  theme: base
+  themeVariables:
+    background: '#ffffff'
+    primaryColor: '#f5f5f5'
+    primaryTextColor: '#181818'
+    primaryBorderColor: '#999999'
+    lineColor: '#666666'
+    fontFamily: 'Inter, Helvetica Neue, Arial, sans-serif'
+    fontSize: '15px'
+---
+flowchart LR
+  scope["Read complaints"]
+  %% The proposed workflow would keep each authorised complaint linked to its original register entry.
+  %% Output: Case references
+  bank["Read statements"]
+  %% Officers could check amounts and flag unreadable rows against the original statement.
+  %% Output: Bank entries
+  first["Match transfers"]
+  %% The workflow would pair complaint references with transfer amounts and dates, flagging duplicates.
+  %% Output: Matched entries
+  second["Link accounts"]
+  %% The map would highlight accounts that appear in more than one complaint. A match alone cannot establish ownership.
+  %% Output: Shared recipients
+  timeline["Trace funds"]
+  %% A timeline would show incoming and outgoing payments in order. An earlier balance could also fund a later payment.
+  %% Output: Transfer timeline
+  review["Review priorities"]
+  %% Officers could check which linked complaints, times and balances contributed to each proposed score.
+  %% Output: Risk factors
+  verify["Record decision"]
+  %% An officer would decide what to ask the bank and record the reasons for that decision.
+  %% Output: Officer notes
+  report["Prepare report"]
+  %% The proposed report would pair the timeline with source records and outstanding bank requests.
+  %% Output: Case PDF
+
+  scope --> first
+  bank --> first
+  first --> second
+  first --> timeline
+  second --> review
+  timeline --> review
+  review --> verify
+  verify --> report
+
+  classDef final fill:#181818,stroke:#181818,color:#ffffff
+  classDef check fill:#dfdfdf,stroke:#505050,color:#181818
+  class report final
+  class review check
+  click scope href "https://rootsight.in/products/financial-intelligence#flow-scope" "Case references"
+  click bank href "https://rootsight.in/products/financial-intelligence#flow-bank" "Bank entries"
+  click first href "https://rootsight.in/products/financial-intelligence#flow-first" "Matched entries"
+  click second href "https://rootsight.in/products/financial-intelligence#flow-second" "Shared recipients"
+  click timeline href "https://rootsight.in/products/financial-intelligence#flow-timeline" "Transfer timeline"
+  click review href "https://rootsight.in/products/financial-intelligence#flow-review" "Risk factors"
+  click verify href "https://rootsight.in/products/financial-intelligence#flow-verify" "Officer notes"
+  click report href "https://rootsight.in/products/financial-intelligence#flow-report" "Case PDF"

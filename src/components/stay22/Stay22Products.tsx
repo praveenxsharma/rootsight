@@ -68,7 +68,7 @@ export function Stay22Products() {
             ASYMMETRIC EDITORIAL BENTO GRID (Fits cleanly on one desktop screen)
             Inspired by MILL3/Stay22, Stripe, Linear & Wiz
             ================================================================ */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="rs-depth-grid grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* ==============================================================
               CARD 1 (7 cols): MALWARE ANALYZER — Matte Obsidian Lead Card
               ============================================================== */}
@@ -77,7 +77,7 @@ export function Stay22Products() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.35 }}
-            className="lg:col-span-7 rounded-[26px] bg-[#201c1c] text-[#f2e4d8] p-6 sm:p-7 flex flex-col justify-between gap-5 relative overflow-hidden group border border-white/10 shadow-xl"
+            className="rs-depth-surface lg:col-span-7 rounded-[26px] bg-[#201c1c] text-[#f2e4d8] p-6 sm:p-7 flex flex-col justify-between gap-5 relative overflow-hidden group border border-white/10 shadow-xl"
           >
             {/* Subtle top-right amber ambient light */}
             <div
@@ -223,7 +223,7 @@ export function Stay22Products() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.35, delay: 0.06 }}
-            className="lg:col-span-5 rounded-[26px] bg-[#ffb200] text-[#201c1c] p-6 sm:p-7 flex flex-col justify-between gap-4 relative overflow-hidden shadow-xl"
+            className="rs-depth-surface lg:col-span-5 rounded-[26px] bg-[#ffb200] text-[#201c1c] p-6 sm:p-7 flex flex-col justify-between gap-4 relative overflow-hidden shadow-xl"
           >
             <div className="space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#201c1c]/65">
@@ -303,7 +303,7 @@ export function Stay22Products() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.35, delay: 0.12 }}
-            className="lg:col-span-5 rounded-[26px] bg-[#faf4ec] text-[#201c1c] p-6 sm:p-7 flex flex-col justify-between gap-4 border border-[#262222]/12 shadow-lg"
+            className="rs-depth-surface lg:col-span-5 rounded-[26px] bg-[#faf4ec] text-[#201c1c] p-6 sm:p-7 flex flex-col justify-between gap-4 border border-[#262222]/12 shadow-lg"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
@@ -397,7 +397,7 @@ export function Stay22Products() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.35, delay: 0.18 }}
-            className="lg:col-span-7 rounded-[26px] bg-[#2a2626] text-[#f2e4d8] p-6 sm:p-7 flex flex-col justify-between gap-4 border border-white/10 shadow-xl"
+            className="rs-depth-surface lg:col-span-7 rounded-[26px] bg-[#2a2626] text-[#f2e4d8] p-6 sm:p-7 flex flex-col justify-between gap-4 border border-white/10 shadow-xl"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1 max-w-lg">

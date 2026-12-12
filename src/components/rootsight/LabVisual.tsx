@@ -50,7 +50,7 @@ function DataMap({ sample, active, select }: Props) {
 }
 
 function Network({ mode, sample, active, select }: Props) {
-  const funds = mode === "gandiv";
+  const funds = mode === "financial-intelligence";
   const nodes = funds ? [[18,24],[18,76],[50,50],[82,50]] : [[20,22],[80,22],[20,78],[80,78]];
   return <div className="lab-network">
     <svg className="lab-connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -70,7 +70,7 @@ function Network({ mode, sample, active, select }: Props) {
 export function LabVisual(props: Props) {
   const {mode, sample, active, select} = props;
   if (mode === "malware") return <DataMap {...props}/>;
-  if (mode === "gandiv" || mode === "osint") return <Network {...props}/>;
+  if (mode === "financial-intelligence" || mode === "osint") return <Network {...props}/>;
   if (mode === "llm") return <div className="lab-sheet">
     <div><FileText size={17}/>{sample.name}</div>
     {sample.findings.map((item,i) => <button key={item.label} aria-pressed={active === i} onClick={() => select(i)}>

@@ -4,7 +4,7 @@ import "./service-art.css";
 
 const palette = {
   malware: ["#9af7cb", "#246857"],
-  gandiv: ["#ffdb9d", "#855631"],
+  "financial-intelligence": ["#ffdb9d", "#855631"],
   osint: ["#a4defb", "#295471"],
   llm: ["#d0c5ff", "#554879"],
   vapt: ["#acf1de", "#235962"],
@@ -35,7 +35,7 @@ export function ServiceArt({ mode }: { mode: Product["mode"] }) {
       <path d="M16 26V16H26 M294 16H304V26 M16 294V304H26 M294 304H304V294" opacity=".52"/>
       <path d="M8 160H312 M160 8V312" strokeDasharray="2 6" opacity=".18"/>
       {mode === "malware" && <Fingerprint id={id} />}
-      {mode === "gandiv" && <g transform="rotate(-24 160 160)">
+      {mode === "financial-intelligence" && <g transform="rotate(-24 160 160)">
         {series(37).map(i => {
           const y = (i-18)*6;
           return <path key={i} stroke={ink} strokeWidth={i%6 === 0 ? 1.6 : .85}

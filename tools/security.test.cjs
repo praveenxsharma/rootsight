@@ -12,7 +12,7 @@ const { products } = load("../src/data/marketing.ts");
 test("production responses use fresh matching script nonces", () => {
   process.env.NODE_ENV = "production";
   const policies = new Set();
-  for (const path of ["/", "/products/gandiv", "/contact", "/live-lab", "/"]) {
+  for (const path of ["/", "/products/financial-intelligence", "/contact", "/live-lab", "/"]) {
     const {headers} = middleware(new NextRequest("https://example.test" + path));
     const policy = headers.get("content-security-policy");
     assert.equal(headers.get("x-middleware-request-content-security-policy"), policy);
@@ -33,7 +33,7 @@ test("global browser protections apply across pages", async () => {
   assert.equal(config.poweredByHeader, false);
 });
 
-const sample = { name: "Test", email: "qa@example.test", service: "GANDIV", message: "Demo request" };
+const sample = { name: "Test", email: "qa@example.test", service: "Financial Intelligence", message: "Demo request" };
 async function check(status, data = sample, headers = {}) {
   const request = new Request("https://example.test/api/contact", {
     method: "POST", headers: {"content-type": "application/json", origin: "https://example.test", ...headers},
@@ -68,7 +68,8 @@ test("all service choices work with mocked delivery, errors stay private and ret
   process.env.FORMSPREE_ENDPOINT = "https://formspree.io/f/test";
   const send = t.mock.method(globalThis, "fetch", async () => new Response());
   for (const {name,slug} of products) {
-    const response = await check(200, {...sample, email: slug+"@example.test", service: name});
+    const response = await check(200, {...sample, email: slug+"@example.test", service: slug});
+    assert.equal(JSON.parse(send.mock.calls.at(-1).arguments[1].body).service, name);
     assert.deepEqual(await response.json(), {ok:true});
   }
   assert.equal(send.mock.calls[0].arguments[0], process.env.FORMSPREE_ENDPOINT);

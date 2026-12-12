@@ -3,52 +3,59 @@ title: OSINT Pipeline
 config:
   theme: base
   themeVariables:
-    darkMode: true
-    background: '#0c1110'
-    primaryColor: '#17211e'
-    primaryTextColor: '#f3f6f5'
-    primaryBorderColor: '#487064'
-    lineColor: '#83c9ae'
+    background: '#ffffff'
+    primaryColor: '#f5f5f5'
+    primaryTextColor: '#181818'
+    primaryBorderColor: '#999999'
+    lineColor: '#666666'
     fontFamily: 'Inter, Helvetica Neue, Arial, sans-serif'
     fontSize: '15px'
 ---
-flowchart TD
-  scope["Investigation brief"]
-  %% Start with an agreed question, the permitted public sources and the date range. Keep the scope with the case so reviewers can see why each record belongs.
-  %% Output: Scope and source list
-  first["Public records"]
-  %% Organise relevant public records by date. Keep a citation with each observation so a reviewer can return to its original context.
-  %% Output: Cited record set
-  second["Domain history"]
-  %% Arrange already collected domain records in time order. Note gaps and changes so that an old association is distinguishable from a current one.
-  %% Output: Domain timeline
-  review["Review relationships"]
-  %% Compare names, dates and references across the cited records. Keep possible connections separate from those supported by independent evidence.
-  %% Output: Reviewed evidence graph
-  timeline["Event timeline"]
-  %% Place the reviewed connections in date order. Mark gaps and conflicting dates so the reader can distinguish confirmed events from estimates.
-  %% Output: Annotated chronology
-  report["Evidence brief"]
-  %% Present the timeline and its supporting citations together. Include unresolved questions and any limits on what the records can establish.
-  %% Output: Cited investigation report
+flowchart LR
+  scope["Define scope"]
+  %% Agree on the question, time period and permitted public sources.
+  %% Output: Research brief
+  first["Cite public posts"]
+  %% Keep public posts from Telegram, Instagram and X with their dates and original context.
+  %% Output: Source links
+  second["Order records"]
+  %% Arrange public domain records by date so historical links stay distinct from current ones.
+  %% Output: Domain history
+  review["Compare sources"]
+  %% Compare dates and references. A shared name alone cannot establish a relationship.
+  %% Output: Threat map
+  verify["Check each link"]
+  %% Mark which links have independent support and which still need evidence.
+  %% Output: Confidence notes
+  timeline["Order events"]
+  %% Place dated events in sequence. Mark estimated times and gaps.
+  %% Output: Timeline
+  gaps["Flag uncertainty"]
+  %% List contradictions and missing records that limit what the evidence can show.
+  %% Output: Open questions
+  report["Compile dossier"]
+  %% Pair the threat map with its timeline, sources and unanswered questions.
+  %% Output: Cited findings
 
-  scope --> review
+  scope --> first
+  scope --> second
   first --> review
   second --> review
-  review --> timeline
-  review --> report
+  review --> verify
+  verify --> timeline
+  verify --> gaps
+  timeline --> report
+  gaps --> report
 
-  classDef endpoint fill:#b6ebd5,stroke:#b6ebd5,color:#0c2119
-  classDef branch fill:#15201d,stroke:#46695f,color:#effaf7
-  classDef gate fill:#22372f,stroke:#83c9ae,color:#d6ffef
-  class scope,report endpoint
-  class first,second branch
-  class review gate
-  class timeline branch
-  linkStyle default stroke:#79bfa4,stroke-width:1.5px
-  click scope href "https://rootsight.in/products/osint-pipeline#flow-scope" "Scope and source list"
-  click first href "https://rootsight.in/products/osint-pipeline#flow-first" "Cited record set"
-  click second href "https://rootsight.in/products/osint-pipeline#flow-second" "Domain timeline"
-  click review href "https://rootsight.in/products/osint-pipeline#flow-review" "Reviewed evidence graph"
-  click report href "https://rootsight.in/products/osint-pipeline#flow-report" "Cited investigation report"
-  click timeline href "https://rootsight.in/products/osint-pipeline#flow-timeline" "Annotated chronology"
+  classDef final fill:#181818,stroke:#181818,color:#ffffff
+  classDef check fill:#dfdfdf,stroke:#505050,color:#181818
+  class report final
+  class review check
+  click scope href "https://rootsight.in/products/osint-pipeline#flow-scope" "Research brief"
+  click first href "https://rootsight.in/products/osint-pipeline#flow-first" "Source links"
+  click second href "https://rootsight.in/products/osint-pipeline#flow-second" "Domain history"
+  click review href "https://rootsight.in/products/osint-pipeline#flow-review" "Threat map"
+  click verify href "https://rootsight.in/products/osint-pipeline#flow-verify" "Confidence notes"
+  click timeline href "https://rootsight.in/products/osint-pipeline#flow-timeline" "Timeline"
+  click gaps href "https://rootsight.in/products/osint-pipeline#flow-gaps" "Open questions"
+  click report href "https://rootsight.in/products/osint-pipeline#flow-report" "Cited findings"

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 800" fill="none" stroke="#343a35">
+  <defs>
+    <path id="ridge" d="M-130 271 Q-60 324 8 268 T131 255 C212 306 274 107 405 116 S566 273 719 161 S813 178 1080 14"/>
+    <g id="layer">
+      <use xlink:href="#ridge"/><use xlink:href="#ridge" y="5"/>
+      <use xlink:href="#ridge" y="10"/><use xlink:href="#ridge" y="15"/>
+      <use xlink:href="#ridge" y="20"/><use xlink:href="#ridge" y="25"/>
+      <use xlink:href="#ridge" y="30"/><use xlink:href="#ridge" y="35"/>
+    </g>
+    <g id="slope">
+      <use xlink:href="#layer"/><use xlink:href="#layer" y="40"/>
+      <use xlink:href="#layer" y="80"/><use xlink:href="#layer" y="120"/>
+      <use xlink:href="#layer" y="160"/><use xlink:href="#layer" y="200"/>
+      <use xlink:href="#layer" y="240"/><use xlink:href="#layer" y="280"/>
+    </g>
+  </defs>
+  <g opacity=".34" stroke-width=".75">
+    <use xlink:href="#slope" transform="translate(940 475) rotate(180) scale(1 1.1)"/>
+    <use xlink:href="#slope" transform="translate(0 260) skewY(5) scale(1 1.24)"/>
+    <use xlink:href="#slope" transform="translate(960 590) scale(-1 .84) skewY(-8)"/>
+  </g>
+</svg>

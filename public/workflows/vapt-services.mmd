@@ -3,53 +3,65 @@ title: VAPT Services
 config:
   theme: base
   themeVariables:
-    darkMode: true
-    background: '#0c1110'
-    primaryColor: '#17211e'
-    primaryTextColor: '#f3f6f5'
-    primaryBorderColor: '#487064'
-    lineColor: '#83c9ae'
+    background: '#ffffff'
+    primaryColor: '#f5f5f5'
+    primaryTextColor: '#181818'
+    primaryBorderColor: '#999999'
+    lineColor: '#666666'
     fontFamily: 'Inter, Helvetica Neue, Arial, sans-serif'
     fontSize: '15px'
 ---
 flowchart LR
   scope["Agree on scope"]
-  %% Confirm the authorised systems, exclusions, review window and points of contact with the owner before assessment begins.
-  %% Output: Approved assessment scope
-  first["Control assessment"]
-  %% Review the agreed controls against the release requirements. Document any coverage gaps and the evidence for each observation.
-  %% Output: Control review notes
-  second["Manual review"]
-  %% An analyst examines the business context of the observations. The team checks whether each issue affects the release and records any uncertainty.
-  %% Output: Analyst assessment
+  %% Confirm authorised systems, exclusions, dates and contacts with the owner.
+  %% Output: Review brief
+  first["Check controls"]
+  %% Compare the agreed security controls with the release requirements.
+  %% Output: Coverage notes
+  second["Review manually"]
+  %% An analyst reviews how the application is used and records any concerns.
+  %% Output: Analyst notes
+  verify["Verify issues"]
+  %% Compare the control checks with the analyst’s observations. Flag uncertain findings separately.
+  %% Output: Confirmed risks
   review["Prioritise fixes"]
-  %% Combine related observations and rank confirmed issues by impact. Assign an owner and a clear acceptance criterion for each fix.
-  %% Output: Remediation plan
-  retest["Retest fixes"]
-  %% Review the updated release against the acceptance criteria. If a finding remains open, return it to the owner with updated evidence.
-  %% Output: Verification record
-  report["Close the review"]
-  %% Record verified fixes and list any remaining risks, the person responsible and the agreed next review date.
-  %% Output: Retest and closure report
+  %% Assign an owner and an acceptance criterion to each confirmed issue, starting with the highest impact.
+  %% Output: Action plan
+  retest["Retest changes"]
+  %% Check the updated release against each acceptance criterion. Return unresolved issues to the owner.
+  %% Output: Test results
+  closed["Confirm fixes"]
+  %% Record which changes passed the retest and the release in which they were verified.
+  %% Output: Resolved items
+  gaps["Record risks"]
+  %% Document remaining risk, its owner and the next review date.
+  %% Output: Open items
+  report["Close review"]
+  %% Give the team a record of verified fixes and outstanding work.
+  %% Output: Retest report
 
   scope --> first
-  first --> second
-  second --> review
+  scope --> second
+  first --> verify
+  second --> verify
+  verify --> review
   review --> retest
   retest --> review
-  retest --> report
+  retest --> closed
+  retest --> gaps
+  closed --> report
+  gaps --> report
 
-  classDef endpoint fill:#b6ebd5,stroke:#b6ebd5,color:#0c2119
-  classDef branch fill:#15201d,stroke:#46695f,color:#effaf7
-  classDef gate fill:#22372f,stroke:#83c9ae,color:#d6ffef
-  class scope,report endpoint
-  class first,second branch
-  class review gate
-  class retest gate
-  linkStyle default stroke:#79bfa4,stroke-width:1.5px
-  click scope href "https://rootsight.in/products/vapt-services#flow-scope" "Approved assessment scope"
-  click first href "https://rootsight.in/products/vapt-services#flow-first" "Control review notes"
-  click second href "https://rootsight.in/products/vapt-services#flow-second" "Analyst assessment"
-  click review href "https://rootsight.in/products/vapt-services#flow-review" "Remediation plan"
-  click report href "https://rootsight.in/products/vapt-services#flow-report" "Retest and closure report"
-  click retest href "https://rootsight.in/products/vapt-services#flow-retest" "Verification record"
+  classDef final fill:#181818,stroke:#181818,color:#ffffff
+  classDef check fill:#dfdfdf,stroke:#505050,color:#181818
+  class report final
+  class review check
+  click scope href "https://rootsight.in/products/vapt-services#flow-scope" "Review brief"
+  click first href "https://rootsight.in/products/vapt-services#flow-first" "Coverage notes"
+  click second href "https://rootsight.in/products/vapt-services#flow-second" "Analyst notes"
+  click verify href "https://rootsight.in/products/vapt-services#flow-verify" "Confirmed risks"
+  click review href "https://rootsight.in/products/vapt-services#flow-review" "Action plan"
+  click retest href "https://rootsight.in/products/vapt-services#flow-retest" "Test results"
+  click closed href "https://rootsight.in/products/vapt-services#flow-closed" "Resolved items"
+  click gaps href "https://rootsight.in/products/vapt-services#flow-gaps" "Open items"
+  click report href "https://rootsight.in/products/vapt-services#flow-report" "Retest report"

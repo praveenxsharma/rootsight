@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Loader2, Mail, MapPin, Phone } from "lucide-r
 import { SITE_CONFIG } from "@/data/content";
 
 import { products } from "@/data/marketing";
+import { ContactPostcard, type ContactPurpose } from "@/components/rootsight/ContactPostcard";
 
 const SERVICE_OPTIONS = [...products.map(product => product.name), "General Inquiry"];
 const briefs = {
@@ -12,14 +13,15 @@ const briefs = {
   osint: ["Public sources", ["Domains", "Public accounts", "Company records", "Several sources"], "What connection are you trying to verify?", "Describe the types of records you need to compare."],
   llm: ["Deployment preference", ["Private cloud", "On premises", "Air-gapped"], "Which task would you like to automate?", "Describe the documents you receive and the output you need."],
   vapt: ["Review scope", ["Web application", "Mobile application", "API", "Infrastructure"], "What should the review cover?", "Describe the release timeline and whether you need a retest."],
-  gandiv: ["Area of interest", ["Sample walkthrough", "Team training", "Offline deployment"], "How would your team use GANDIV?", "Describe your workflow without including personal or case details."],
+  "financial-intelligence": ["Area of interest", ["Sample walkthrough", "Team training", "Offline deployment"], "How would your team use Financial Intelligence?", "Describe your workflow without including personal or case details."],
   general: ["Topic", ["Product demo", "Partnership", "Other"], "Tell us what you need", "A brief description of your project"],
 } as const;
 
-export function RootsightContactSection({initialService = "Malware Analyzer", initialMessage = ""}: {initialService?: string; initialMessage?: string} = {}) {
+export function RootsightContactSection({initialService = "Malware Analyzer", initialMessage = "", purpose}: {initialService?: string; initialMessage?: string; purpose?: ContactPurpose} = {}) {
   const [selectedService, setSelectedService] = useState<string>(initialService);
   const [detail, setDetail] = useState("");
-  const mode = products.find(product => product.name === selectedService)?.mode ?? "general";
+  const selectedProduct = products.find(product => product.name === selectedService);
+  const mode = selectedProduct?.mode ?? "general";
   const [detailLabel, choices, question, hint] = briefs[mode];
   const prefix = detail ? detailLabel + ": " + detail + "\n\n" : "";
   const [name, setName] = useState("");
@@ -89,7 +91,7 @@ export function RootsightContactSection({initialService = "Malware Analyzer", in
         body: JSON.stringify({
           name,
           email,
-          service: selectedService,
+          service: selectedProduct?.slug ?? selectedService,
           message: prefix + message,
         }),
       });
@@ -111,8 +113,8 @@ export function RootsightContactSection({initialService = "Malware Analyzer", in
   };
 
   return (
-    <section className="rs-section rs-contact" id="contact">
-      <div className="rs-section-head">
+    <section className={purpose ? "rs-contact contact-page edition" : "rs-section rs-contact"} id="contact">
+      {purpose ? <ContactPostcard purpose={purpose}/> : <div className="rs-section-head">
         <h2>Let’s talk security or AI.</h2>
         <p>Tell us what you need. A founder will reply by email.</p>
         <address className="rs-contact-details">
@@ -120,7 +122,7 @@ export function RootsightContactSection({initialService = "Malware Analyzer", in
           <a href={`tel:${SITE_CONFIG.phone}`}><Phone size={17} aria-hidden="true" />{SITE_CONFIG.phoneDisplay}</a>
           <div><MapPin size={17} aria-hidden="true" /><span>{SITE_CONFIG.streetAddress}<br />{SITE_CONFIG.location}</span></div>
         </address>
-      </div>
+      </div>}
       <div className="rs-contact-panel" data-reveal>
         {status === "success" ? (
           <div className="rs-contact-success" role="status">
@@ -131,6 +133,7 @@ export function RootsightContactSection({initialService = "Malware Analyzer", in
           </div>
         ) : (
           <form onSubmit={handleSubmit} aria-label="Contact Rootsight">
+            {purpose && <h2>{purpose === "demo" ? "Request a walkthrough" : purpose === "disclosure" ? "Responsible disclosure" : "Send a message"}</h2>}
             <fieldset>
               <legend>What can we help you with?</legend>
               <div className="rs-contact-options">
@@ -163,10 +166,10 @@ export function RootsightContactSection({initialService = "Malware Analyzer", in
               </label>
             </div>
             <label>
-              {question}
+              {purpose === "disclosure" ? "What did you observe?" : question}
               <textarea id="rs-message" maxLength={4000 - prefix.length} required rows={4}
                 value={message} onChange={event => setMessage(event.target.value)}
-                placeholder={hint} />
+                placeholder={purpose === "disclosure" ? "Leave out credentials and personal data." : hint} />
             </label>
             {message.length + prefix.length > 4000 && <p role="alert" className="rs-contact-error">Please shorten your message by {message.length + prefix.length - 4000} characters.</p>}
             {status === "error" && <p role="alert" className="rs-contact-error">{errorText}</p>}

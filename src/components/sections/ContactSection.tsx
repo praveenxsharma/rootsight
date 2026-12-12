@@ -92,7 +92,7 @@ export function ContactSection() {
                     Headquarters
                   </span>
                   <span className="text-sm font-bold text-[#f3f3ed]">
-                    {SITE_CONFIG.location}
+                    {SITE_CONFIG.streetAddress}, {SITE_CONFIG.location}
                   </span>
                 </div>
               </div>

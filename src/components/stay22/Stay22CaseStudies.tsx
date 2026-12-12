@@ -68,11 +68,15 @@ const STATS = [
 export function Stay22CaseStudies() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
+  const [direction, setDirection] = useState(1);
+
   const prevSlide = () => {
+    setDirection(-1);
     setCurrentSlide((curr) => (curr === 0 ? CASE_STUDIES.length - 1 : curr - 1));
   };
 
   const nextSlide = () => {
+    setDirection(1);
     setCurrentSlide((curr) => (curr === CASE_STUDIES.length - 1 ? 0 : curr + 1));
   };
 
@@ -114,13 +118,15 @@ export function Stay22CaseStudies() {
         </div>
 
         {/* Compact Case Studies Carousel Container */}
-        <div className="rs-case-viewport relative overflow-hidden rounded-[26px] shadow-xl min-h-[300px] sm:min-h-[320px] mb-10">
+        <div data-direction={direction} className="rs-case-viewport relative overflow-hidden rounded-[26px] shadow-xl min-h-[300px] sm:min-h-[320px] mb-10">
           {CASE_STUDIES.map((item, index) => {
             const isActive = index === currentSlide;
             return (
               <div
                 key={item.id}
-                className={`absolute inset-0 transition-opacity duration-700 p-6 sm:p-10 lg:p-12 flex flex-col justify-between ${
+                inert={!isActive}
+                data-active={isActive}
+                className={`rs-case-leaf absolute inset-0 transition-opacity duration-700 p-6 sm:p-10 lg:p-12 flex flex-col justify-between ${
                   isActive ? "opacity-100 z-10 pointer-events-auto" : "opacity-0 z-0 pointer-events-none"
                 }`}
                 style={{ backgroundColor: item.bgColor, color: item.textColor }}
