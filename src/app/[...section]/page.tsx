@@ -12,6 +12,7 @@ import { GuideLink } from "@/components/rootsight/ResearchNotes";
 import { ResearchPage } from "@/components/rootsight/ResearchPage";
 import "@/components/rootsight/edition.css";
 import { readWorkflow } from "@/data/readWorkflow";
+import { ReviewMalware } from "@/components/rootsight/MinimalReview";
 import { Solution } from "@/components/rootsight/Solution";
 
 type PageProps = {
@@ -35,6 +36,7 @@ export default async function MarketingPage({params,searchParams}:PageProps) {
   if (solution) return <SiteFrame><Solution solution={solution}/></SiteFrame>;
   if (product) {
     const map = await readWorkflow(product);
+    if (product.mode === "malware") return <ReviewMalware map={map}/>;
     return <SiteFrame darkHeader><ProductWorkflow product={product} map={map}/></SiteFrame>;
   }
   if(audience) return <SiteFrame><PageIntro label="Solutions" title={audience.name} description={audience.intro}/><section className="rs-section"><SectionHead title="Workflows"/><ProductCards items={audience.products.map(i=>products[i])}/></section></SiteFrame>;
