@@ -24,10 +24,9 @@ type Props = {
   active: number;
   saved: boolean[];
   inspect: (index: number) => void;
-  pause: () => void;
 };
 
-export function LabLog({ sample, active, saved, inspect, pause }: Props) {
+export function LabLog({ sample, active, saved, inspect }: Props) {
   const [challenge, setChallenge] = useState(false);
   const [choice, setChoice] = useState<number | null>(null);
   const [prompt, answer] = questions[sample.name];
@@ -44,7 +43,6 @@ export function LabLog({ sample, active, saved, inspect, pause }: Props) {
       <h2 id="log-heading">{challenge ? "Find the evidence" : "Evidence log"}</h2>
       <p>{sample.name} · {sample.findings.length} observations</p>
       <button className="rs-inline" onClick={() => {
-        pause();
         setChoice(null);
         setChallenge(!challenge);
       }}>{challenge ? "Back to evidence log" : "Try a challenge"} <ArrowUpRight size={15}/></button>

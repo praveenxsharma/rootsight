@@ -1,27 +1,27 @@
+import { Investigator } from "./Investigator";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/data/content";
 
 const principles = [
-  ["Trace the source", "We compare app permissions with sandbox traffic.", "/solutions/unified-malware-analysis"],
-  ["Show the limits", "Two complaints share an account. Its owner remains unknown.", "/solutions/financial-trail"],
-  ["Keep control", "Your team checks citations on your own servers.", "/solutions/document-review"],
+  ["Trace the source", "Compare permissions with traffic.", "/solutions/unified-malware-analysis"],
+  ["Show the limits", "One account. Owner unknown.", "/solutions/financial-trail"],
+  ["Keep control", "Verify citations on your servers.", "/solutions/document-review"],
 ];
 
 export function AboutPage() {
   return <div className="edition about">
     <section className="about-hero">
-      <img className="edition-scene" src="/images/rootsight-aperture.webp" alt="" fetchPriority="high"/>
+      <Investigator/>
       <div className="about-statement edition-enter">
         <p className="edition-label">Why Rootsight</p>
         <h1>Follow the<br/><em>evidence.</em></h1>
-        <p>Trace data transfers and verify the records behind them.</p>
       </div>
       <a href="#approach"><ArrowDown size={17} aria-hidden="true"/> Our approach</a>
     </section>
     <section className="about-method" id="approach">
       <div data-reveal>
         <h2>How we work.</h2>
-        <p>Registered with Startup India (DPIIT). Based in {SITE_CONFIG.streetAddress}, {SITE_CONFIG.location}.</p>
+        <p>DPIIT registered · {SITE_CONFIG.streetAddress}, {SITE_CONFIG.location}.</p>
         <a className="rs-inline" href="/company/team">Meet our team <ArrowRight size={16}/></a>
       </div>
       <ol>

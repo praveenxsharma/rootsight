@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, FileText, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowUpRight, Bookmark, Check, ChevronDown, FileText } from "lucide-react";
 import { labSamples, labTypes, type LabMode } from "@/data/lab";
 import { products } from "@/data/marketing";
 import { LabLog } from "../rootsight/LabLog";
-import { LabVisual } from "../rootsight/LabVisual";
+import { ProductPreview } from "../rootsight/ProductPreview";
 import { LabReport, type SavedFinding } from "../rootsight/LabReport";
 import "../rootsight/live-lab.css";
 
@@ -21,7 +21,6 @@ export function InteractiveCyberLab({ initialMode = "malware" }: { initialMode?:
   const [mode, setMode] = useState(initialMode);
   const [sampleIndex, setSampleIndex] = useState(0);
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const [saved, setSaved] = useState<SavedFinding[]>([]);
   const [notes, setNotes] = useState("");
   const [report, setReport] = useState(false);
@@ -32,7 +31,6 @@ export function InteractiveCyberLab({ initialMode = "malware" }: { initialMode?:
   const entries = sample.findings;
   const current = entries[active];
   const [picker, visual, source, result] = labTypes[mode];
-  const last = active === entries.length - 1;
   const itemId = [mode, sampleIndex, active].join("-");
   const isSaved = saved.some(item => item.id === itemId);
 
@@ -57,7 +55,6 @@ export function InteractiveCyberLab({ initialMode = "malware" }: { initialMode?:
   }, [saved, notes, restored]);
 
   function reset(nextMode: LabMode, nextSample = 0) {
-    setPlaying(false);
     setActive(0);
     setSampleIndex(nextSample);
     setMode(nextMode);
@@ -90,29 +87,11 @@ export function InteractiveCyberLab({ initialMode = "malware" }: { initialMode?:
     };
   }, [initialMode]);
 
-  useEffect(() => {
-    if (!playing) return;
-    if (last) { setPlaying(false); return; }
-    const timer = window.setTimeout(() => setActive(active + 1), 3400);
-    const pause = () => { if (document.hidden) setPlaying(false); };
-    document.addEventListener("visibilitychange", pause);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("visibilitychange", pause);
-    };
-  }, [playing, active, last]);
-
-  function inspect(index: number) {
-    setPlaying(false);
-    setActive(index);
-  }
   function toggleSave() {
-    setPlaying(false);
     setSaved(items => isSaved ? items.filter(item => item.id !== itemId)
       : [...items, records.find(item => item.id === itemId)!]);
   }
   function discuss() {
-    setPlaying(false);
     window.dispatchEvent(new CustomEvent("rootsight:prefill-contact", { detail: {service: product.name} }));
     document.getElementById("contact")?.scrollIntoView();
   }
@@ -120,7 +99,7 @@ export function InteractiveCyberLab({ initialMode = "malware" }: { initialMode?:
   return <section className="live-studio" id="live-lab" aria-labelledby="lab-heading">
     <header className="lab-heading">
       <div><h1 id="lab-heading">Live lab.</h1><p>Build a report from fictional cases.</p></div>
-      <button className="rs-pill rs-outline" onClick={() => { setPlaying(false); setReport(true); }} aria-haspopup="dialog">
+      <button className="rs-pill rs-outline" onClick={() => { setReport(true); }} aria-haspopup="dialog">
         <FileText size={16}/> My report <span>{saved.length}</span>
       </button>
     </header>
@@ -144,25 +123,11 @@ export function InteractiveCyberLab({ initialMode = "malware" }: { initialMode?:
           </label> : <span>{sample.name}</span>}
           <span>{sample.caption}</span>
         </div>
-        <div className="lab-visual" key={sample.name}>
-          <LabVisual mode={mode} sample={sample} active={active} select={inspect}/>
-        </div>
-        <div className="lab-transport">
-          <button className="lab-play" onClick={() => { if (last) setActive(0); setPlaying(!playing); }}>
-            {playing ? <Pause size={14}/> : last ? <RotateCcw size={14}/> : <Play fill="currentColor" size={12}/>}
-            {playing ? "Pause" : last ? "Replay" : active ? "Resume" : "Play trace"}
-          </button>
-          <div className="lab-track">
-            {entries.map((entry,i) => <button key={entry.label} data-done={i <= active} aria-label={"Inspect " + entry.label}
-              aria-current={active === i ? "step" : undefined} onClick={() => inspect(i)}/>)}
-          </div>
-          <button aria-label="Previous finding" disabled={active === 0} onClick={() => inspect(active-1)}><ArrowLeft size={18}/></button>
-          <button aria-label="Next finding" disabled={last} onClick={() => inspect(active+1)}><ArrowRight size={18}/></button>
-        </div>
+        <ProductPreview mode={mode} sample={sample} active={active} onChange={setActive}/>
       </div>
       <section className="lab-inspector" aria-label="Finding">
         <header><span>{visual}</span><span>0{active+1} / 0{entries.length}</span></header>
-        <div aria-live={playing ? "off" : "polite"} aria-atomic="true">
+        <div aria-live="polite" aria-atomic="true">
           <div key={itemId} className="lab-finding">
             <h2>{current.title}</h2><p>{current.detail}</p>
             <dl>
@@ -181,7 +146,7 @@ export function InteractiveCyberLab({ initialMode = "malware" }: { initialMode?:
         </div>
       </section>
     </div>
-    <LabLog key={sample.name} sample={sample} active={active} inspect={inspect} pause={() => setPlaying(false)}
+    <LabLog key={sample.name} sample={sample} active={active} inspect={setActive}
       saved={entries.map((_, i) => saved.some(item => item.id === [mode, sampleIndex, i].join("-")))}/>
     {report && <LabReport items={saved} remove={id => setSaved(items => items.filter(item => item.id !== id))}
       close={() => setReport(false)} notes={notes} setNotes={setNotes}/>}

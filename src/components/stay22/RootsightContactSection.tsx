@@ -115,8 +115,7 @@ export function RootsightContactSection({initialService = "Malware Analyzer", in
   return (
     <section className={purpose ? "rs-contact contact-page edition" : "rs-section rs-contact"} id="contact">
       {purpose ? <ContactPostcard purpose={purpose}/> : <div className="rs-section-head">
-        <h2>Let’s talk security or AI.</h2>
-        <p>A founder will reply by email.</p>
+        <h2>Contact us.</h2>
         <address className="rs-contact-details">
           <a href={`mailto:${SITE_CONFIG.email}`}><Mail size={17} aria-hidden="true" />{SITE_CONFIG.email}</a>
           <a href={`tel:${SITE_CONFIG.phone}`}><Phone size={17} aria-hidden="true" />{SITE_CONFIG.phoneDisplay}</a>

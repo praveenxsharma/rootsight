@@ -1,36 +1,32 @@
-import { ArrowRight } from "lucide-react";
-import { FaqList, Hero, SectionHead, SiteFrame, TeamList } from "@/components/rootsight/Marketing";
-import { WorkflowExplorer } from "@/components/rootsight/Workflow";
+import { ArrowUpRight } from "lucide-react";
+import { FaqList, Hero, SectionHead, SiteFrame } from "@/components/rootsight/Marketing";
+import { Platform } from "@/components/rootsight/Platform";
 import { RootsightContactSection } from "@/components/stay22/RootsightContactSection";
-import { Investigation } from "@/components/rootsight/Investigation";
+import { Opening } from "@/components/rootsight/Opening";
 import { ResearchNotes } from "@/components/rootsight/ResearchNotes";
-import { ProjectGlobe } from "@/components/rootsight/ProjectGlobe";
-import { ProductIndex } from "@/components/rootsight/ProductIndex";
-import "@/components/rootsight/home.css";
+import { team } from "@/data/founders";
 
 export default function HomePage() {
-  return <SiteFrame darkHeader hasContactForm>
-    <div className="rs-opening"><Hero/><ProductIndex/></div>
-    <WorkflowExplorer/>
-    <section id="why-rootsight" className="rs-world">
-      <ProjectGlobe/>
-      <div className="rs-world-panel" data-reveal>
-        <div>Why Rootsight</div>
-        <h2>Keep evidence<br/>on-site.</h2>
-        <p>Review sensitive data on your own servers.</p>
-        <a className="rs-inline" href="/company/about">Our approach <ArrowRight size={16}/></a>
-      </div>
+  return <SiteFrame>
+    <Opening><Hero/></Opening>
+    <Platform/>
+    <section className="folio-people" id="team">
+      <h2 id="why-rootsight">Who we are</h2>
+      <p>Cybersecurity researchers and engineers in Jaipur.</p>
+      <div>{team.map(member=><a key={member.id} href={"/company/team#"+member.id}>
+        {member.photo && <img loading="lazy" src={member.photo} alt=""/>}
+        <span>{member.name}</span>
+      </a>)}</div>
+      <a className="ink-button" href="/company/about">Why Rootsight</a>
     </section>
-    <Investigation/>
     <section id="research" className="rs-section rs-notes">
-      <div className="rs-section-head" data-reveal>
-        <h2>Research notes.</h2>
-        <a className="rs-inline" href="/research">All notes <ArrowRight size={16} aria-hidden="true"/></a>
+      <div className="rs-section-head">
+        <h2>Research notes</h2>
+        <a className="rs-inline" href="/research">All notes <ArrowUpRight size={16} aria-hidden="true"/></a>
       </div>
       <ResearchNotes/>
     </section>
-    <section id="team" className="rs-section rs-tint"><SectionHead title="Our team."/><TeamList/><a className="rs-inline" href="/company/team">View profiles <ArrowRight size={16} aria-hidden="true" /></a></section>
-    <section id="faq" className="rs-section rs-faq-layout"><SectionHead title="Common questions."/><FaqList/></section>
+    <section id="faq" className="rs-section rs-faq-layout"><SectionHead title="FAQ"/><FaqList/></section>
     <RootsightContactSection/>
   </SiteFrame>;
 }

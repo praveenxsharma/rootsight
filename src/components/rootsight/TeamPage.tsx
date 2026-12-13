@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, X } from "lucide-react";
 import { team, type Member } from "@/data/founders";
 
@@ -12,6 +12,13 @@ export function TeamPage() {
   const modal = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const person = team[index];
+
+  useEffect(() => {
+    const member = team.findIndex(item => location.hash === "#" + item.id);
+    if (member < 0) return;
+    setIndex(member);
+    modal.current?.showModal();
+  }, []);
 
   function change(direction: number) {
     setIndex(current => (current + direction + team.length) % team.length);

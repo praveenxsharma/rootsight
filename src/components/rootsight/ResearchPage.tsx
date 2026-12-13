@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Spot } from "./Spot";
 import { notes } from "@/data/research";
 
 export function ResearchPage({guide}: {guide: React.ReactNode}) {
@@ -32,8 +33,7 @@ export function ResearchPage({guide}: {guide: React.ReactNode}) {
       </nav>
     </header>
     <article ref={reader} tabIndex={-1} className="journal-spread" aria-live="polite" aria-atomic="true">
-      <div className="journal-photo"><img className="edition-scene" key={note.image}
-        src={"/images/"+note.image} alt="" fetchPriority="high"/></div>
+      <div className="journal-photo"><Spot mode={note.mode}/></div>
       <div key={note.slug} className="edition-enter">
         <span className="edition-label">{note.type}</span>
         <h2>{note.title}</h2>

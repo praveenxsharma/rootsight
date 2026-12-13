@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
-export const alt = "ROOTSIGHT — See the root of every threat.";
+export const alt = "ROOTSIGHT — We make Investigation autonomous";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,7 +15,7 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#000000",
+          backgroundColor: "#401d11",
           color: "#FFFFFF",
           padding: "72px",
           border: "1px solid rgba(255,255,255,0.16)",
@@ -28,10 +28,10 @@ export default function OpenGraphImage() {
             alignItems: "center",
             fontSize: 20,
             letterSpacing: "0.25em",
-            color: "#00FF9C",
+            color: "#ffa21b",
           }}
         >
-          <span>ROOT SIGHT // INDIA</span>
+          <span>ROOTSIGHT / INDIA</span>
           <span>STARTUP INDIA REGISTERED</span>
         </div>
 
@@ -44,10 +44,10 @@ export default function OpenGraphImage() {
               letterSpacing: "-0.02em",
             }}
           >
-            SEE THE ROOT OF EVERY THREAT.
+            WE MAKE INVESTIGATION AUTONOMOUS
           </div>
-          <div style={{ fontSize: 28, color: "#A1A1AA" }}>
-            Malware Analysis • OSINT Pipelines • LLM Automation • VAPT
+          <div style={{ fontSize: 28, color: "#eee9e5" }}>
+            From app traffic to money trails
           </div>
         </div>
 
@@ -56,12 +56,12 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             fontSize: 18,
-            color: "#71717A",
+            color: "#ffa21b",
             borderTop: "1px solid rgba(255,255,255,0.14)",
             paddingTop: 24,
           }}
         >
-          <span>SECURITY, AUTOMATED.</span>
+          <span>JAGATPURA, JAIPUR</span>
           <span>rootsight.in</span>
         </div>
       </div>
