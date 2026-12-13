@@ -31,6 +31,7 @@ const headings = {
 export function ContactPostcard({purpose}: {purpose:ContactPurpose}) {
   const [title, accent] = headings[purpose];
   return <div className="postcard">
+    <img className="edition-scene" src="/images/rootsight-jaipur.webp" alt="" fetchPriority="high"/>
     <div className="edition-enter">
       <h1>{title} <em>{accent}</em></h1>
       <p>A founder will reply by email.</p>

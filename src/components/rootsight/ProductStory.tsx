@@ -34,7 +34,6 @@ export function ProductStory({mode, name, field, inspecting}: Props) {
   async function share() {
     const url = new URL(location.pathname, location.origin);
     const time = failed ? scene.start : video.current!.currentTime;
-    url.hash = "guide";
     url.searchParams.set("t", String(Math.floor(time*10)/10));
     try {
       await navigator.clipboard.writeText(url.href);
@@ -61,7 +60,6 @@ export function ProductStory({mode, name, field, inspecting}: Props) {
       setStill(true);
       setIndex(scenes.findLastIndex(item=>Number(at)>=item.start));
       media.currentTime = Number(at);
-      if(!location.hash) root.current?.scrollIntoView({behavior:"instant"});
     }
     let inView = false;
     const update = ()=>setVisible(inView && !document.hidden);
@@ -95,7 +93,7 @@ export function ProductStory({mode, name, field, inspecting}: Props) {
       }}
       onError={()=>setFailed(true)}/>
     <header className="story-heading">
-      <div><span>{field} · Fictional case</span><h2>{name}</h2></div>
+      <div><span>{field} · Fictional case</span><h1 id="flow-title">{name}</h1></div>
       <a href={"/live-lab?mode="+mode}>Open lab <ArrowUpRight size={16}/></a>
     </header>
     <div className="story-body" data-statement={!!scene.statement}>

@@ -51,7 +51,7 @@ function DataMap({ sample, active, select }: Props) {
 
 function Network({ mode, sample, active, select }: Props) {
   const funds = mode === "financial-intelligence";
-  const nodes = funds ? [[18,24],[18,76],[50,50],[82,50]] : sample.findings.length===3 ? [[19,24],[81,24],[50,81]] : [[20,22],[80,22],[20,78],[80,78]];
+  const nodes = funds ? [[18,24],[18,76],[50,50],[82,50]] : [[20,22],[80,22],[20,78],[80,78]];
   return <div className="lab-network">
     <svg className="lab-connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {nodes.map(([x,y], i) => {

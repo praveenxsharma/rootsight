@@ -5,11 +5,11 @@ import { products, type Product } from "@/data/marketing";
 import { evidence } from "@/data/evidence";
 
 const examples: Record<Product["mode"], [string, string]> = {
-  malware: ["Should QuickLoan ship?", "Messages left the device."],
-  osint: ["One business or two?", "Check the registration number."],
-  llm: ["When is notice due?", "See section 4, page 6."],
-  vapt: ["Did the fix work?", "Exports still need review."],
-  "financial-intelligence": ["Who received both transfers?", "Two complaints. One account."],
+  malware: ["Should QuickLoan ship?", "The loan estimate triggered an unexpected transfer."],
+  osint: ["One business or two?", "Two names share a mailbox. Check the registration number."],
+  llm: ["When is notice due?", "Check the renewal clause on page six."],
+  vapt: ["Did the fix work?", "Sharing passed the retest. Exports still need review."],
+  "financial-intelligence": ["Who received both transfers?", "In this concept, two complaints lead to M-07."],
 };
 
 const last = products.length - 1;
@@ -98,8 +98,8 @@ export function WorkflowExplorer() {
   return <section className="rs-section rs-tour rs-case-track" id="solutions" ref={track} aria-labelledby="tour-heading">
     <div className="rs-case-pin" ref={pin}>
       <header id="case-studies">
-        <h2 id="tour-heading">The <em>evidence.</em></h2>
-        <a className="rs-inline" href="/case-studies">Case studies <ArrowRight size={16}/></a>
+        <h2 id="tour-heading">What the <em>evidence</em> shows.</h2>
+        <a className="rs-inline" href="/case-studies">All case studies <ArrowRight size={16}/></a>
       </header>
       <div className="rs-explorer">
         <div className="rs-case-index" role="group" aria-label="Choose a sample workflow">
@@ -171,8 +171,8 @@ export function Workflow({product,scan=false}: {product:Product; scan?:boolean})
     if (scan) { setRun(0); setStep(4); }
   },[product,scan]);
   return <div className={"rs-workflow flow-"+product.mode} ref={ref}>
-    <header><span>{product.name}</span>{!scan && <button type="button" aria-label={"Replay "+product.name+" sample"} onClick={()=>setRun(n=>n+1)}><RotateCcw size={12}/> Replay</button>}</header>
-    <div className="rs-record rs-record-head"><span>Sample record</span><span>Observation</span></div>
+    <header><span>Lab <b>›</b> {product.name}</span><button type="button" aria-label={"Replay "+product.name+" sample"} onClick={()=>setRun(n=>n+1)}><RotateCcw size={12}/> Replay</button></header>
+    <div className="rs-record rs-record-head"><span>Illustrative case</span><span>Observation</span></div>
     {scan ? <div className="rs-scan">
       {products.map(item=><div key={item.mode} className="rs-scan-sheet" aria-hidden={item!==product}>
         <Records product={item} step={item===product?step:4}/>

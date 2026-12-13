@@ -35,20 +35,20 @@ export default async function MarketingPage({params,searchParams}:PageProps) {
   if (solution) return <SiteFrame><Solution solution={solution}/></SiteFrame>;
   if (product) {
     const map = await readWorkflow(product);
-    return <SiteFrame><ProductWorkflow product={product} map={map}/></SiteFrame>;
+    return <SiteFrame darkHeader><ProductWorkflow product={product} map={map}/></SiteFrame>;
   }
   if(audience) return <SiteFrame><PageIntro label="Solutions" title={audience.name} description={audience.intro}/><section className="rs-section"><SectionHead title="Workflows"/><ProductCards items={audience.products.map(i=>products[i])}/></section></SiteFrame>;
   switch(path) {
     case "research": return <SiteFrame><ResearchPage guide={<GuideLink/>}/></SiteFrame>;
     case "live-lab": {
       const selected = products.find(p => p.mode === query.mode);
-      return <SiteFrame>
+      return <SiteFrame hasContactForm>
         <InteractiveCyberLab initialMode={selected?.mode}/>
         <RootsightContactSection initialService={selected?.name}/>
       </SiteFrame>;
     }
-    case "case-studies": return <SiteFrame><PageIntro label="Resources" title="Case studies." description="Fictional cases."/><section className="rs-section"><Cases/></section></SiteFrame>;
-    case "faq": return <SiteFrame><PageIntro label="Resources" title="FAQ." description="App data, deployment and testing."/><section className="rs-section"><FaqList/></section></SiteFrame>;
+    case "case-studies": return <SiteFrame><PageIntro label="Resources" title="Case studies." description="Illustrative investigations using fictional records."/><section className="rs-section"><Cases/></section></SiteFrame>;
+    case "faq": return <SiteFrame><PageIntro label="Resources" title="Common questions." description="App data, deployment and testing."/><section className="rs-section"><FaqList/></section></SiteFrame>;
     case "company/team": return <SiteFrame><TeamPage/></SiteFrame>;
     case "company/about": return <SiteFrame><AboutPage/></SiteFrame>;
     case "privacy":
@@ -78,7 +78,7 @@ export default async function MarketingPage({params,searchParams}:PageProps) {
       const demo=query.enquiry==="demo", disclosure=query.enquiry==="disclosure";
       const message=demo ? "I’d like to book a Rootsight demo." : disclosure ? "I’d like to make a responsible disclosure." : "";
       const service = products.find(p => p.slug === (query.service ?? query.enquiry));
-      return <SiteFrame>
+      return <SiteFrame hasContactForm>
         <RootsightContactSection purpose={demo ? "demo" : disclosure ? "disclosure" : "contact"}
           initialService={service?.name || "General Inquiry"} initialMessage={message}/>
       </SiteFrame>;

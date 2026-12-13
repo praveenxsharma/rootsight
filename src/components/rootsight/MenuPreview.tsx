@@ -3,9 +3,9 @@ import type { Product } from "@/data/marketing";
 
 const stages = ["Inspect", "Run", "Trace", "Report"];
 const evidence = [
-  { label: "Company", result: "Matched" },
-  { label: "Domain", result: "Linked" },
-  { label: "Source", result: "Cited" },
+  { label: "Company record", result: "Matched" },
+  { label: "Public domain", result: "Linked" },
+  { label: "Evidence source", result: "Cited" },
 ];
 const queue = ["Document review", "Alert triage", "Report draft"];
 const retests = [
@@ -24,12 +24,13 @@ export function MenuPreview({ mode }: { mode: Product["mode"] }) {
           <ol className="rs-preview-timeline">
             {stages.map(stage => <li key={stage}><i />{stage}</li>)}
           </ol>
+          <p className="rs-preview-note">Static inspection + runtime observation</p>
         </div>
       );
     case "osint":
       return (
         <div className="rs-menu-preview" aria-hidden="true">
-          <div className="rs-preview-caption"><span>Source check</span><Search size={13} /></div>
+          <div className="rs-preview-caption"><span>Evidence correlation</span><Search size={13} /></div>
           <div className="rs-preview-evidence">
             <div className="rs-preview-seed"><Link2 size={15} /></div>
             <ul>
@@ -51,7 +52,7 @@ export function MenuPreview({ mode }: { mode: Product["mode"] }) {
       );
     case "financial-intelligence":
       return <div className="rs-menu-preview" aria-hidden="true">
-        <div className="rs-preview-caption"><span>Money trail</span><span>Concept</span></div>
+        <div className="rs-preview-caption"><span>Money trail</span><span>Sample</span></div>
         <svg viewBox="0 0 180 82" width="100%" height="90" fill="none" stroke="#dcb783">
           <path d="M13 14C56 14 45 41 90 41S124 21 165 21M13 68C56 68 45 41 90 41S124 61 165 61"/>
           <circle cx="90" cy="41" r="14" fill="#271f17"/>
@@ -61,7 +62,7 @@ export function MenuPreview({ mode }: { mode: Product["mode"] }) {
     case "vapt":
       return (
         <div className="rs-menu-preview" aria-hidden="true">
-          <div className="rs-preview-caption"><span>Retest</span><span>Sample</span></div>
+          <div className="rs-preview-caption"><span>Remediation progress</span><span>Sample</span></div>
           <div className="rs-preview-bars">
             {retests.map(({ label, verified, open }) => (
               <div key={label}><div className="rs-preview-bar"><i style={{ height: open + "%" }} /><i style={{ height: verified + "%" }} /></div><span>{label}</span></div>

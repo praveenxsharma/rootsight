@@ -6,7 +6,7 @@ import { NavigationMotion } from "@/components/rootsight/NavigationMotion";
 export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
-  themeColor: "#eee9e5",
+  themeColor: "#0b0b0b",
   colorScheme: "dark light",
 };
 

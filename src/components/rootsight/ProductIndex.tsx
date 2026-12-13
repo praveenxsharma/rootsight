@@ -11,21 +11,21 @@ import { CapabilityStrip } from "./CapabilityStrip";
 
 const showcases = {
   malware: {
-    description: "Which library sent the data?",
+    description: "Trace data leaving an app back to its source.",
     files: ["package.apk", "manifest.xml", "libraries.json", "network.pcap", "destinations.csv", "report.pdf"],
     marks: [Blocks, CodeXml, Library, Radio, Globe, FileCheck2],
   },
   osint: {
-    description: "Which accounts share a domain?",
+    description: "Link public posts, domains and accounts in one dossier.",
   },
   llm: {
-    description: "Which clause sets the deadline?",
+    description: "Draft summaries with citations on your own servers.",
   },
   vapt: {
-    description: "Which fixes passed the retest?",
+    description: "Find security gaps and verify fixes before release.",
   },
   "financial-intelligence": {
-    description: "Where did the payments meet?",
+    description: "Trace separate complaints to a shared account.",
   },
 } as const;
 
@@ -85,8 +85,8 @@ function Signal({mode}: {mode: Product["mode"]}) {
 
 const capabilities = [
   [CodeXml, "Code inspection"], [Blocks, "Sandbox testing"], [Network, "Public records"],
-  [LockKeyhole, "Private cloud"], [Server, "On premises"], [ShieldCheck, "Air-gapped systems"],
-  [FileCheck2, "Evidence reports"], [Building2, "DPIIT registered"],
+  [LockKeyhole, "Private cloud"], [Server, "On-premises deployment"], [ShieldCheck, "Air-gapped systems"],
+  [FileCheck2, "Evidence reports"], [Building2, "Startup India (DPIIT) registered"],
 ] as const;
 
 // Left, top (percent) and reveal time (ms) for the compact file trail.
@@ -199,7 +199,8 @@ export function ProductIndex() {
     </CapabilityStrip>
     <section id="products" aria-labelledby="pi-heading">
       <header className="pi-intro">
-        <h2 id="pi-heading">Products.</h2>
+        <span>01 / Products</span>
+        <h2 id="pi-heading">Five workflows.</h2>
       </header>
       <div className="pi-tabs" role="group" aria-label="Choose a project">
         {products.map((item, i) => <button type="button" key={item.slug} aria-pressed={active===i}
@@ -208,7 +209,7 @@ export function ProductIndex() {
       <div id="project-view" className="pi-stage">
         <div className="pi-copy" aria-live="polite" aria-atomic="true">
           <div key={product.mode}>
-            {product.mode === "financial-intelligence" && <span>{product.field}</span>}
+            <span>{product.field}</span>
             <h3>{product.name}</h3>
             <p>{showcases[product.mode].description}</p>
             <div className="pi-links">
