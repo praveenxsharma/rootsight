@@ -333,7 +333,7 @@ span.rs-initials { font:400 clamp(17px,2.15vw,36px)/1 Georgia,serif; letter-spac
 
 @media(max-width:360px) { .rs-brand { font-size:17px; }.rs-topline { gap:4px; }.rs-top-actions .rs-pill { padding-inline:12px; }.rs-site { --gutter:14px; } }
 
-.rs-team-list img.rs-initials { object-fit:cover; }
+.rs-team-list img.rs-initials { object-fit:cover; object-position:center top; }
 .rs-team-list[data-expanded=true] .rs-initials {
   width:clamp(56px,6.5vw,100px);
   height:auto;

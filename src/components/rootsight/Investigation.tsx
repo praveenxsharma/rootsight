@@ -112,7 +112,7 @@ export function Investigation() {
       <div className="rs-investigation-heading">
         <small>Financial Intelligence &nbsp; / &nbsp; Sample investigation</small>
         <h2 id="investigation-heading">Follow the money.</h2>
-        <a href="/live-lab" className="rs-inline">All labs <ArrowUpRight size={16}/></a>
+        <a href="/products/financial-intelligence" className="rs-inline">Follow the money <ArrowUpRight size={16}/></a>
       </div>
       <div className="rs-investigation-body">
         <ol ref={steps} className="rs-narrative">

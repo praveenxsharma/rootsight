@@ -58,7 +58,7 @@
 .people-strip { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,1.35vw,36px); margin:clamp(48px,5.25vw,110px) 0; }
 .people-strip button { display:block; width:100%; text-align:left; }
 .people-frame { display:block; aspect-ratio:.785; position:relative; overflow:hidden; background:#292a29; border-radius:4px; }
-.people-frame img,.person img { width:100%; height:100%; object-fit:cover; filter:grayscale(1); }
+.people-frame img,.person img { width:100%; height:100%; object-fit:cover; object-position:center top; filter:grayscale(1); }
 .people-frame img { transition:scale .72s cubic-bezier(.18,.68,.23,1),filter .65s; }
 .people-monogram {
   display:grid; place-items:center; height:100%; color:#f7f7f1; font:400 clamp(36px,5.4vw,116px)/1 Georgia,serif;

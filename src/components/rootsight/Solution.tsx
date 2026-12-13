@@ -42,7 +42,7 @@ export function Solution({solution}: {solution: (typeof solutions)[number]}) {
         <p>{solution.intro}</p>
         <div className="rs-actions">
           <a href={"/live-lab?mode="+solution.mode} className="rs-pill">Open lab <ArrowUpRight size={16}/></a>
-          <a href={"/products/"+product.slug} className="sc-guide">View workflow <ArrowRight size={16}/></a>
+          <a href={"/products/"+product.slug} className="sc-guide">{solution.mode === "financial-intelligence" ? "Follow the money" : "View workflow"} <ArrowRight size={16}/></a>
         </div>
       </div>
       <SolutionCase mode={solution.mode} sample={labSamples[solution.mode][0]}/>

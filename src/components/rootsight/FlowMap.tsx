@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, ArrowUpRight, Check, ChevronRight, CodeXml, Smartphone, Radio, Download, FileCheck2,
+  ArrowDownLeft, ArrowRight, ArrowUpRight, Landmark, Check, ChevronRight, CodeXml, Smartphone, Radio, Download, FileCheck2,
   FolderOpen, GitBranch, ListTree, LoaderCircle, Minus, Pause, Play, RotateCcw, X,
 } from "lucide-react";
 import type { WorkflowMap } from "@/data/readWorkflow";
-import { appInspection } from "@/data/workflowSamples";
+import { accountInspection, appInspection } from "@/data/workflowSamples";
 import "./flow-map.css";
+import { ProductStory } from "./ProductStory";
+import { productStories } from "@/data/productStories";
 import { ProductCase } from "./ProductCase";
 
 const exchanges = [
@@ -55,13 +57,13 @@ export function FlowMap({ map, field }: { map: WorkflowMap; field: string }) {
   }
 
   return <section className="rs-map" id="workflow" aria-labelledby="flow-title">
-    <header className="fm-heading" id="guide">
-      <div><span>{field} · Fictional case</span><h1 id="flow-title">{map.name}</h1></div>
-      <a href={"/live-lab?mode="+map.mode}>Open lab <ArrowUpRight size={16}/></a>
-    </header>
-    {map.mode === "malware"
-      ? <AppInspection map={map} open={open} inspecting={!!selected}/>
-      : <ProductCase mode={map.mode} open={open} inspecting={!!selected} steps={map.nodes.length}/>}
+    <ProductStory mode={map.mode} name={map.name} field={field} inspecting={!!selected}/>
+    <section id={map.mode === "financial-intelligence" ? "account-flow" : "case-flow"} className="product-flow" aria-labelledby="workflow-heading">
+      <h2 id="workflow-heading">{productStories[map.mode].heading}</h2>
+      {map.mode === "malware" || map.mode === "financial-intelligence"
+        ? <BranchInspection map={map} open={open} inspecting={!!selected}/>
+        : <ProductCase mode={map.mode} open={open} inspecting={!!selected} steps={map.nodes.length}/>}
+    </section>
     <div className="fm-base">
       <a href="#sample-report">Sample report <ArrowRight size={15}/></a>
       <a href={"/workflows/"+map.file} download><Download size={14}/>Mermaid (.mmd)</a>
@@ -87,8 +89,9 @@ export function FlowMap({ map, field }: { map: WorkflowMap; field: string }) {
 }
 
 
-function AppInspection({map,open,inspecting}: {map: WorkflowMap; open:(id:string)=>void; inspecting:boolean}) {
-  const sample = appInspection;
+function BranchInspection({map,open,inspecting}: {map: WorkflowMap; open:(id:string)=>void; inspecting:boolean}) {
+  const financial = map.mode === "financial-intelligence";
+  const sample = financial ? accountInspection : appInspection;
   const graph = useRef<HTMLDivElement>(null);
   const log = useRef<HTMLOListElement>(null);
   const prompt = useRef<HTMLSpanElement>(null);
@@ -203,13 +206,13 @@ function AppInspection({map,open,inspecting}: {map: WorkflowMap; open:(id:string
         <i className="fm-junction" data-show={cue>=630}/>
         <i className="fm-junction fm-end" data-show={cue>=end}/>
         <button type="button" className="fm-tag fm-root" onClick={() => open("scope")}>
-          <Smartphone/>{sample.subject}
+          {financial ? <Landmark/> : <Smartphone/>}{sample.subject}
         </button>
         {sample.branches.map(({stage, name, records, checks}, i) => {
           const ready = cue >= (i === 0 ? 7350 : 8120);
           return <div className="fm-branch" key={stage} data-muted={resolved && i===1} style={{left:i===0?"22%":"68%"}}>
             <button type="button" className="fm-tag" data-show={cue>=2060} onClick={() => open(stage)}>
-              {i===0 ? <Radio/> : <CodeXml/>}{name}
+              {financial ? (i===0 ? <ArrowDownLeft/> : <ArrowUpRight/>) : (i===0 ? <Radio/> : <CodeXml/>)}{name}
             </button>
             <ul data-show={cue>=2590}>{records.map(label => <li key={label}>{label}</li>)}</ul>
             <span className="fm-check" data-show={cue>=3430}><Check/>{checks[0]}</span>
@@ -224,7 +227,7 @@ function AppInspection({map,open,inspecting}: {map: WorkflowMap; open:(id:string
         </button>
       </div>
       <div className="fm-log">
-        <header><FolderOpen size={15}/>{sample.subject}<span>Test log</span></header>
+        <header><FolderOpen size={15}/>{sample.subject}<span>{financial ? "Case log" : "Test log"}</span></header>
         <ol ref={log} aria-live="polite">
           {sample.phases.map(({ question, answer, title, stage }, i) => {
             const { sent, answered } = exchanges[i];

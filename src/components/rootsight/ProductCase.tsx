@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Archive, ArrowRight, ArrowUpRight, Building2, Check, CircleDashed, Globe, Landmark, ListTree, Mail, Pause, Play, RotateCcw } from "lucide-react";
 import { labSamples, type LabMode, type LabSample } from "@/data/lab";
-import { sampleTrail } from "@/data/evidence";
 import "./product-case.css";
 
-type Mode = Exclude<LabMode, "malware">;
+type Mode = Exclude<LabMode, "malware" | "financial-intelligence">;
 type Scene = {
   sample: LabSample;
   active: number;
@@ -94,28 +93,7 @@ function Retest({sample,active,select,open}: Scene) {
   </div>;
 }
 
-function Ledger({active,select,open}: Scene) {
-  return <div className="pc-ledger">
-    <header><small>Account M-07 &nbsp; / &nbsp; 09:12–09:34</small><span>Net change <b>+₹9,000</b></span></header>
-    <div className="pc-stream">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path data-on={active===0 || active===2} d="M13 22 C31 22 27 47 48 47" strokeWidth="18"/>
-        <path data-on={active===1 || active===2} d="M13 79 C31 79 27 62 48 62" strokeWidth="12"/>
-        <path data-on={active===3} d="M52 53 C66 53 73 53 87 53" strokeWidth="21"/>
-      </svg>
-      {sampleTrail.map(([label,value,time],i)=><button key={label} aria-pressed={i===active} onClick={()=>select(i)}>
-        <small>{i===2?"Total in":time}</small><strong>{value}</strong>{label}
-      </button>)}
-    </div>
-    <div className="pc-verdict">
-      <small>{active===2?"Subtotal":sampleTrail[active][2]}</small>
-      <p key={active} className="pc-note">{sampleTrail[active][3]}</p>
-      <button className="pc-link" onClick={()=>open(["first","first","second","timeline"][active])}>Trace entry <ArrowUpRight/></button>
-    </div>
-  </div>;
-}
-
-const scenes = {osint:Dossier, llm:Agreement, vapt:Retest, "financial-intelligence":Ledger};
+const scenes = {osint:Dossier, llm:Agreement, vapt:Retest};
 
 export function ProductCase({mode,open,inspecting,steps}: {
   mode: Mode; open: Scene["open"]; inspecting: boolean; steps: number;

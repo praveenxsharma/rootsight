@@ -1,0 +1,30 @@
+.mt-ledger { font:clamp(12px,1.04vw,20px)/1.4 var(--code); }
+.mt-ledger header,.mt-file header,.mt-file footer { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.mt-ledger header { padding-bottom:1em; color:#b6c3bd; font-size:.92em; }
+.mt-ledger header strong { color:#fff; font-weight:500; font-family:"Ease Semi Display",sans-serif; font-size:1.4em; }
+.mt-ledger button,.mt-ledger>div {
+  display:grid; grid-template-columns:1fr 1.35fr 1.3fr; gap:.3em; width:100%; padding:1em .6em;
+  border-top:1px solid #33443d; text-align:left; white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.mt-ledger>div { color:#a7b9b0; }
+.mt-ledger span:last-child { text-align:right; }
+.mt-ledger button:is(:hover,[aria-pressed=true]) { color:var(--mint); background:#173628; box-shadow:inset 2px 0 currentColor; }
+.mt-ledger button:last-child:is(:hover,[aria-pressed=true]) { color:#ffcf94; background:#372c20; }
+.mt-file { color:white; overflow-y:auto; overscroll-behavior:contain; margin:auto; width:min(94vw,600px); max-height:89dvh; background:#101613; border:1px solid #41534b; }
+html:has(.mt-file[open]) { overflow:hidden; }
+.mt-file article { padding:0 clamp(15px,3vw,32px); }
+.mt-file::backdrop { background:#000c; }
+.mt-file article>header,.mt-file footer { min-height:66px; font-size:14px; }
+.mt-file article>header { margin-bottom:26px; border-bottom:1px solid #39453f; }
+.mt-file footer { border-top:1px solid #39453f; }
+.mt-file footer b { font-weight:500; color:var(--mint); }
+.mt-file header button,.mt-file footer button { min-height:44px; min-width:36px; display:flex; align-items:center; justify-content:center; gap:8px; }
+.mt-file .mt-ledger { font-size:clamp(12px,3.25vw,15px); }
+.mt-file h3 { font-size:21px; margin:26px 0 6px; }
+.mt-file p { color:#bac6bf; font-size:15px; line-height:1.55; min-height:5em; margin-bottom:20px; }
+@media(max-width:380px) {
+  .mt-file article>header,.mt-file footer { min-height:48px; font-size:12px; }
+  .mt-file article>header { margin-bottom:12px; }
+  .mt-file h3 { margin-top:14px; font-size:18px; }
+  .mt-file p { margin-bottom:12px; font-size:14px; }
+}

@@ -1,5 +1,5 @@
 import type { Product } from "./marketing";
-import { sampleTrail } from "./evidence";
+import { sampleTrail, trailEntries } from "./evidence";
 
 export type LabMode = Product["mode"];
 export type Finding = {
@@ -27,6 +27,12 @@ export const labTypes = {
   vapt: ["Workspace", "Retest", "Before", "After"],
   "financial-intelligence": ["Case file", "Money trail", "Source", "Movement"],
 } as const;
+
+const trailSources = [
+  ...trailEntries.slice(0, 2).map(entry => entry.district + " · " + entry.ref),
+  "Combined receipts",
+  "Bank · " + trailEntries[2].ref,
+];
 
 export const labSamples: Record<LabMode, LabSample[]> = {
   malware: [
@@ -100,7 +106,7 @@ export const labSamples: Record<LabMode, LabSample[]> = {
     name:"Account M-07",caption:"Two districts",findings:sampleTrail.map(([label, amount, time, detail], i) =>
       finding(label, ["The first payment arrives.", "A second district reports a loss.", "One account links both payments.", "A payment leaves M-07."][i],
         i === 3 ? "Net change was ₹9,000 across three entries. The opening balance is unknown." : detail,
-        ["District A", "District B", "Combined receipts", "Bank statement"][i], amount,
+        trailSources[i], amount,
         time + " · " + ["Incoming", "Incoming", "Subtotal", "Outgoing"][i])),
   }],
 };

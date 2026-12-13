@@ -213,7 +213,7 @@ export function ProductIndex() {
             <h3>{product.name}</h3>
             <p>{showcases[product.mode].description}</p>
             <div className="pi-links">
-              <a href={"/products/"+product.slug}>Explore workflow <ArrowUpRight size={17}/></a>
+              <a href={"/products/"+product.slug}>{product.mode === "financial-intelligence" ? "Follow the money" : "Explore workflow"} <ArrowUpRight size={17}/></a>
             </div>
           </div>
         </div>

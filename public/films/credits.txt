@@ -1,0 +1,38 @@
+Rootsight product stories
+Fictional reconstructions. The people and places shown are illustrative and have no connection to the cases.
+
+Stock video sources under the Mixkit Stock Video Free License
+https://mixkit.co/license/#videoFree
+
+Financial Intelligence
+https://mixkit.co/free-stock-video/hands-of-a-person-typing-on-a-cell-phone-4915/
+https://mixkit.co/free-stock-video/hands-shown-texting-on-a-smartphone-144/
+https://mixkit.co/free-stock-video/hands-of-a-woman-typing-on-a-laptop-keyboard-42662/
+https://mixkit.co/free-stock-video/hand-of-a-person-taking-a-blank-sheet-of-paper-39849/
+https://mixkit.co/free-stock-video/eye-of-a-woman-looking-at-a-tablet-41180/
+https://mixkit.co/free-stock-video/hands-of-a-man-typing-on-a-laptop-4827/
+https://mixkit.co/free-stock-video/a-woman-writing-in-her-spiral-notebook-42655/
+
+malware-analyzer
+https://mixkit.co/free-stock-video/a-person-texting-on-a-smartphone-1711/
+https://mixkit.co/free-stock-video/programmer-using-his-cell-phone-while-working-at-his-desk-41638/
+https://mixkit.co/free-stock-video/expert-programmer-working-at-a-workstation-41641/
+https://mixkit.co/free-stock-video/black-phone-on-laptop-247/
+
+osint-pipeline
+https://mixkit.co/free-stock-video/aerial-panorama-over-the-buildings-of-a-big-city-41541/
+https://mixkit.co/free-stock-video/book-being-leafed-through-seen-in-detail-3819/
+https://mixkit.co/free-stock-video/professional-woman-working-in-an-office-42664/
+https://mixkit.co/free-stock-video/corporate-and-business-buildings-in-the-city-4170/
+
+llm-automation
+https://mixkit.co/free-stock-video/office-workers-hands-typing-on-their-devices-4835/
+https://mixkit.co/free-stock-video/person-flipping-through-a-book-looking-for-a-page-4723/
+https://mixkit.co/free-stock-video/person-typing-on-a-computer-in-detail-4907/
+https://mixkit.co/free-stock-video/people-working-on-laptops-42620/
+
+vapt-services
+https://mixkit.co/free-stock-video/open-office-space-914/
+https://mixkit.co/free-stock-video/laptop-screen-showing-software-code-1732/
+https://mixkit.co/free-stock-video/close-up-shot-of-a-person-typing-on-a-laptop-1808/
+https://mixkit.co/free-stock-video/software-developer-working-while-drinks-coffee-1730/
