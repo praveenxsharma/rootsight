@@ -1,36 +1,67 @@
-import { ArrowRight } from "lucide-react";
-import { FaqList, Hero, SectionHead, SiteFrame, TeamList } from "@/components/rootsight/Marketing";
-import { WorkflowExplorer } from "@/components/rootsight/Workflow";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { SiteFrame } from "@/components/rootsight/Marketing";
 import { RootsightContactSection } from "@/components/stay22/RootsightContactSection";
-import { Investigation } from "@/components/rootsight/Investigation";
-import { ResearchNotes } from "@/components/rootsight/ResearchNotes";
-import { ProjectGlobe } from "@/components/rootsight/ProjectGlobe";
-import { ProductIndex } from "@/components/rootsight/ProductIndex";
-import "@/components/rootsight/home.css";
-
+import { SignalPlate } from "@/components/redesign/SignalPlate";
+import { Workshop } from "@/components/redesign/Workshop";
+import {
+  Practice,
+  ReadingRoom,
+  PeopleQuestions,
+} from "@/components/redesign/ReadingRoom";
 export default function HomePage() {
-  return <SiteFrame darkHeader hasContactForm>
-    <div className="rs-opening"><Hero/><ProductIndex/></div>
-    <WorkflowExplorer/>
-    <section id="why-rootsight" className="rs-world">
-      <ProjectGlobe/>
-      <div className="rs-world-panel" data-reveal>
-        <div>Why Rootsight</div>
-        <h2>Keep evidence<br/>on-site.</h2>
-        <p>Review sensitive data on your own servers.</p>
-        <a className="rs-inline" href="/company/about">Our approach <ArrowRight size={16}/></a>
-      </div>
-    </section>
-    <Investigation/>
-    <section id="research" className="rs-section rs-notes">
-      <div className="rs-section-head" data-reveal>
-        <h2>Research notes.</h2>
-        <a className="rs-inline" href="/research">All notes <ArrowRight size={16} aria-hidden="true"/></a>
-      </div>
-      <ResearchNotes/>
-    </section>
-    <section id="team" className="rs-section rs-tint"><SectionHead title="Our team."/><TeamList/><a className="rs-inline" href="/company/team">View profiles <ArrowRight size={16} aria-hidden="true" /></a></section>
-    <section id="faq" className="rs-section rs-faq-layout"><SectionHead title="Common questions."/><FaqList/></section>
-    <RootsightContactSection/>
-  </SiteFrame>;
+  return (
+    <SiteFrame hasContactForm>
+      <section className="dr-hero" id="hero">
+        <div className="dr-hero-wrap">
+          <div className="dr-hero-copy">
+            <p className="dr-tag">
+              <i /> Rootsight / Investigation systems
+            </p>
+            <h1>
+              Follow the
+              <br />
+              <em>evidence.</em>
+            </h1>
+            <p className="dr-intro">
+              Trace what leaves an app, compare public records and review
+              sensitive documents on your own infrastructure.
+            </p>
+            <div className="dr-actions">
+              <a className="dr-btn" href="#products">
+                Explore workflows <ArrowDown size={17} />
+              </a>
+              <a className="dr-plain" href="/live-lab">
+                Enter the live lab <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </div>
+          <SignalPlate />
+        </div>
+        <div className="dr-meta">
+          <span>Rootsight Cyber Technologies</span>
+          <span>Application security · Investigation · Private AI</span>
+          <span>Jaipur, India</span>
+        </div>
+      </section>
+      <Workshop />
+      <nav
+        id="solutions"
+        className="dr-quick"
+        aria-label="Interactive case files"
+      >
+        <span className="dr-tag">Case files</span>
+        <a href="/walkthroughs#solutions">Compare sample workflows ↗</a>
+        <a id="case-studies" href="/case-studies">
+          Read case studies ↗
+        </a>
+        <a id="live-lab" href="/walkthroughs#live-lab">
+          Follow the money trail ↗
+        </a>
+      </nav>
+      <Practice />
+      <ReadingRoom />
+      <PeopleQuestions />
+      <RootsightContactSection />
+    </SiteFrame>
+  );
 }
