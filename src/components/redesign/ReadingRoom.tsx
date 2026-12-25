@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { notes } from "@/data/research";
 import { team } from "@/data/founders";
@@ -98,9 +99,10 @@ export function PeopleQuestions() {
               aria-label={p.name + " on LinkedIn"}
             >
               {p.photo ? (
-                <img
-                  width="84"
-                  height="84"
+                <Image
+                  width={96}
+                  height={96}
+                  sizes="64px"
                   loading="lazy"
                   alt=""
                   src={p.photo}
