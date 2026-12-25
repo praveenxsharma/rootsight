@@ -255,7 +255,7 @@
   border-top: 1px solid #44564a;
   font-size: 9px;
 }
-.dr-plate svg {
+.dr-plate img {
   display: block;
   width: 100%;
   height: auto;
@@ -662,7 +662,7 @@
     width: 100%;
     max-width: 495px;
   }
-  .dr-hero .dr-plate svg {
+  .dr-hero .dr-plate img {
     max-height: 250px;
   }
   .dr-meta {
