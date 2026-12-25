@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { notes } from "@/data/research";
 import { team } from "@/data/founders";
@@ -21,10 +22,11 @@ export function ReadingRoom() {
             <span className="dr-tag">
               Note 0{i + 1} / {note.type}
             </span>
-            <img
+            <Image
               src={"/images/" + note.image}
-              width="560"
-              height="270"
+              width={560}
+              height={270}
+              sizes="(max-width: 650px) 90vw, 29vw"
               loading="lazy"
               alt=""
             />
@@ -105,9 +107,10 @@ export function PeopleQuestions() {
               aria-label={p.name + " on LinkedIn"}
             >
               {p.photo ? (
-                <img
-                  width="84"
-                  height="84"
+                <Image
+                  width={96}
+                  height={96}
+                  sizes="90px"
                   loading="lazy"
                   alt=""
                   src={p.photo}

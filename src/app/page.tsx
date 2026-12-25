@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { SiteFrame } from "@/components/rootsight/Marketing";
 import { RootsightContactSection } from "@/components/stay22/RootsightContactSection";
@@ -36,12 +37,13 @@ export default function HomePage() {
             </div>
           </div>
           <figure className="fj-cover-plate">
-            <img
+            <Image
               src="/images/rootsight-aperture.webp"
               alt="An architectural opening frames a landscape beyond."
-              width="1500"
-              height="684"
-              fetchPriority="high"
+              width={1860}
+              height={845}
+              sizes="(max-width: 650px) 90vw, 47vw"
+              priority
             />
             <figcaption>
               <b>Plate 01</b>
