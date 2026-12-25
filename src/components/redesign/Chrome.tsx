@@ -94,8 +94,10 @@ export function Masthead() {
               </button>
             ))}
           </nav>
-          <a className="dr-talk" href={demoHref}>
-            Book a demo <ArrowUpRight size={15} />
+          <a className="dr-talk" href={demoHref} aria-label="Book a demo">
+            <span className="dr-talk-long">Book a demo</span>
+            <span className="dr-talk-short" aria-hidden="true">Demo</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
           <button
             className="dr-toggle"

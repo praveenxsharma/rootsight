@@ -1186,3 +1186,62 @@
     font-size: 42px;
   }
 }
+
+/* Keep the selected marketing theme intact on pages that load legacy styles. */
+.rs-site.dr-site {
+  --gutter: var(--d-space);
+  --ink: var(--d-ink);
+  --paper: var(--d-paper);
+  --muted: var(--d-muted);
+  --line: var(--d-rule);
+  color: var(--d-ink);
+  background: var(--d-paper);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.rs-site.dr-site > main .rs-section {
+  min-width: 0;
+}
+.dr-talk {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dr-talk svg {
+  flex-shrink: 0;
+}
+.dr-talk-short {
+  display: none;
+}
+@media (max-width: 390px) {
+  .dr-talk-long {
+    display: none;
+  }
+  .dr-talk-short {
+    display: inline;
+  }
+}
+@media (max-width: 360px) {
+  .dr-top .dr-bar {
+    padding-inline: 14px;
+    gap: 7px;
+  }
+  .dr-top .dr-brand {
+    gap: 5px;
+  }
+  .dr-top .dr-brand svg {
+    width: 27px;
+    height: 27px;
+  }
+}
+/* Improve small workflow counters without changing the original demonstrations. */
+.dr-site .rs-case-index button:not([aria-pressed="true"]):not(:hover) {
+  color: #645a50;
+}
+.dr-site .rs-reel {
+  color: #8a4131;
+}
+
+.dr-site .rs-page-intro h1,
+.dr-site .solution h1,
+.dr-site .lab-heading h1 {
+  font-family: Georgia, serif;
+}
