@@ -42,7 +42,8 @@ export default function HomePage() {
               alt="An architectural opening frames a landscape beyond."
               width={1860}
               height={845}
-              sizes="(max-width: 650px) 90vw, 47vw"
+              sizes="(max-width: 390px) 375px, (max-width: 650px) 92vw, 58vw"
+              quality={85}
               priority
             />
             <figcaption>
