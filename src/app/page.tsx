@@ -1,36 +1,80 @@
-import { ArrowRight } from "lucide-react";
-import { FaqList, Hero, SectionHead, SiteFrame, TeamList } from "@/components/rootsight/Marketing";
-import { WorkflowExplorer } from "@/components/rootsight/Workflow";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { SiteFrame } from "@/components/rootsight/Marketing";
 import { RootsightContactSection } from "@/components/stay22/RootsightContactSection";
-import { Investigation } from "@/components/rootsight/Investigation";
-import { ResearchNotes } from "@/components/rootsight/ResearchNotes";
-import { ProjectGlobe } from "@/components/rootsight/ProjectGlobe";
-import { ProductIndex } from "@/components/rootsight/ProductIndex";
-import "@/components/rootsight/home.css";
-
+import { Workshop } from "@/components/redesign/Workshop";
+import {
+  Practice,
+  ReadingRoom,
+  PeopleQuestions,
+} from "@/components/redesign/ReadingRoom";
 export default function HomePage() {
-  return <SiteFrame darkHeader hasContactForm>
-    <div className="rs-opening"><Hero/><ProductIndex/></div>
-    <WorkflowExplorer/>
-    <section id="why-rootsight" className="rs-world">
-      <ProjectGlobe/>
-      <div className="rs-world-panel" data-reveal>
-        <div>Why Rootsight</div>
-        <h2>Keep evidence<br/>on-site.</h2>
-        <p>Review sensitive data on your own servers.</p>
-        <a className="rs-inline" href="/company/about">Our approach <ArrowRight size={16}/></a>
-      </div>
-    </section>
-    <Investigation/>
-    <section id="research" className="rs-section rs-notes">
-      <div className="rs-section-head" data-reveal>
-        <h2>Research notes.</h2>
-        <a className="rs-inline" href="/research">All notes <ArrowRight size={16} aria-hidden="true"/></a>
-      </div>
-      <ResearchNotes/>
-    </section>
-    <section id="team" className="rs-section rs-tint"><SectionHead title="Our team."/><TeamList/><a className="rs-inline" href="/company/team">View profiles <ArrowRight size={16} aria-hidden="true" /></a></section>
-    <section id="faq" className="rs-section rs-faq-layout"><SectionHead title="Common questions."/><FaqList/></section>
-    <RootsightContactSection/>
-  </SiteFrame>;
+  return (
+    <SiteFrame hasContactForm>
+      <section id="hero" className="fj-cover">
+        <div className="fj-imprint">
+          <span>Rootsight / Field journal</span>
+          <span>Jaipur, India</span>
+          <span>Cybersecurity &amp; automation</span>
+        </div>
+        <div className="fj-front">
+          <div className="fj-lead">
+            <p className="dr-tag">The investigative practice</p>
+            <h1>
+              Read the <em>evidence.</em>
+            </h1>
+            <p className="fj-deck">
+              A field guide to investigating applications, public records and
+              private documents. Start with a source. Keep the original in view.
+            </p>
+            <div className="dr-actions">
+              <a className="dr-btn" href="#products">
+                Browse the toolkit <ArrowDown size={16} />
+              </a>
+              <a className="dr-plain" href="/live-lab">
+                Try the live lab <ArrowUpRight size={15} />
+              </a>
+            </div>
+          </div>
+          <figure className="fj-cover-plate">
+            <img
+              src="/images/rootsight-aperture.webp"
+              alt="An architectural opening frames a landscape beyond."
+              width="1500"
+              height="684"
+              fetchPriority="high"
+            />
+            <figcaption>
+              <b>Plate 01</b>
+              <span>A change in perspective.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <nav className="fj-contents" aria-label="In this edition">
+          <b>In this edition</b>
+          <a href="#research">Field notes ↓</a>
+          <a href="#products">Capabilities ↓</a>
+          <a href="#team">People ↓</a>
+        </nav>
+      </section>
+      <ReadingRoom />
+      <Workshop />
+      <nav
+        id="solutions"
+        className="dr-quick"
+        aria-label="Interactive case files"
+      >
+        <span className="dr-tag">On the record</span>
+        <a href="/walkthroughs#solutions">Compare sample workflows ↗</a>
+        <a id="case-studies" href="/case-studies">
+          Read case studies ↗
+        </a>
+        <a id="live-lab" href="/walkthroughs#live-lab">
+          Follow the money trail ↗
+        </a>
+      </nav>
+      <Practice />
+      <PeopleQuestions />
+      <RootsightContactSection />
+    </SiteFrame>
+  );
 }

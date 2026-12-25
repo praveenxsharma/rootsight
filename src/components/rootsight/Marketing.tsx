@@ -1,13 +1,13 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { type ReactNode } from "react";
-import { SITE_CONFIG } from "@/data/content";
 import { team } from "@/data/founders";
 import { labSamples } from "@/data/lab";
 import { workflowSamples } from "@/data/workflowSamples";
-import { products, solutions, groups, footerResources, demoHref, type Product } from "@/data/marketing";
-import { ParticleField } from "./ParticleField";
+import { products, solutions, demoHref, type Product } from "@/data/marketing";
+import { Colophon } from "../redesign/Footer";
 import { HeroTrace } from "./HeroTrace";
-import { SiteNav } from "./SiteNav";
+import { Masthead } from "../redesign/Chrome";
+import "../redesign/design.css";
 import { FlowMap } from "./FlowMap";
 import type { WorkflowMap } from "@/data/readWorkflow";
 import { ServiceArt } from "./ServiceArt";
@@ -16,26 +16,8 @@ import { MotionDetails } from "./MotionDetails";
 export { FaqList } from "./FaqList";
 import "./marketing.css";
 
-export function SiteFrame({darkHeader=false,hasContactForm=false,children}:{darkHeader?:boolean; hasContactForm?:boolean; children:ReactNode}) {
-  return <div className="rs-site"><SiteNav darkHeader={darkHeader}/><main id="main" tabIndex={-1}>{children}</main>
-    <footer id="footer" className="rs-foot">
-      {!hasContactForm && <div className="rs-foot-head"><h2>Let’s talk security.</h2><a className="rs-pill" href="/contact">Contact us <ArrowRight size={16}/></a></div>}
-      <div className="rs-foot-nav">
-        <div>
-          <strong>Rootsight Cyber Technologies Pvt. Ltd.</strong>
-          <address>{SITE_CONFIG.streetAddress}<br />{SITE_CONFIG.location}</address>
-          <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
-          <a href={`tel:${SITE_CONFIG.phone}`}>{SITE_CONFIG.phoneDisplay}</a>
-          <a href="/rootsight.vcf" download>Save contact ↗</a>
-        </div>
-      {groups.map(g=><div key={g.name}><strong>{g.name}</strong>{g.links.map(l=><a key={l.href} href={l.href}>{l.title}</a>)}</div>)}</div>
-      <ParticleField wordmark/>
-      <div className="rs-foot-base">
-        <span>© {new Date().getFullYear()} Rootsight</span>
-        {footerResources.map(link => <a key={link.href} href={link.href}>{link.title}</a>)}
-        <a href="#main">Back to top ↑</a>
-      </div>
-    </footer><MotionDetails/></div>;
+export function SiteFrame({children}: {darkHeader?:boolean; hasContactForm?:boolean; children:ReactNode}) {
+  return <div className="rs-site dr-site"><Masthead/><main id="main" tabIndex={-1}>{children}</main><Colophon/><MotionDetails/></div>;
 }
 
 export function Hero() {
